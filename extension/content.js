@@ -304,7 +304,7 @@ function onMouseMoveThrottled() {
     const { substring, charMap } = VZ.utils.dom.getChineseTextAndMap(textNode, offset);
 
     // Check if the first character is a Chinese character
-    if (substring && /^[\u4e00-\u9fa5]/.test(substring)) {
+    if (substring && /^[\u3007\u4e00-\u9fa5]/.test(substring)) {
       // Query the background service worker for dictionary lookup
       chrome.runtime.sendMessage(
         { action: "lookup", text: substring },

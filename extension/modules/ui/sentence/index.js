@@ -95,7 +95,7 @@ function handleMouseUpSelection(e) {
   const text = selection.toString().trim();
 
   // If text is valid Chinese (at least 1 Chinese character) and reasonable length
-  if (text.length > 0 && /[\u4e00-\u9fa5]/.test(text) && text.length <= 1000) {
+  if (text.length > 0 && /[\u3007\u4e00-\u9fa5]/.test(text) && text.length <= 1000) {
     currentSelection = text;
     currentRange = selection.getRangeAt(0);
     
@@ -186,7 +186,7 @@ async function openSentencePopup() {
     }, 800);
     
     const charSpans = currentSelection.split('').map(char => {
-      if (/[\u4e00-\u9fa5]/.test(char)) {
+      if (/[\u3007\u4e00-\u9fa5]/.test(char)) {
         return `<span class="${isLongText ? '' : 'zh-sentence-char'}" style="${isLongText ? '' : 'cursor: pointer;'}">${char}</span>`;
       }
       return `<span>${char}</span>`;

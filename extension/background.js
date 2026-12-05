@@ -535,29 +535,43 @@ chrome.commands.onCommand.addListener((command) => {
   }
 });
 
-// Initialize state on installation
+// Defaults for a fresh install. They are applied only to keys that are
+// missing so that onInstalled (which also fires on every extension update)
+// never overwrites settings the user has chosen.
+const INSTALL_DEFAULTS = {
+  active: true,
+  enableNudge: true,
+  enableQuickActions: true,
+  enableSelectionTranslate: true,
+  keyUp: "w",
+  keyDown: "s",
+  keyLeft: "a",
+  keyRight: "d",
+  keyCopy: "c",
+  keySpeak: "v",
+  keyStroke: "z",
+  keyToggleActive: "q",
+  fontFamily: "system",
+  fontSize: "medium",
+  theme: "light",
+  strokeModifier: "alt",
+  toggleActiveModifier: "alt"
+};
+
+// Initialize state on installation and add any newly introduced defaults on
+// update without touching existing user settings.
 chrome.runtime.onInstalled.addListener(async () => {
-  // Default to active state (ON) and setup default keys & feature toggles
-  await chrome.storage.local.set({ 
-    active: true,
-    enableNudge: true,
-    enableQuickActions: true,
-    enableSelectionTranslate: true,
-    keyUp: "w",
-    keyDown: "s",
-    keyLeft: "a",
-    keyRight: "d",
-    keyCopy: "c",
-    keySpeak: "v",
-    keyStroke: "z",
-    keyToggleActive: "q",
-    fontFamily: "system",
-    fontSize: "medium",
-    theme: "light",
-    strokeModifier: "alt",
-    toggleActiveModifier: "alt"
-  });
-  updateUI(true);
+  const stored = await chrome.storage.local.get(Object.keys(INSTALL_DEFAULTS));
+  const missing = {};
+  for (const [key, value] of Object.entries(INSTALL_DEFAULTS)) {
+    if (stored[key] === undefined) missing[key] = value;
+  }
+  if (Object.keys(missing).length > 0) {
+    await chrome.storage.local.set(missing);
+  }
+
+  const { active } = await chrome.storage.local.get("active");
+  updateUI(active !== false);
   await registerDNRRule();
 });
 

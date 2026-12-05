@@ -3663,6 +3663,13 @@
       "cảm động, lay động, cảm nhận",
       "to be moved, to touch, to feel",
       "4"
+    ],
+    [
+      "gǎn",
+      "suffix",
+      "cảm giác; ý thức (hậu tố)",
+      "sense of; feeling (suffix)",
+      "7-9"
     ]
   ],
   "愣": [
@@ -7013,6 +7020,13 @@
       "ranh giới",
       "boundary",
       "7-9"
+    ],
+    [
+      "jiè",
+      "suffix",
+      "giới (lĩnh vực, phạm vi hoạt động)",
+      "circle; field; domain (suffix)",
+      "6"
     ]
   ],
   "留": [
@@ -51412,6 +51426,13 @@
       "nhỏ, bé",
       "little, small",
       "1"
+    ],
+    [
+      "xiǎo",
+      "prefix",
+      "tiểu (đặt trước họ hoặc tên để gọi thân mật hoặc người trẻ)",
+      "prefix for a familiar or younger person",
+      "2"
     ]
   ],
   "局": [
@@ -51715,6 +51736,13 @@
       "noun",
       "mặt, bề mặt, khía cạnh",
       "face, surface, aspect",
+      "2"
+    ],
+    [
+      "miàn",
+      "noun",
+      "mì; sợi mì",
+      "noodles",
       "2"
     ]
   ],
@@ -786269,6 +786297,4786 @@
       "không thể tưởng tượng nổi",
       "inconceivable, unbelievable",
       "6"
+    ]
+  ],
+  "〇": [
+    [
+      "líng",
+      "number",
+      "cách viết khác của số không",
+      "alternative form of the numeral zero",
+      "1"
+    ]
+  ],
+  "不大": [
+    [
+      "bùdà",
+      "adjective",
+      "không lớn; nhỏ",
+      "not big; small",
+      "1"
+    ],
+    [
+      "bùdà",
+      "adverb",
+      "không lắm; không quá",
+      "not very; not too",
+      "1"
+    ]
+  ],
+  "不对": [
+    [
+      "bùduì",
+      "adjective",
+      "sai; không đúng; không ổn",
+      "wrong; incorrect; not right",
+      "1"
+    ]
+  ],
+  "半年": [
+    [
+      "bànnián",
+      "noun",
+      "nửa năm",
+      "half a year",
+      "1"
+    ]
+  ],
+  "在家": [
+    [
+      "zàijiā",
+      "verb",
+      "ở nhà; có nhà",
+      "to be at home",
+      "1"
+    ]
+  ],
+  "坐下": [
+    [
+      "zuòxia",
+      "verb",
+      "ngồi xuống",
+      "to sit down",
+      "1"
+    ]
+  ],
+  "家里": [
+    [
+      "jiāli",
+      "noun",
+      "trong nhà; ở nhà",
+      "at home; inside the home",
+      "1"
+    ]
+  ],
+  "是不是": [
+    [
+      "shìbushì",
+      "phrase",
+      "có phải không; phải không; có... không",
+      "is it or not; isn't it; whether",
+      "1"
+    ]
+  ],
+  "有的": [
+    [
+      "yǒude",
+      "pronoun",
+      "một số; có cái",
+      "some; some of",
+      "1"
+    ]
+  ],
+  "爱好": [
+    [
+      "àihào",
+      "noun",
+      "sở thích; mối quan tâm",
+      "hobby; interest",
+      "1"
+    ],
+    [
+      "àihào",
+      "verb",
+      "yêu thích; ham mê",
+      "to love; to be fond of",
+      "1"
+    ]
+  ],
+  "请坐": [
+    [
+      "qǐngzuò",
+      "phrase",
+      "mời ngồi",
+      "please sit down",
+      "1"
+    ]
+  ],
+  "请进": [
+    [
+      "qǐngjìn",
+      "phrase",
+      "mời vào",
+      "please come in",
+      "1"
+    ]
+  ],
+  "身上": [
+    [
+      "shēnshang",
+      "noun",
+      "trên người; trên thân",
+      "on one's body; on one's person",
+      "1"
+    ]
+  ],
+  "车上": [
+    [
+      "chēshang",
+      "noun",
+      "trên xe",
+      "on the vehicle; in the vehicle",
+      "1"
+    ]
+  ],
+  "还有": [
+    [
+      "háiyǒu",
+      "verb",
+      "còn có; vẫn còn",
+      "to still have; there is also",
+      "1"
+    ],
+    [
+      "háiyǒu",
+      "conjunction",
+      "ngoài ra; hơn nữa",
+      "besides; moreover",
+      "1"
+    ]
+  ],
+  "一路平安": [
+    [
+      "yīlù-píng'ān",
+      "expression",
+      "thượng lộ bình an; đi đường bình an",
+      "have a safe journey",
+      "2"
+    ]
+  ],
+  "一路顺风": [
+    [
+      "yīlù-shùnfēng",
+      "expression",
+      "thuận buồm xuôi gió; đi đường may mắn",
+      "bon voyage; have a smooth journey",
+      "2"
+    ]
+  ],
+  "一部分": [
+    [
+      "yībùfen",
+      "noun",
+      "một phần",
+      "a part; a portion",
+      "2"
+    ]
+  ],
+  "不够": [
+    [
+      "bùgòu",
+      "verb/adverb",
+      "không đủ; chưa đủ",
+      "not enough; insufficient",
+      "2"
+    ]
+  ],
+  "不太": [
+    [
+      "bùtài",
+      "adverb",
+      "không lắm; không quá",
+      "not very; not too",
+      "2"
+    ]
+  ],
+  "不少": [
+    [
+      "bùshǎo",
+      "adjective",
+      "không ít; khá nhiều",
+      "many; quite a few; not few",
+      "2"
+    ]
+  ],
+  "不要": [
+    [
+      "bùyào",
+      "adverb",
+      "đừng; không nên",
+      "don't; should not",
+      "2"
+    ],
+    [
+      "bùyào",
+      "verb",
+      "không muốn; không cần",
+      "not want; not need",
+      "2"
+    ]
+  ],
+  "人数": [
+    [
+      "rénshù",
+      "noun",
+      "số người",
+      "number of people; headcount",
+      "2"
+    ]
+  ],
+  "同时": [
+    [
+      "tóngshí",
+      "adverb/conjunction",
+      "đồng thời; cùng lúc; mặt khác",
+      "at the same time; simultaneously; moreover",
+      "2"
+    ]
+  ],
+  "大声": [
+    [
+      "dàshēng",
+      "adjective/adverb",
+      "to; lớn tiếng",
+      "loud; loudly",
+      "2"
+    ]
+  ],
+  "小声": [
+    [
+      "xiǎoshēng",
+      "adjective/adverb",
+      "nhỏ; nhỏ tiếng",
+      "quiet; in a low voice",
+      "2"
+    ]
+  ],
+  "挺好": [
+    [
+      "tǐnghǎo",
+      "expression/adjective",
+      "khá tốt; cũng tốt",
+      "pretty good; quite good",
+      "2"
+    ]
+  ],
+  "正是": [
+    [
+      "zhèngshì",
+      "verb",
+      "chính là; đúng là",
+      "is exactly; is precisely",
+      "2"
+    ]
+  ],
+  "比如说": [
+    [
+      "bǐrúshuō",
+      "expression",
+      "ví dụ như; chẳng hạn",
+      "for example; for instance",
+      "2"
+    ]
+  ],
+  "爬山": [
+    [
+      "páshān",
+      "verb",
+      "leo núi; đi leo núi",
+      "climb a mountain; go hiking",
+      "2"
+    ]
+  ],
+  "老朋友": [
+    [
+      "lǎopéngyou",
+      "noun",
+      "bạn cũ; bạn lâu năm",
+      "old friend",
+      "2"
+    ]
+  ],
+  "见过": [
+    [
+      "jiànguo",
+      "verb",
+      "đã gặp; từng thấy",
+      "have seen; have met",
+      "2"
+    ]
+  ],
+  "随便": [
+    [
+      "suíbiàn",
+      "adjective",
+      "tùy tiện; tùy ý; thoải mái",
+      "casual; arbitrary; as one pleases",
+      "2"
+    ]
+  ],
+  "一方面": [
+    [
+      "yīfāngmiàn",
+      "noun/adverb",
+      "một mặt; một khía cạnh",
+      "one aspect; on one hand",
+      "3"
+    ]
+  ],
+  "交费": [
+    [
+      "jiāofèi",
+      "verb",
+      "nộp phí; đóng tiền",
+      "pay a fee; pay dues",
+      "3"
+    ]
+  ],
+  "只是": [
+    [
+      "zhǐshì",
+      "adverb",
+      "chỉ; chỉ là",
+      "only; merely",
+      "3"
+    ],
+    [
+      "zhǐshì",
+      "conjunction",
+      "nhưng; chỉ có điều",
+      "but; except that",
+      "3"
+    ]
+  ],
+  "整天": [
+    [
+      "zhěngtiān",
+      "noun/adverb",
+      "cả ngày; suốt ngày",
+      "all day; whole day",
+      "3"
+    ]
+  ],
+  "没用": [
+    [
+      "méiyòng",
+      "adjective/verb",
+      "vô dụng; không có ích",
+      "useless; of no use",
+      "3"
+    ]
+  ],
+  "熟人": [
+    [
+      "shúrén",
+      "noun",
+      "người quen",
+      "acquaintance",
+      "3"
+    ]
+  ],
+  "班级": [
+    [
+      "bānjí",
+      "noun",
+      "lớp; lớp học",
+      "class; class group",
+      "3"
+    ]
+  ],
+  "能不能": [
+    [
+      "néngbunéng",
+      "phrase",
+      "có thể không; có... được không",
+      "can or cannot; is it possible to",
+      "3"
+    ]
+  ],
+  "名牌儿": [
+    [
+      "míngpáir",
+      "noun",
+      "dạng thêm vần \"r\" của \"míngpái\"",
+      "erhua variant of \"míngpái\"",
+      "4"
+    ]
+  ],
+  "有劲儿": [
+    [
+      "yǒujìnr",
+      "adjective/verb",
+      "dạng thêm vần \"r\" của \"yǒujìn\"",
+      "erhua variant of \"yǒujìn\"",
+      "4"
+    ]
+  ],
+  "万一": [
+    [
+      "wànyī",
+      "conjunction",
+      "lỡ như; nhỡ đâu",
+      "in case; if by any chance",
+      "4"
+    ],
+    [
+      "wànyī",
+      "noun",
+      "điều rủi ro; trường hợp bất trắc",
+      "contingency; mishap",
+      "4"
+    ]
+  ],
+  "上个月": [
+    [
+      "shànggeyuè",
+      "noun",
+      "tháng trước",
+      "last month",
+      "4"
+    ]
+  ],
+  "下个月": [
+    [
+      "xiàgeyuè",
+      "noun",
+      "tháng sau",
+      "next month",
+      "4"
+    ]
+  ],
+  "大楼": [
+    [
+      "dàlóu",
+      "noun",
+      "tòa nhà lớn; cao ốc",
+      "large building; high-rise",
+      "4"
+    ]
+  ],
+  "微信": [
+    [
+      "wēixìn",
+      "proper noun",
+      "ứng dụng WeChat",
+      "WeChat",
+      "4"
+    ]
+  ],
+  "总之": [
+    [
+      "zǒngzhī",
+      "conjunction",
+      "tóm lại; nói chung",
+      "in short; in a word; anyway",
+      "4"
+    ]
+  ],
+  "无数": [
+    [
+      "wúshù",
+      "adjective",
+      "vô số; không đếm xuể",
+      "countless; innumerable",
+      "4"
+    ]
+  ],
+  "暖气": [
+    [
+      "nuǎnqì",
+      "noun",
+      "hệ thống sưởi; lò sưởi; hơi ấm",
+      "heating; radiator; central heating",
+      "4"
+    ]
+  ],
+  "独自": [
+    [
+      "dúzì",
+      "adverb",
+      "một mình; tự mình",
+      "alone; by oneself",
+      "4"
+    ]
+  ],
+  "相反": [
+    [
+      "xiāngfǎn",
+      "adjective",
+      "trái ngược; ngược lại",
+      "opposite; contrary",
+      "4"
+    ],
+    [
+      "xiāngfǎn",
+      "conjunction",
+      "ngược lại; trái lại",
+      "on the contrary; conversely",
+      "4"
+    ]
+  ],
+  "而是": [
+    [
+      "érshì",
+      "conjunction",
+      "mà là; mà",
+      "but rather; instead",
+      "4"
+    ]
+  ],
+  "不易": [
+    [
+      "bùyì",
+      "adjective",
+      "không dễ; khó",
+      "not easy; difficult",
+      "5"
+    ]
+  ],
+  "以便": [
+    [
+      "yǐbiàn",
+      "conjunction",
+      "để; nhằm mục đích",
+      "so that; in order to",
+      "5"
+    ]
+  ],
+  "加上": [
+    [
+      "jiāshàng",
+      "conjunction",
+      "hơn nữa; thêm vào đó",
+      "moreover; in addition",
+      "5"
+    ],
+    [
+      "jiāshàng",
+      "verb",
+      "cộng vào; thêm vào",
+      "to add; to put in",
+      "5"
+    ]
+  ],
+  "双手": [
+    [
+      "shuāngshǒu",
+      "noun",
+      "hai tay; đôi tay",
+      "both hands",
+      "5"
+    ]
+  ],
+  "只不过": [
+    [
+      "zhǐbùguò",
+      "adverb",
+      "chỉ là; chỉ có điều",
+      "only; merely; just",
+      "5"
+    ]
+  ],
+  "城里": [
+    [
+      "chénglǐ",
+      "noun",
+      "nội thành; trong thành phố",
+      "inside the city; in town",
+      "5"
+    ]
+  ],
+  "岸上": [
+    [
+      "ànshang",
+      "noun",
+      "trên bờ",
+      "on the shore; ashore",
+      "5"
+    ]
+  ],
+  "总数": [
+    [
+      "zǒngshù",
+      "noun",
+      "tổng số",
+      "total; total number",
+      "5"
+    ]
+  ],
+  "或是": [
+    [
+      "huòshì",
+      "conjunction",
+      "hoặc là; hay là",
+      "or; either",
+      "5"
+    ]
+  ],
+  "正如": [
+    [
+      "zhèngrú",
+      "verb/preposition",
+      "đúng như; chính như",
+      "just as; exactly as",
+      "5"
+    ]
+  ],
+  "水分": [
+    [
+      "shuǐfèn",
+      "noun",
+      "độ ẩm; lượng nước; thành phần nước",
+      "moisture; water content",
+      "5"
+    ],
+    [
+      "shuǐfèn",
+      "noun",
+      "phần không thực; sự thổi phồng",
+      "exaggeration; padding; dubious part",
+      "5"
+    ]
+  ],
+  "灰色": [
+    [
+      "huīsè",
+      "noun/adjective",
+      "màu xám; xám",
+      "gray; grey",
+      "5"
+    ],
+    [
+      "huīsè",
+      "adjective",
+      "u ám; ảm đạm; mờ ám",
+      "gloomy; bleak; ambiguous",
+      "5"
+    ]
+  ],
+  "烤肉": [
+    [
+      "kǎoròu",
+      "noun",
+      "thịt nướng; món nướng",
+      "grilled meat; barbecue",
+      "5"
+    ]
+  ],
+  "烤鸭": [
+    [
+      "kǎoyā",
+      "noun",
+      "vịt quay; vịt nướng",
+      "roast duck",
+      "5"
+    ]
+  ],
+  "热量": [
+    [
+      "rèliàng",
+      "noun",
+      "nhiệt lượng",
+      "heat; heat energy",
+      "5"
+    ],
+    [
+      "rèliàng",
+      "noun",
+      "lượng calo; calo",
+      "calories; caloric content",
+      "5"
+    ]
+  ],
+  "特有": [
+    [
+      "tèyǒu",
+      "adjective",
+      "đặc hữu; riêng có; đặc trưng",
+      "peculiar; characteristic; unique to",
+      "5"
+    ]
+  ],
+  "由此": [
+    [
+      "yóucǐ",
+      "adverb/conjunction",
+      "từ đó; do đó; vì thế",
+      "from this; thus; hence",
+      "5"
+    ]
+  ],
+  "酸甜苦辣": [
+    [
+      "suān-tián-kǔ-là",
+      "expression",
+      "vị chua, ngọt, đắng, cay; bốn vị cơ bản",
+      "sour, sweet, bitter, and spicy flavors",
+      "5"
+    ],
+    [
+      "suān-tián-kǔ-là",
+      "expression",
+      "đắng cay ngọt bùi; mọi trải nghiệm của cuộc sống",
+      "joys and sorrows of life; ups and downs",
+      "5"
+    ]
+  ],
+  "除非": [
+    [
+      "chúfēi",
+      "conjunction/preposition",
+      "trừ khi; chỉ khi",
+      "unless; only if",
+      "5"
+    ]
+  ],
+  "不料": [
+    [
+      "bùliào",
+      "adverb/conjunction",
+      "không ngờ; bất ngờ; nào ngờ",
+      "unexpectedly; to one's surprise",
+      "6"
+    ]
+  ],
+  "为此": [
+    [
+      "wèicǐ",
+      "conjunction/adverb",
+      "vì thế; vì vậy; vì mục đích này",
+      "for this reason; therefore; to this end",
+      "6"
+    ]
+  ],
+  "免得": [
+    [
+      "miǎnde",
+      "conjunction",
+      "để khỏi; kẻo; tránh",
+      "so as not to; lest; to avoid",
+      "6"
+    ]
+  ],
+  "却是": [
+    [
+      "quèshì",
+      "adverb/conjunction",
+      "nhưng lại; thế nhưng lại là",
+      "but is; yet is; however",
+      "6"
+    ]
+  ],
+  "多方面": [
+    [
+      "duōfāngmiàn",
+      "adjective/noun",
+      "nhiều mặt; nhiều phương diện; toàn diện",
+      "many aspects; multifaceted; in many respects",
+      "6"
+    ]
+  ],
+  "就是说": [
+    [
+      "jiùshìshuō",
+      "phrase/conjunction",
+      "tức là; nói cách khác",
+      "that is to say; in other words",
+      "6"
+    ]
+  ],
+  "布满": [
+    [
+      "bùmǎn",
+      "verb",
+      "phủ đầy; rải đầy; đầy",
+      "to be covered with; to be filled with",
+      "6"
+    ]
+  ],
+  "快车": [
+    [
+      "kuàichē",
+      "noun",
+      "tàu nhanh; xe tốc hành; chuyến nhanh",
+      "express train; express bus",
+      "6"
+    ]
+  ],
+  "打牌": [
+    [
+      "dǎpái",
+      "verb",
+      "đánh bài; chơi bài",
+      "to play cards; to play mahjong",
+      "6"
+    ]
+  ],
+  "指着": [
+    [
+      "zhǐzhe",
+      "verb",
+      "chỉ vào; đang chỉ",
+      "to point at; pointing at",
+      "6"
+    ]
+  ],
+  "暴雨": [
+    [
+      "bàoyǔ",
+      "noun",
+      "mưa lớn, mưa như trút nước",
+      "torrential rain, rainstorm",
+      "6"
+    ]
+  ],
+  "有没有": [
+    [
+      "yǒuméiyǒu",
+      "phrase",
+      "có hay không; có… không (dùng để hỏi)",
+      "is there; do you have (used in questions)",
+      "6"
+    ]
+  ],
+  "查出": [
+    [
+      "cháchū",
+      "verb",
+      "phát hiện ra, điều tra ra, tìm ra",
+      "to find out, to discover, to trace",
+      "6"
+    ]
+  ],
+  "民警": [
+    [
+      "mínjǐng",
+      "noun",
+      "công an, cảnh sát nhân dân",
+      "people's police, police officer",
+      "6"
+    ]
+  ],
+  "潜力": [
+    [
+      "qiánlì",
+      "noun",
+      "tiềm năng, tiềm lực",
+      "potential",
+      "6"
+    ]
+  ],
+  "炒作": [
+    [
+      "chǎozuò",
+      "verb",
+      "thổi phồng, đánh bóng, tạo tin giật gân",
+      "to hype up, to sensationalize",
+      "6"
+    ],
+    [
+      "chǎozuò",
+      "verb",
+      "đầu cơ trục lợi (chứng khoán, bất động sản)",
+      "to speculate (for profit)",
+      "6"
+    ]
+  ],
+  "炒股": [
+    [
+      "chǎogǔ",
+      "verb",
+      "chơi chứng khoán, đầu cơ cổ phiếu",
+      "to trade stocks, to speculate in stocks",
+      "6"
+    ]
+  ],
+  "热水": [
+    [
+      "rèshuǐ",
+      "noun",
+      "nước nóng",
+      "hot water",
+      "6"
+    ]
+  ],
+  "热线": [
+    [
+      "rèxiàn",
+      "noun",
+      "đường dây nóng, đường dây liên lạc trực tiếp",
+      "hotline",
+      "6"
+    ]
+  ],
+  "特意": [
+    [
+      "tèyì",
+      "adverb",
+      "cố ý, đặc biệt, riêng",
+      "specially, on purpose",
+      "6"
+    ]
+  ],
+  "用品": [
+    [
+      "yòngpǐn",
+      "noun",
+      "đồ dùng, vật dụng",
+      "supplies, articles, utensils",
+      "6"
+    ]
+  ],
+  "用法": [
+    [
+      "yòngfǎ",
+      "noun",
+      "cách dùng, cách sử dụng",
+      "usage, way of using",
+      "6"
+    ]
+  ],
+  "电力": [
+    [
+      "diànlì",
+      "noun",
+      "điện lực, năng lượng điện",
+      "electric power, electricity",
+      "6"
+    ]
+  ],
+  "省钱": [
+    [
+      "shěngqián",
+      "verb",
+      "tiết kiệm tiền",
+      "to save money",
+      "6"
+    ]
+  ],
+  "自言自语": [
+    [
+      "zìyán-zìyǔ",
+      "expression",
+      "tự nói một mình, lẩm bẩm một mình",
+      "to talk to oneself, to mutter",
+      "6"
+    ]
+  ],
+  "要不然": [
+    [
+      "yàobùrán",
+      "conjunction",
+      "nếu không thì, bằng không",
+      "otherwise, or else",
+      "6"
+    ]
+  ],
+  "要么": [
+    [
+      "yàome",
+      "conjunction",
+      "hoặc là, hay là (chọn một trong hai)",
+      "either... or, or else",
+      "6"
+    ]
+  ],
+  "这就是说": [
+    [
+      "zhèjiùshìshuō",
+      "phrase",
+      "điều đó có nghĩa là, tức là",
+      "that is to say, in other words",
+      "6"
+    ]
+  ],
+  "一个劲儿": [
+    [
+      "yīgejìnr",
+      "adverb",
+      "dạng thêm vần \"r\" của \"yīgèjìn\"",
+      "erhua variant of \"yīgèjìn\"",
+      "7-9"
+    ]
+  ],
+  "兜儿": [
+    [
+      "dōur",
+      "noun/verb",
+      "dạng thêm vần \"r\" của \"dōu\"",
+      "erhua variant of \"dōu\"",
+      "7-9"
+    ]
+  ],
+  "大腕儿": [
+    [
+      "dàwànr",
+      "noun",
+      "dạng thêm vần \"r\" của \"dàwàn\"",
+      "erhua variant of \"dàwàn\"",
+      "7-9"
+    ]
+  ],
+  "茶馆儿": [
+    [
+      "cháguǎnr",
+      "noun",
+      "dạng thêm vần \"r\" của \"cháguǎn\"",
+      "erhua variant of \"cháguǎn\"",
+      "7-9"
+    ]
+  ],
+  "贪玩儿": [
+    [
+      "tānwánr",
+      "verb",
+      "dạng thêm vần \"r\" của \"tānwán\"",
+      "erhua variant of \"tānwán\"",
+      "7-9"
+    ]
+  ],
+  "馅儿": [
+    [
+      "xiànr",
+      "noun",
+      "dạng thêm vần \"r\" của \"xiàn\"",
+      "erhua variant of \"xiàn\"",
+      "7-9"
+    ]
+  ],
+  "一不小心": [
+    [
+      "yībùxiǎoxīn",
+      "phrase",
+      "chỉ một chút sơ suất; lỡ không cẩn thận",
+      "if one is not careful; accidentally",
+      "7-9"
+    ]
+  ],
+  "一举一动": [
+    [
+      "yījǔ-yīdòng",
+      "expression",
+      "từng cử chỉ hành động, mọi hành vi",
+      "every action and movement, every move",
+      "7-9"
+    ]
+  ],
+  "一事无成": [
+    [
+      "yīshì-wúchéng",
+      "expression",
+      "không làm nên việc gì; không có thành tựu nào",
+      "to accomplish nothing; to get nowhere",
+      "7-9"
+    ]
+  ],
+  "一塌糊涂": [
+    [
+      "yītāhútú",
+      "expression",
+      "rối tung, hỗn độn",
+      "in a terrible mess; chaotic",
+      "7-9"
+    ],
+    [
+      "yītāhútú",
+      "expression",
+      "vô cùng, hết mức (dùng sau tính từ)",
+      "extremely; utterly",
+      "7-9"
+    ]
+  ],
+  "一天到晚": [
+    [
+      "yītiān-dàowǎn",
+      "expression",
+      "từ sáng đến tối; suốt ngày",
+      "from morning till night; all day long",
+      "7-9"
+    ]
+  ],
+  "一如既往": [
+    [
+      "yīrú-jìwǎng",
+      "expression",
+      "vẫn như trước; không thay đổi",
+      "as always; as before",
+      "7-9"
+    ]
+  ],
+  "一家人": [
+    [
+      "yījiārén",
+      "noun",
+      "người trong một nhà; người một nhà",
+      "family members; one family",
+      "7-9"
+    ]
+  ],
+  "一帆风顺": [
+    [
+      "yīfān-fēngshùn",
+      "expression",
+      "thuận buồm xuôi gió; mọi việc suôn sẻ",
+      "smooth sailing; everything goes well",
+      "7-9"
+    ]
+  ],
+  "一干二净": [
+    [
+      "yīgān-èrjìng",
+      "expression",
+      "sạch trơn, sạch bong",
+      "completely clean; spotless",
+      "7-9"
+    ],
+    [
+      "yīgān-èrjìng",
+      "expression",
+      "hoàn toàn, dứt khoát (sạch hết)",
+      "completely; thoroughly",
+      "7-9"
+    ]
+  ],
+  "一应俱全": [
+    [
+      "yīyīng-jùquán",
+      "expression",
+      "đầy đủ mọi thứ, không thiếu gì",
+      "everything is available; complete in every respect",
+      "7-9"
+    ]
+  ],
+  "一心一意": [
+    [
+      "yīxīn-yīyì",
+      "expression",
+      "một lòng một dạ; chuyên tâm",
+      "wholeheartedly; with single-minded devotion",
+      "7-9"
+    ]
+  ],
+  "一成不变": [
+    [
+      "yīchéng-bùbiàn",
+      "expression",
+      "không hề thay đổi; rập khuôn",
+      "fixed and unchanging; stereotyped",
+      "7-9"
+    ]
+  ],
+  "一技之长": [
+    [
+      "yījìzhīcháng",
+      "expression",
+      "sở trường; nghề riêng, tay nghề",
+      "a special skill; professional expertise",
+      "7-9"
+    ]
+  ],
+  "一无所有": [
+    [
+      "yīwúsuǒyǒu",
+      "expression",
+      "không có gì cả; trắng tay",
+      "to have nothing at all; penniless",
+      "7-9"
+    ]
+  ],
+  "一无所知": [
+    [
+      "yīwúsuǒzhī",
+      "expression",
+      "không biết gì cả; hoàn toàn mù tịt",
+      "to know nothing about; completely ignorant",
+      "7-9"
+    ]
+  ],
+  "一概而论": [
+    [
+      "yīgài'érlùn",
+      "expression",
+      "đánh đồng; khái quát chung (thường dùng trong câu phủ định)",
+      "to generalize; to treat all alike",
+      "7-9"
+    ]
+  ],
+  "一毛不拔": [
+    [
+      "yīmáo-bùbá",
+      "expression",
+      "keo kiệt, bủn xỉn",
+      "extremely stingy; tight-fisted",
+      "7-9"
+    ]
+  ],
+  "一目了然": [
+    [
+      "yīmù-liǎorán",
+      "expression",
+      "nhìn qua là rõ; rõ ràng minh bạch",
+      "to be clear at a glance",
+      "7-9"
+    ]
+  ],
+  "一筹莫展": [
+    [
+      "yīchóu-mòzhǎn",
+      "expression",
+      "bó tay không có kế gì; hết cách",
+      "to be at one's wit's end; to be unable to do anything",
+      "7-9"
+    ]
+  ],
+  "一经": [
+    [
+      "yījīng",
+      "adverb",
+      "một khi, hễ... là",
+      "once; as soon as",
+      "7-9"
+    ]
+  ],
+  "一言一行": [
+    [
+      "yīyán-yīxíng",
+      "expression",
+      "lời nói và việc làm; từng lời ăn tiếng nói",
+      "every word and deed; words and actions",
+      "7-9"
+    ]
+  ],
+  "一言不发": [
+    [
+      "yīyán-bùfā",
+      "expression",
+      "không nói một lời; im lặng",
+      "not to say a word; to remain silent",
+      "7-9"
+    ]
+  ],
+  "一长一短": [
+    [
+      "yīchángyīduǎn",
+      "expression",
+      "dài ngắn khác nhau; kể lể dài dòng, lắm lời",
+      "one long, one short; to talk at length in a rambling way",
+      "7-9"
+    ]
+  ],
+  "一鼓作气": [
+    [
+      "yīgǔ-zuòqì",
+      "expression",
+      "dồn sức làm một hơi, làm liền mạch đến cùng",
+      "to make a sustained effort; to get something done in one go",
+      "7-9"
+    ]
+  ],
+  "七嘴八舌": [
+    [
+      "qīzuǐ-bāshé",
+      "expression",
+      "nhiều người nói huyên thuyên, rôm rả",
+      "everyone talking at once; a lively, noisy discussion",
+      "7-9"
+    ]
+  ],
+  "万古长青": [
+    [
+      "wàngǔ-chángqīng",
+      "expression",
+      "mãi mãi xanh tươi; trường tồn muôn đời",
+      "to remain forever green; to endure forever",
+      "7-9"
+    ]
+  ],
+  "万无一失": [
+    [
+      "wànwú-yīshī",
+      "expression",
+      "chắc chắn không thể sai sót; vạn vô nhất thất",
+      "absolutely safe; no risk of error",
+      "7-9"
+    ]
+  ],
+  "三番五次": [
+    [
+      "sānfān-wǔcì",
+      "expression",
+      "nhiều lần, năm lần bảy lượt",
+      "again and again; repeatedly",
+      "7-9"
+    ]
+  ],
+  "下一代": [
+    [
+      "xiàyīdài",
+      "noun",
+      "thế hệ kế tiếp; đời sau",
+      "next generation; younger generation",
+      "7-9"
+    ]
+  ],
+  "不为人知": [
+    [
+      "bùwéirénzhī",
+      "expression",
+      "không ai biết; ít người biết đến",
+      "unknown to others; not widely known",
+      "7-9"
+    ]
+  ],
+  "不了了之": [
+    [
+      "bùliǎo-liǎozhī",
+      "expression",
+      "bỏ dở không giải quyết; kết thúc lửng lơ",
+      "to be left unsettled; to end inconclusively",
+      "7-9"
+    ]
+  ],
+  "不亦乐乎": [
+    [
+      "bùyìlèhū",
+      "expression",
+      "vui vẻ lắm; (mỉa) đến mức rối rắm, luống cuống",
+      "extremely happy; (ironically) to no end",
+      "7-9"
+    ]
+  ],
+  "不以为然": [
+    [
+      "bùyǐwéirán",
+      "expression",
+      "không cho là đúng; không tán thành",
+      "to disapprove; to not think so",
+      "7-9"
+    ]
+  ],
+  "不假思索": [
+    [
+      "bùjiǎ-sīsuǒ",
+      "expression",
+      "không cần suy nghĩ; buột miệng, ngay lập tức",
+      "without thinking; readily",
+      "7-9"
+    ]
+  ],
+  "不利于": [
+    [
+      "bùlìyú",
+      "phrase",
+      "bất lợi cho; không có lợi cho",
+      "unfavorable to; disadvantageous to",
+      "7-9"
+    ]
+  ],
+  "不如说": [
+    [
+      "bùrúshuō",
+      "phrase",
+      "chi bằng nói; nói là... thì hơn",
+      "rather; one might say",
+      "7-9"
+    ]
+  ],
+  "不得而知": [
+    [
+      "bùdé'érzhī",
+      "expression",
+      "không thể biết được; chưa rõ",
+      "cannot be known; unknown",
+      "7-9"
+    ]
+  ],
+  "不由自主": [
+    [
+      "bùyóuzìzhǔ",
+      "expression",
+      "không tự chủ được; bất giác",
+      "involuntarily; unable to control oneself",
+      "7-9"
+    ]
+  ],
+  "不相上下": [
+    [
+      "bùxiāng-shàngxià",
+      "expression",
+      "ngang ngửa, không hơn kém nhau",
+      "equally matched; about the same",
+      "7-9"
+    ]
+  ],
+  "不知不觉": [
+    [
+      "bùzhī-bùjué",
+      "expression",
+      "vô tình; không hay biết",
+      "unconsciously; without realizing",
+      "7-9"
+    ]
+  ],
+  "不算": [
+    [
+      "bùsuàn",
+      "phrase",
+      "không tính là; không được coi là",
+      "not count as; not be considered",
+      "7-9"
+    ]
+  ],
+  "不约而同": [
+    [
+      "bùyuē'értóng",
+      "expression",
+      "không hẹn mà cùng; đồng thanh",
+      "to do the same thing without prior agreement; coincidentally",
+      "7-9"
+    ]
+  ],
+  "不翼而飞": [
+    [
+      "bùyì'érfēi",
+      "expression",
+      "không cánh mà bay; biến mất nhanh chóng",
+      "to vanish without a trace; to disappear quickly",
+      "7-9"
+    ]
+  ],
+  "不耻下问": [
+    [
+      "bùchǐ-xiàwèn",
+      "expression",
+      "không ngại hỏi người kém hơn; khiêm tốn học hỏi",
+      "not ashamed to ask one's inferiors; willing to learn from anyone",
+      "7-9"
+    ]
+  ],
+  "不肯": [
+    [
+      "bùkěn",
+      "verb",
+      "không chịu; không đồng ý",
+      "unwilling; to refuse to",
+      "7-9"
+    ]
+  ],
+  "不难": [
+    [
+      "bùnán",
+      "adjective",
+      "không khó; dễ",
+      "not difficult; easy",
+      "7-9"
+    ]
+  ],
+  "与众不同": [
+    [
+      "yǔzhòng-bùtóng",
+      "expression",
+      "khác biệt với mọi người; độc đáo",
+      "different from the rest; distinctive",
+      "7-9"
+    ]
+  ],
+  "与时俱进": [
+    [
+      "yǔshí-jùjìn",
+      "expression",
+      "tiến bộ theo thời đại; cập nhật với thời cuộc",
+      "to keep pace with the times; to move with the times",
+      "7-9"
+    ]
+  ],
+  "与此同时": [
+    [
+      "yǔcǐ-tóngshí",
+      "conjunction/adverb",
+      "đồng thời; cùng lúc đó",
+      "at the same time; meanwhile",
+      "7-9"
+    ]
+  ],
+  "东奔西走": [
+    [
+      "dōngbēn-xīzǒu",
+      "expression",
+      "chạy đông chạy tây; bôn ba khắp nơi",
+      "to rush about; to be on the go",
+      "7-9"
+    ]
+  ],
+  "东张西望": [
+    [
+      "dōngzhāng-xīwàng",
+      "expression",
+      "nhìn ngó khắp nơi; dáo dác",
+      "to look around; to glance about",
+      "7-9"
+    ]
+  ],
+  "举世无双": [
+    [
+      "jǔshì-wúshuāng",
+      "expression",
+      "vô song trên đời; không ai sánh bằng",
+      "unrivaled in the world; peerless",
+      "7-9"
+    ]
+  ],
+  "举世闻名": [
+    [
+      "jǔshì-wénmíng",
+      "expression",
+      "nổi tiếng khắp thế giới",
+      "world-famous; known worldwide",
+      "7-9"
+    ]
+  ],
+  "之所以": [
+    [
+      "zhīsuǒyǐ",
+      "conjunction",
+      "sở dĩ; vì thế",
+      "the reason why; therefore",
+      "7-9"
+    ]
+  ],
+  "乘人之危": [
+    [
+      "chéngrénzhīwēi",
+      "expression",
+      "lợi dụng lúc người khác gặp nguy khó; thừa nước đục thả câu",
+      "to take advantage of someone's misfortune",
+      "7-9"
+    ]
+  ],
+  "乱七八糟": [
+    [
+      "luànqībāzāo",
+      "adjective",
+      "lộn xộn; bừa bãi; rối tung",
+      "messy; chaotic; in disorder",
+      "7-9"
+    ]
+  ],
+  "争先恐后": [
+    [
+      "zhēngxiān-kǒnghòu",
+      "expression",
+      "tranh nhau đi trước; sợ bị chậm sau",
+      "to vie to be first; to rush forward",
+      "7-9"
+    ]
+  ],
+  "争分夺秒": [
+    [
+      "zhēngfēn-duómiǎo",
+      "expression",
+      "tranh thủ từng phút từng giây",
+      "to race against time; to make every minute count",
+      "7-9"
+    ]
+  ],
+  "二手车": [
+    [
+      "èrshǒuchē",
+      "noun",
+      "xe đã qua sử dụng; xe cũ",
+      "used car; second-hand car",
+      "7-9"
+    ]
+  ],
+  "亡羊补牢": [
+    [
+      "wángyáng-bǔláo",
+      "expression",
+      "mất bò mới lo làm chuồng; khắc phục muộn còn hơn không",
+      "to mend the fold after the sheep is lost; better late than never",
+      "7-9"
+    ]
+  ],
+  "人体": [
+    [
+      "réntǐ",
+      "noun",
+      "cơ thể người",
+      "human body",
+      "7-9"
+    ]
+  ],
+  "从容不迫": [
+    [
+      "cóngróng-bùpò",
+      "expression",
+      "ung dung không vội; thong thả tự tại",
+      "calm and unhurried; composed",
+      "7-9"
+    ]
+  ],
+  "从来不": [
+    [
+      "cóngláibù",
+      "adverb",
+      "không bao giờ; chưa từng",
+      "never; not ever",
+      "7-9"
+    ]
+  ],
+  "以免": [
+    [
+      "yǐmiǎn",
+      "conjunction",
+      "để tránh; nhằm tránh",
+      "lest; in order to avoid",
+      "7-9"
+    ]
+  ],
+  "以至于": [
+    [
+      "yǐzhìyú",
+      "conjunction",
+      "đến mức; đến nỗi",
+      "to the extent that; so that",
+      "7-9"
+    ]
+  ],
+  "以身作则": [
+    [
+      "yǐshēn-zuòzé",
+      "expression",
+      "làm gương; nêu gương",
+      "set an example",
+      "7-9"
+    ]
+  ],
+  "任人宰割": [
+    [
+      "rènrén-zǎigē",
+      "expression",
+      "bị người khác tùy ý chà đạp; mặc người khác định đoạt",
+      "be at others' mercy; be trampled on",
+      "7-9"
+    ]
+  ],
+  "众志成城": [
+    [
+      "zhòngzhì-chéngchéng",
+      "expression",
+      "đồng lòng hợp sức; đoàn kết tạo sức mạnh",
+      "unity is strength",
+      "7-9"
+    ]
+  ],
+  "似是而非": [
+    [
+      "sìshì-érfēi",
+      "expression",
+      "có vẻ đúng nhưng thực ra sai; nửa đúng nửa sai",
+      "apparently right but actually wrong",
+      "7-9"
+    ]
+  ],
+  "似曾相识": [
+    [
+      "sìcéng-xiāngshí",
+      "expression",
+      "cảm giác đã từng quen biết; quen quen",
+      "seem familiar",
+      "7-9"
+    ]
+  ],
+  "依依不舍": [
+    [
+      "yīyī-bùshě",
+      "expression",
+      "lưu luyến không nỡ rời",
+      "reluctant to part",
+      "7-9"
+    ]
+  ],
+  "倾家荡产": [
+    [
+      "qīngjiā-dàngchǎn",
+      "expression",
+      "khuynh gia bại sản; mất sạch gia tài",
+      "lose one's entire fortune",
+      "7-9"
+    ]
+  ],
+  "做生意": [
+    [
+      "zuòshēngyi",
+      "verb",
+      "làm ăn; kinh doanh",
+      "do business",
+      "7-9"
+    ]
+  ],
+  "停车位": [
+    [
+      "tíngchēwèi",
+      "noun",
+      "chỗ đỗ xe; bãi đỗ xe",
+      "parking space",
+      "7-9"
+    ]
+  ],
+  "儒家": [
+    [
+      "Rújiā",
+      "proper noun",
+      "Nho gia; Khổng học",
+      "Confucian school; Confucianism",
+      "7-9"
+    ]
+  ],
+  "元宵节": [
+    [
+      "Yuánxiāojié",
+      "proper noun",
+      "Tết Nguyên Tiêu; rằm tháng Giêng",
+      "Lantern Festival",
+      "7-9"
+    ]
+  ],
+  "兢兢业业": [
+    [
+      "jīngjīngyèyè",
+      "adjective",
+      "cần cù; tận tụy; cẩn thận",
+      "conscientious; diligent",
+      "7-9"
+    ]
+  ],
+  "全力以赴": [
+    [
+      "quánlìyǐfù",
+      "expression",
+      "dốc toàn lực; nỗ lực hết mình",
+      "go all out",
+      "7-9"
+    ]
+  ],
+  "全心全意": [
+    [
+      "quánxīn-quányì",
+      "expression",
+      "toàn tâm toàn ý; hết lòng hết dạ",
+      "wholeheartedly",
+      "7-9"
+    ]
+  ],
+  "公益性": [
+    [
+      "gōngyìxìng",
+      "noun",
+      "tính chất công ích; tính phúc lợi công cộng",
+      "public welfare nature",
+      "7-9"
+    ]
+  ],
+  "兴高采烈": [
+    [
+      "xìnggāo-cǎiliè",
+      "adjective",
+      "vui mừng phấn khởi; hào hứng",
+      "jubilant; cheerful",
+      "7-9"
+    ]
+  ],
+  "冷酷无情": [
+    [
+      "lěngkù-wúqíng",
+      "adjective",
+      "lạnh lùng tàn nhẫn; vô tình",
+      "cold and ruthless",
+      "7-9"
+    ]
+  ],
+  "出人意料": [
+    [
+      "chūrényìliào",
+      "expression",
+      "ngoài sức tưởng tượng; bất ngờ",
+      "unexpected; beyond expectations",
+      "7-9"
+    ]
+  ],
+  "出口成章": [
+    [
+      "chūkǒu-chéngzhāng",
+      "expression",
+      "nói năng lưu loát, văn vẻ; lời lẽ như văn chương",
+      "speak fluently and elegantly; words come out as literature",
+      "7-9"
+    ]
+  ],
+  "别具匠心": [
+    [
+      "biéjù-jiàngxīn",
+      "expression",
+      "có cách sáng tạo độc đáo; khéo léo riêng",
+      "show unique ingenuity; have distinctive craftsmanship",
+      "7-9"
+    ]
+  ],
+  "别看": [
+    [
+      "biékàn",
+      "conjunction",
+      "đừng tưởng rằng; tuy rằng",
+      "although it seems; don't be fooled by appearances",
+      "7-9"
+    ]
+  ],
+  "别说": [
+    [
+      "biéshuō",
+      "conjunction",
+      "chưa nói đến; huống chi",
+      "not to mention; let alone",
+      "7-9"
+    ]
+  ],
+  "刮风": [
+    [
+      "guāfēng",
+      "verb",
+      "gió thổi; nổi gió",
+      "the wind blows; be windy",
+      "7-9"
+    ]
+  ],
+  "前无古人": [
+    [
+      "qiánwúgǔrén",
+      "expression",
+      "chưa từng có tiền lệ; xưa nay chưa ai làm được",
+      "unprecedented; without precedent",
+      "7-9"
+    ]
+  ],
+  "前赴后继": [
+    [
+      "qiánfù-hòujì",
+      "expression",
+      "nối tiếp nhau tiến lên; người trước ngã xuống người sau tiếp bước",
+      "advance wave upon wave; successors continue the struggle",
+      "7-9"
+    ]
+  ],
+  "势不可当": [
+    [
+      "shìbùkědāng",
+      "expression",
+      "thế không thể cản; sức mạnh không gì ngăn nổi",
+      "irresistible; unstoppable",
+      "7-9"
+    ]
+  ],
+  "勇往直前": [
+    [
+      "yǒngwǎng-zhíqián",
+      "expression",
+      "dũng cảm tiến thẳng; gan dạ đi tới",
+      "march forward courageously; forge ahead bravely",
+      "7-9"
+    ]
+  ],
+  "化纤": [
+    [
+      "huàxiān",
+      "noun",
+      "sợi hóa học; sợi tổng hợp",
+      "chemical fiber; synthetic fiber",
+      "7-9"
+    ]
+  ],
+  "化险为夷": [
+    [
+      "huàxiǎnwéiyí",
+      "expression",
+      "biến nguy thành an; thoát khỏi nguy hiểm",
+      "turn danger into safety; avert danger",
+      "7-9"
+    ]
+  ],
+  "千军万马": [
+    [
+      "qiānjūn-wànmǎ",
+      "expression",
+      "đội quân đông đảo; lực lượng hùng hậu",
+      "a mighty army; thousands of troops and horses",
+      "7-9"
+    ]
+  ],
+  "千变万化": [
+    [
+      "qiānbiàn-wànhuà",
+      "expression",
+      "biến hóa khôn lường; thay đổi vô cùng",
+      "ever-changing; infinitely variable",
+      "7-9"
+    ]
+  ],
+  "千家万户": [
+    [
+      "qiānjiā-wànhù",
+      "expression",
+      "muôn nhà; mọi gia đình",
+      "thousands of households; every household",
+      "7-9"
+    ]
+  ],
+  "千方百计": [
+    [
+      "qiānfāng-bǎijì",
+      "expression",
+      "dùng đủ mọi cách; trăm phương nghìn kế",
+      "by every possible means; in all sorts of ways",
+      "7-9"
+    ]
+  ],
+  "千钧一发": [
+    [
+      "qiānjūn-yīfà",
+      "expression",
+      "ngàn cân treo sợi tóc; tình thế cực kỳ nguy cấp",
+      "hanging by a thread; in imminent danger",
+      "7-9"
+    ]
+  ],
+  "半场": [
+    [
+      "bànchǎng",
+      "noun",
+      "nửa trận; nửa sân",
+      "half of a game; half court",
+      "7-9"
+    ]
+  ],
+  "半真半假": [
+    [
+      "bànzhēn-bànjiǎ",
+      "expression",
+      "nửa thật nửa giả; thật giả lẫn lộn",
+      "half true half false; partly true partly false",
+      "7-9"
+    ]
+  ],
+  "半途而废": [
+    [
+      "bàntú'érfèi",
+      "expression",
+      "bỏ dở giữa chừng; làm nửa vời rồi bỏ",
+      "give up halfway; leave unfinished",
+      "7-9"
+    ]
+  ],
+  "即便": [
+    [
+      "jíbiàn",
+      "conjunction",
+      "dù cho; cho dù",
+      "even if; though",
+      "7-9"
+    ]
+  ],
+  "原汁原味": [
+    [
+      "yuánzhī-yuánwèi",
+      "expression",
+      "nguyên vị; giữ nguyên bản sắc",
+      "original flavor; authentic",
+      "7-9"
+    ]
+  ],
+  "及其": [
+    [
+      "jíqí",
+      "conjunction",
+      "cùng với; và những... của nó",
+      "and its; as well as",
+      "7-9"
+    ]
+  ],
+  "发愤图强": [
+    [
+      "fāfèn-túqiáng",
+      "expression",
+      "quyết chí vươn lên; nỗ lực làm nên nghiệp lớn",
+      "to work hard to become strong; strive for success",
+      "7-9"
+    ]
+  ],
+  "发扬光大": [
+    [
+      "fāyáng-guāngdà",
+      "expression",
+      "phát huy và làm rạng rỡ",
+      "to carry forward and enhance",
+      "7-9"
+    ]
+  ],
+  "取而代之": [
+    [
+      "qǔ'érdàizhī",
+      "expression",
+      "thay thế; chiếm chỗ",
+      "to take the place of; replace",
+      "7-9"
+    ]
+  ],
+  "受过": [
+    [
+      "shòuguò",
+      "verb",
+      "đã từng nhận; đã từng chịu; đã được",
+      "to have received; to have suffered; to have undergone",
+      "7-9"
+    ]
+  ],
+  "可乘之机": [
+    [
+      "kěchéngzhījī",
+      "expression",
+      "cơ hội để lợi dụng; sơ hở",
+      "opportunity to exploit; loophole",
+      "7-9"
+    ]
+  ],
+  "可歌可泣": [
+    [
+      "kěgē-kěqì",
+      "expression",
+      "cảm động và đáng ca ngợi; huy hoàng bi tráng",
+      "moving and praiseworthy; heroic and touching",
+      "7-9"
+    ]
+  ],
+  "史无前例": [
+    [
+      "shǐwúqiánlì",
+      "expression",
+      "chưa từng có trong lịch sử; vô tiền khoáng hậu",
+      "unprecedented",
+      "7-9"
+    ]
+  ],
+  "司空见惯": [
+    [
+      "sīkōng-jiànguàn",
+      "expression",
+      "chuyện thường ngày; quá quen thuộc",
+      "commonplace; a common sight",
+      "7-9"
+    ]
+  ],
+  "吃喝玩乐": [
+    [
+      "chī-hē-wán-lè",
+      "expression",
+      "ăn chơi hưởng lạc",
+      "to eat, drink and be merry; enjoy oneself",
+      "7-9"
+    ]
+  ],
+  "各奔前程": [
+    [
+      "gèbènqiánchéng",
+      "expression",
+      "mỗi người một ngả; ai lo phận nấy",
+      "each goes his own way; pursue one's own future",
+      "7-9"
+    ]
+  ],
+  "合情合理": [
+    [
+      "héqíng-hélǐ",
+      "expression",
+      "hợp tình hợp lý; thỏa đáng",
+      "fair and reasonable",
+      "7-9"
+    ]
+  ],
+  "同舟共济": [
+    [
+      "tóngzhōu-gòngjì",
+      "expression",
+      "đồng cam cộng khổ; chung sức vượt khó",
+      "to pull together in times of trouble; be in the same boat",
+      "7-9"
+    ]
+  ],
+  "名副其实": [
+    [
+      "míngfùqíshí",
+      "expression",
+      "danh xứng với thực; đúng như tên gọi",
+      "worthy of the name; name matches reality",
+      "7-9"
+    ]
+  ],
+  "后顾之忧": [
+    [
+      "hòugùzhīyōu",
+      "expression",
+      "nỗi lo phía sau; lo lắng về hậu phương",
+      "worries about the future; trouble back home",
+      "7-9"
+    ]
+  ],
+  "吹了": [
+    [
+      "chuīle",
+      "expression",
+      "tan vỡ; tiêu tan; chia tay",
+      "to fall through; to break up",
+      "7-9"
+    ]
+  ],
+  "呼风唤雨": [
+    [
+      "hūfēng-huànyǔ",
+      "expression",
+      "hô mưa gọi gió; có quyền thế lớn",
+      "to summon wind and rain; wield great influence",
+      "7-9"
+    ]
+  ],
+  "哄堂大笑": [
+    [
+      "hōngtáng-dàxiào",
+      "expression",
+      "cả phòng cười phá lên; cười nghiêng ngả",
+      "the whole room bursts into laughter",
+      "7-9"
+    ]
+  ],
+  "喜出望外": [
+    [
+      "xǐchūwàngwài",
+      "expression",
+      "vui mừng ngoài mong đợi; mừng rỡ khôn xiết",
+      "overjoyed beyond expectations",
+      "7-9"
+    ]
+  ],
+  "喜怒哀乐": [
+    [
+      "xǐ-nù-āi-lè",
+      "expression",
+      "vui, giận, buồn, lo; mọi cung bậc cảm xúc",
+      "joys, anger, sorrow, and happiness; all kinds of emotions",
+      "7-9"
+    ]
+  ],
+  "四面八方": [
+    [
+      "sìmiàn-bāfāng",
+      "expression",
+      "khắp bốn phương tám hướng; mọi nơi",
+      "all directions; everywhere",
+      "7-9"
+    ]
+  ],
+  "因人而异": [
+    [
+      "yīnrén'éryì",
+      "expression",
+      "tùy từng người mà khác nhau",
+      "vary from person to person",
+      "7-9"
+    ]
+  ],
+  "土生土长": [
+    [
+      "tǔshēng-tǔzhǎng",
+      "expression",
+      "sinh ra và lớn lên tại địa phương; chính gốc địa phương",
+      "born and bred locally; native",
+      "7-9"
+    ]
+  ],
+  "坚持不懈": [
+    [
+      "jiānchí-bùxiè",
+      "expression",
+      "kiên trì không ngừng; bền bỉ đến cùng",
+      "persevere unremittingly",
+      "7-9"
+    ]
+  ],
+  "垂头丧气": [
+    [
+      "chuítóu-sàngqì",
+      "expression",
+      "ủ rũ chán nản; mất tinh thần",
+      "downcast and dejected",
+      "7-9"
+    ]
+  ],
+  "外企": [
+    [
+      "wàiqǐ",
+      "noun",
+      "công ty nước ngoài",
+      "foreign company; foreign enterprise",
+      "7-9"
+    ]
+  ],
+  "多年来": [
+    [
+      "duōniánlái",
+      "phrase",
+      "trong nhiều năm qua; bao năm qua",
+      "over the years; for many years",
+      "7-9"
+    ]
+  ],
+  "夜以继日": [
+    [
+      "yèyǐjìrì",
+      "expression",
+      "ngày đêm không nghỉ; làm việc suốt ngày đêm",
+      "day and night; around the clock",
+      "7-9"
+    ]
+  ],
+  "大公无私": [
+    [
+      "dàgōng-wúsī",
+      "expression",
+      "công bằng không tư lợi; vô tư chí công",
+      "selfless and impartial",
+      "7-9"
+    ]
+  ],
+  "大包大揽": [
+    [
+      "dàbāo-dàlǎn",
+      "expression",
+      "ôm đồm hết mọi việc; bao biện làm thay",
+      "take on everything; monopolize all tasks",
+      "7-9"
+    ]
+  ],
+  "大吃一惊": [
+    [
+      "dàchī-yījīng",
+      "expression",
+      "vô cùng kinh ngạc; giật mình",
+      "be greatly shocked; be astonished",
+      "7-9"
+    ]
+  ],
+  "大同小异": [
+    [
+      "dàtóng-xiǎoyì",
+      "expression",
+      "nhìn chung giống nhau, chỉ khác chút ít",
+      "largely the same with minor differences",
+      "7-9"
+    ]
+  ],
+  "大名鼎鼎": [
+    [
+      "dàmíng-dǐngdǐng",
+      "expression",
+      "nổi tiếng lừng lẫy; rất nổi danh",
+      "famous; renowned",
+      "7-9"
+    ]
+  ],
+  "大家庭": [
+    [
+      "dàjiātíng",
+      "noun",
+      "đại gia đình; tập thể lớn",
+      "big family; large community",
+      "7-9"
+    ]
+  ],
+  "大惊小怪": [
+    [
+      "dàjīng-xiǎoguài",
+      "expression",
+      "chuyện bé xé ra to; làm quá lên",
+      "make a fuss over trifles",
+      "7-9"
+    ]
+  ],
+  "大有可为": [
+    [
+      "dàyǒu-kěwéi",
+      "expression",
+      "có nhiều triển vọng; có thể làm nên chuyện lớn",
+      "have great prospects; be promising",
+      "7-9"
+    ]
+  ],
+  "大模大样": [
+    [
+      "dàmú-dàyàng",
+      "expression",
+      "ra vẻ ta đây; ung dung tự đắc",
+      "in a self-important manner; ostentatiously",
+      "7-9"
+    ]
+  ],
+  "大街小巷": [
+    [
+      "dàjiē-xiǎoxiàng",
+      "expression",
+      "khắp phố lớn ngõ nhỏ; mọi ngõ ngách",
+      "streets and alleys; everywhere in town",
+      "7-9"
+    ]
+  ],
+  "天经地义": [
+    [
+      "tiānjīng-dìyì",
+      "expression",
+      "đương nhiên, hiển nhiên, lẽ đương nhiên",
+      "right and proper; perfectly justified",
+      "7-9"
+    ]
+  ],
+  "天长地久": [
+    [
+      "tiāncháng-dìjiǔ",
+      "expression",
+      "lâu dài, mãi mãi, bền lâu như trời đất",
+      "enduring as heaven and earth; everlasting",
+      "7-9"
+    ]
+  ],
+  "头头是道": [
+    [
+      "tóutóu-shìdào",
+      "expression",
+      "rõ ràng, mạch lạc, có đầu có đuôi",
+      "clear and logical; systematic and well-organized",
+      "7-9"
+    ]
+  ],
+  "奇花异草": [
+    [
+      "qíhuā-yìcǎo",
+      "expression",
+      "hoa cỏ quý hiếm, hoa lạ cỏ lạ",
+      "exotic flowers and rare plants",
+      "7-9"
+    ]
+  ],
+  "好心人": [
+    [
+      "hǎoxīnrén",
+      "noun",
+      "người tốt bụng, người có lòng tốt",
+      "kind-hearted person; good Samaritan",
+      "7-9"
+    ]
+  ],
+  "好歹": [
+    [
+      "hǎodǎi",
+      "noun",
+      "hay dở, tốt xấu; điều tốt điều xấu",
+      "good and bad; merits and demerits",
+      "7-9"
+    ],
+    [
+      "hǎodǎi",
+      "adverb",
+      "dù sao, dẫu sao; ít nhất cũng",
+      "anyhow; at least",
+      "7-9"
+    ]
+  ],
+  "如果说": [
+    [
+      "rúguǒshuō",
+      "phrase",
+      "nếu nói rằng, nếu như",
+      "if; if one were to say",
+      "7-9"
+    ]
+  ],
+  "如醉如痴": [
+    [
+      "rúzuì-rúchī",
+      "expression",
+      "say mê, ngây ngất, mê mẩn như say như dại",
+      "intoxicated; spellbound; fascinated",
+      "7-9"
+    ]
+  ],
+  "学艺": [
+    [
+      "xuéyì",
+      "verb",
+      "học nghề, học tay nghề",
+      "to learn a trade; to study a craft",
+      "7-9"
+    ]
+  ],
+  "守株待兔": [
+    [
+      "shǒuzhū-dàitù",
+      "expression",
+      "ôi thụ đãi thỏ, ngồi chờ sung rụng, ỷ lại vào may mắn",
+      "to wait for windfalls; to cling to a stroke of luck instead of working",
+      "7-9"
+    ]
+  ],
+  "实事求是": [
+    [
+      "shíshì-qiúshì",
+      "expression",
+      "thực sự cầu thị, xuất phát từ thực tế, tôn trọng sự thật",
+      "to seek truth from facts; realistic and pragmatic",
+      "7-9"
+    ]
+  ],
+  "实话实说": [
+    [
+      "shíhuà-shíshuō",
+      "expression",
+      "nói thật, thật thà nói thẳng",
+      "to speak the truth; to be frank",
+      "7-9"
+    ]
+  ],
+  "家喻户晓": [
+    [
+      "jiāyù-hùxiǎo",
+      "expression",
+      "ai ai cũng biết, khắp nơi đều biết",
+      "known to every household; universally known",
+      "7-9"
+    ]
+  ],
+  "家家户户": [
+    [
+      "jiājiāhùhù",
+      "noun",
+      "mọi nhà, từng hộ gia đình",
+      "every household; all families",
+      "7-9"
+    ]
+  ],
+  "容光焕发": [
+    [
+      "róngguāng-huànfā",
+      "expression",
+      "mặt mày rạng rỡ, dung nhan tươi tắn",
+      "glowing with health; radiant",
+      "7-9"
+    ]
+  ],
+  "密不可分": [
+    [
+      "mìbùkěfēn",
+      "expression",
+      "gắn bó khăng khít, không thể tách rời",
+      "inseparable; closely linked",
+      "7-9"
+    ]
+  ],
+  "寥寥无几": [
+    [
+      "liáoliáo-wújǐ",
+      "expression",
+      "lèo tèo, rất ít, chẳng được bao nhiêu",
+      "very few; scanty",
+      "7-9"
+    ]
+  ],
+  "小心翼翼": [
+    [
+      "xiǎoxīn-yìyì",
+      "expression",
+      "hết sức cẩn thận, dè dặt, thận trọng từng li từng tí",
+      "with great care; cautiously",
+      "7-9"
+    ]
+  ],
+  "小溪": [
+    [
+      "xiǎoxī",
+      "noun",
+      "suối nhỏ, con lạch nhỏ",
+      "small stream; brook",
+      "7-9"
+    ]
+  ],
+  "少量": [
+    [
+      "shǎoliàng",
+      "adjective",
+      "lượng nhỏ, một ít, số lượng ít",
+      "a small amount; a little",
+      "7-9"
+    ]
+  ],
+  "层出不穷": [
+    [
+      "céngchū-bùqióng",
+      "expression",
+      "liên tục xuất hiện không ngừng; nối tiếp nhau xuất hiện",
+      "emerge endlessly; keep appearing",
+      "7-9"
+    ]
+  ],
+  "居高临下": [
+    [
+      "jūgāo-línxià",
+      "expression",
+      "ở vị trí cao nhìn xuống",
+      "occupy high ground and look down",
+      "7-9"
+    ],
+    [
+      "jūgāo-línxià",
+      "expression",
+      "có thế áp đảo; giọng điệu trịch thượng",
+      "be in a commanding position; condescending",
+      "7-9"
+    ]
+  ],
+  "山顶": [
+    [
+      "shāndǐng",
+      "noun",
+      "đỉnh núi",
+      "mountain peak; summit",
+      "7-9"
+    ]
+  ],
+  "岂有此理": [
+    [
+      "qǐyǒucǐlǐ",
+      "expression",
+      "thật vô lý; không thể chấp nhận được",
+      "outrageous; absurd",
+      "7-9"
+    ]
+  ],
+  "川流不息": [
+    [
+      "chuānliú-bùxī",
+      "expression",
+      "dòng chảy không ngừng; đông đúc không dứt",
+      "flow continuously; endless stream",
+      "7-9"
+    ]
+  ],
+  "左顾右盼": [
+    [
+      "zuǒgù-yòupàn",
+      "expression",
+      "nhìn quanh nhìn lại; ngó trước ngó sau",
+      "look around; glance left and right",
+      "7-9"
+    ],
+    [
+      "zuǒgù-yòupàn",
+      "expression",
+      "do dự, chần chừ",
+      "hesitate; waver",
+      "7-9"
+    ]
+  ],
+  "帐子": [
+    [
+      "zhàngzi",
+      "noun",
+      "màn; mùng",
+      "bed curtain; mosquito net",
+      "7-9"
+    ]
+  ],
+  "应有尽有": [
+    [
+      "yīngyǒu-jìnyǒu",
+      "expression",
+      "có đủ mọi thứ; đầy đủ không thiếu gì",
+      "have everything one could wish for; fully stocked",
+      "7-9"
+    ]
+  ],
+  "异口同声": [
+    [
+      "yìkǒu-tóngshēng",
+      "expression",
+      "đồng thanh; mọi người cùng nói một lời",
+      "with one voice; unanimously",
+      "7-9"
+    ]
+  ],
+  "异想天开": [
+    [
+      "yìxiǎng-tiānkāi",
+      "expression",
+      "nghĩ viển vông; có ý tưởng kỳ quặc",
+      "have wild fantasies; whimsical",
+      "7-9"
+    ]
+  ],
+  "弄虚作假": [
+    [
+      "nòngxū-zuòjiǎ",
+      "expression",
+      "làm giả; gian dối",
+      "practice fraud; resort to deception",
+      "7-9"
+    ]
+  ],
+  "引人注目": [
+    [
+      "yǐnrén-zhùmù",
+      "expression",
+      "thu hút sự chú ý; nổi bật",
+      "attract attention; eye-catching",
+      "7-9"
+    ]
+  ],
+  "引经据典": [
+    [
+      "yǐnjīng-jùdiǎn",
+      "expression",
+      "dẫn kinh điển; viện dẫn sách vở",
+      "quote classics; cite authorities",
+      "7-9"
+    ]
+  ],
+  "张灯结彩": [
+    [
+      "zhāngdēng-jiécǎi",
+      "expression",
+      "treo đèn kết hoa; trang hoàng rực rỡ",
+      "decorate with lights and festoons",
+      "7-9"
+    ]
+  ],
+  "当之无愧": [
+    [
+      "dāngzhīwúkuì",
+      "expression",
+      "xứng đáng không hổ thẹn; hoàn toàn xứng đáng",
+      "fully deserve; be worthy",
+      "7-9"
+    ]
+  ],
+  "当务之急": [
+    [
+      "dāngwùzhījí",
+      "noun/expression",
+      "việc cấp bách trước mắt; ưu tiên hàng đầu",
+      "pressing matter; top priority",
+      "7-9"
+    ]
+  ],
+  "形形色色": [
+    [
+      "xíngxíngsèsè",
+      "adjective",
+      "đủ loại; muôn hình muôn vẻ",
+      "various; all kinds of",
+      "7-9"
+    ]
+  ],
+  "形影不离": [
+    [
+      "xíngyǐng-bùlí",
+      "expression",
+      "hình với bóng không rời; luôn gắn bó",
+      "inseparable; always together",
+      "7-9"
+    ]
+  ],
+  "得不偿失": [
+    [
+      "débùchángshī",
+      "expression",
+      "lợi chẳng bù hại; mất nhiều hơn được",
+      "gains do not offset losses; not worth it",
+      "7-9"
+    ]
+  ],
+  "得天独厚": [
+    [
+      "détiāndúhòu",
+      "expression",
+      "có điều kiện ưu đãi tự nhiên; may mắn hơn người",
+      "be richly endowed by nature; have unique advantages",
+      "7-9"
+    ]
+  ],
+  "得意扬扬": [
+    [
+      "déyì-yángyáng",
+      "expression",
+      "vênh váo tự đắc; đắc chí",
+      "smug; self-satisfied",
+      "7-9"
+    ]
+  ],
+  "得益于": [
+    [
+      "déyìyú",
+      "verb",
+      "nhờ vào; được lợi từ",
+      "benefit from; thanks to",
+      "7-9"
+    ]
+  ],
+  "循序渐进": [
+    [
+      "xúnxù-jiànjìn",
+      "expression",
+      "tuần tự tiến bước; từng bước một",
+      "proceed step by step",
+      "7-9"
+    ]
+  ],
+  "微不足道": [
+    [
+      "wēibùzúdào",
+      "expression",
+      "không đáng kể; nhỏ bé",
+      "insignificant; negligible",
+      "7-9"
+    ]
+  ],
+  "心安理得": [
+    [
+      "xīn'ān-lǐdé",
+      "expression",
+      "thoải mái trong lòng; thấy hợp lý",
+      "feel at ease and justified",
+      "7-9"
+    ]
+  ],
+  "心急如焚": [
+    [
+      "xīnjí-rúfén",
+      "expression",
+      "nóng ruột như lửa đốt; vô cùng sốt ruột",
+      "burning with anxiety",
+      "7-9"
+    ]
+  ],
+  "心想事成": [
+    [
+      "xīnxiǎng-shìchéng",
+      "expression",
+      "mọi việc như ý; mong gì được nấy",
+      "may all your wishes come true",
+      "7-9"
+    ]
+  ],
+  "必不可少": [
+    [
+      "bìbùkěshǎo",
+      "expression",
+      "không thể thiếu; thiết yếu",
+      "indispensable; essential",
+      "7-9"
+    ]
+  ],
+  "忍饥挨饿": [
+    [
+      "rěnjī-ái'è",
+      "expression",
+      "nhịn đói chịu khổ; chịu cảnh đói khát",
+      "endure hunger and starvation",
+      "7-9"
+    ]
+  ],
+  "忘掉": [
+    [
+      "wàngdiào",
+      "verb",
+      "quên đi; xóa bỏ khỏi trí nhớ",
+      "forget; let go",
+      "7-9"
+    ]
+  ],
+  "念念不忘": [
+    [
+      "niànniàn-bùwàng",
+      "expression",
+      "không nguôi nhớ; luôn ghi nhớ",
+      "never forget; keep thinking of",
+      "7-9"
+    ]
+  ],
+  "忽高忽低": [
+    [
+      "hūgāo-hūdī",
+      "expression",
+      "lúc cao lúc thấp; thất thường",
+      "now high, now low; fluctuating",
+      "7-9"
+    ]
+  ],
+  "怀着": [
+    [
+      "huáizhe",
+      "verb",
+      "mang trong lòng; ấp ủ",
+      "harbor; cherish",
+      "7-9"
+    ]
+  ],
+  "思前想后": [
+    [
+      "sīqián-xiǎnghòu",
+      "expression",
+      "suy trước nghĩ sau; đắn đo",
+      "ponder over; think back and forth",
+      "7-9"
+    ]
+  ],
+  "怡然自得": [
+    [
+      "yírán-zìdé",
+      "expression",
+      "vui vẻ tự đắc; thanh thản tự tại",
+      "happy and self-satisfied; contented",
+      "7-9"
+    ]
+  ],
+  "恍然大悟": [
+    [
+      "huǎngrán-dàwù",
+      "expression",
+      "bỗng nhiên hiểu ra; bừng tỉnh",
+      "suddenly realize; see the light",
+      "7-9"
+    ]
+  ],
+  "息息相关": [
+    [
+      "xīxī-xiāngguān",
+      "expression",
+      "gắn bó mật thiết; liên quan chặt chẽ",
+      "closely linked; closely related",
+      "7-9"
+    ]
+  ],
+  "恰如其分": [
+    [
+      "qiàrú-qífèn",
+      "expression",
+      "thỏa đáng; đúng mức",
+      "appropriate; just right",
+      "7-9"
+    ]
+  ],
+  "恰恰相反": [
+    [
+      "qiàqiàxiāngfǎn",
+      "expression",
+      "trái lại; hoàn toàn ngược lại",
+      "on the contrary; just the opposite",
+      "7-9"
+    ]
+  ],
+  "恼羞成怒": [
+    [
+      "nǎoxiū-chéngnù",
+      "expression",
+      "tức giận vì bẽ mặt; xấu hổ hóa giận",
+      "become angry from embarrassment",
+      "7-9"
+    ]
+  ],
+  "患病": [
+    [
+      "huànbìng",
+      "verb",
+      "mắc bệnh; bị ốm",
+      "to fall ill; to suffer from an illness",
+      "7-9"
+    ]
+  ],
+  "情不自禁": [
+    [
+      "qíngbùzìjīn",
+      "expression",
+      "không kiềm chế được cảm xúc; không nhịn được",
+      "cannot help oneself; overcome with emotion",
+      "7-9"
+    ]
+  ],
+  "惊天动地": [
+    [
+      "jīngtiān-dòngdì",
+      "expression",
+      "long trời lở đất; chấn động lớn",
+      "earth-shaking; world-stirring",
+      "7-9"
+    ]
+  ],
+  "惊慌失措": [
+    [
+      "jīnghuāng-shīcuò",
+      "expression",
+      "hoảng hốt mất bình tĩnh; luống cuống",
+      "panic-stricken; flustered",
+      "7-9"
+    ]
+  ],
+  "想方设法": [
+    [
+      "xiǎngfāng-shèfǎ",
+      "expression",
+      "nghĩ mọi cách; tìm đủ mọi cách",
+      "to try every means; to think of all ways",
+      "7-9"
+    ]
+  ],
+  "愁眉苦脸": [
+    [
+      "chóuméi-kǔliǎn",
+      "expression",
+      "mặt mày ủ ê; vẻ mặt lo lắng buồn bã",
+      "worried and sad-faced; frowning",
+      "7-9"
+    ]
+  ],
+  "愈演愈烈": [
+    [
+      "yùyǎn-yùliè",
+      "expression",
+      "ngày càng gay gắt; ngày càng nghiêm trọng",
+      "to become increasingly intense; to grow worse",
+      "7-9"
+    ]
+  ],
+  "意料之外": [
+    [
+      "yìliàozhīwài",
+      "expression",
+      "ngoài dự đoán; bất ngờ",
+      "unexpected; beyond expectations",
+      "7-9"
+    ]
+  ],
+  "愚公移山": [
+    [
+      "yúgōng-yíshān",
+      "expression",
+      "tinh thần kiên trì bền bỉ; quyết tâm dời núi",
+      "perseverance; the spirit of the foolish old man who moved mountains",
+      "7-9"
+    ]
+  ],
+  "成千上万": [
+    [
+      "chéngqiān-shàngwàn",
+      "expression",
+      "hàng nghìn hàng vạn; rất nhiều",
+      "thousands upon thousands; a great number",
+      "7-9"
+    ]
+  ],
+  "成群结队": [
+    [
+      "chéngqún-jiéduì",
+      "expression",
+      "từng đàn từng lũ; tụ tập thành nhóm",
+      "in groups; in crowds",
+      "7-9"
+    ]
+  ],
+  "截然不同": [
+    [
+      "jiérán-bùtóng",
+      "expression",
+      "hoàn toàn khác biệt; khác một trời một vực",
+      "completely different; entirely distinct",
+      "7-9"
+    ]
+  ],
+  "所作所为": [
+    [
+      "suǒzuò-suǒwéi",
+      "noun",
+      "những việc đã làm; hành vi",
+      "deeds; actions; what one has done",
+      "7-9"
+    ]
+  ],
+  "抑扬顿挫": [
+    [
+      "yìyáng-dùncuò",
+      "expression",
+      "lên xuống nhịp nhàng; âm điệu trầm bổng",
+      "cadence; modulation of voice",
+      "7-9"
+    ]
+  ],
+  "持之以恒": [
+    [
+      "chízhī-yǐhéng",
+      "expression",
+      "kiên trì bền bỉ; giữ vững đến cùng",
+      "to persevere; to persist",
+      "7-9"
+    ]
+  ],
+  "指手画脚": [
+    [
+      "zhǐshǒu-huàjiǎo",
+      "expression",
+      "chỉ trỏ lung tung; sai bảo này nọ",
+      "to gesticulate; to order people around",
+      "7-9"
+    ]
+  ],
+  "损人利己": [
+    [
+      "sǔnrén-lìjǐ",
+      "expression",
+      "hại người lợi mình; vụ lợi trên nỗi khổ của người khác",
+      "to benefit oneself at others' expense",
+      "7-9"
+    ]
+  ],
+  "换成": [
+    [
+      "huànchéng",
+      "verb",
+      "đổi thành; thay bằng",
+      "to change into; to replace with",
+      "7-9"
+    ]
+  ],
+  "换言之": [
+    [
+      "huànyánzhī",
+      "phrase",
+      "nói cách khác",
+      "in other words",
+      "7-9"
+    ]
+  ],
+  "接二连三": [
+    [
+      "jiē'èr-liánsān",
+      "expression",
+      "liên tiếp; hết cái này đến cái khác",
+      "one after another; in quick succession",
+      "7-9"
+    ]
+  ],
+  "措手不及": [
+    [
+      "cuòshǒu-bùjí",
+      "expression",
+      "trở tay không kịp; bị động bất ngờ",
+      "caught unprepared; unable to react in time",
+      "7-9"
+    ]
+  ],
+  "提心吊胆": [
+    [
+      "tíxīn-diàodǎn",
+      "expression",
+      "lo lắng thấp thỏm; sợ hãi",
+      "anxious and fearful; on tenterhooks",
+      "7-9"
+    ]
+  ],
+  "改邪归正": [
+    [
+      "gǎixié-guīzhèng",
+      "expression",
+      "hoàn lương; sửa sai quay về đường ngay",
+      "mend one's ways; turn over a new leaf",
+      "7-9"
+    ]
+  ],
+  "斩草除根": [
+    [
+      "zhǎncǎo-chúgēn",
+      "expression",
+      "nhổ cỏ tận gốc; trừ hậu họa",
+      "eliminate root and branch; eradicate completely",
+      "7-9"
+    ]
+  ],
+  "新手": [
+    [
+      "xīnshǒu",
+      "noun",
+      "người mới; tay mơ",
+      "novice; beginner",
+      "7-9"
+    ]
+  ],
+  "新陈代谢": [
+    [
+      "xīnchén-dàixiè",
+      "noun",
+      "sự trao đổi chất; sự thay cũ đổi mới",
+      "metabolism; replacement of old with new",
+      "7-9"
+    ]
+  ],
+  "无可厚非": [
+    [
+      "wúkěhòufēi",
+      "expression",
+      "không thể trách móc; có thể chấp nhận",
+      "blameless; understandable",
+      "7-9"
+    ]
+  ],
+  "无可奈何": [
+    [
+      "wúkěnàihé",
+      "expression",
+      "không còn cách nào; bất lực",
+      "helpless; have no alternative",
+      "7-9"
+    ]
+  ],
+  "无可奉告": [
+    [
+      "wúkěfènggào",
+      "expression",
+      "không thể tiết lộ; miễn bình luận",
+      "no comment; cannot disclose",
+      "7-9"
+    ]
+  ],
+  "无家可归": [
+    [
+      "wújiā-kěguī",
+      "expression",
+      "không nhà không cửa; vô gia cư",
+      "homeless",
+      "7-9"
+    ]
+  ],
+  "无微不至": [
+    [
+      "wúwēi-bùzhì",
+      "expression",
+      "chu đáo tận tình; không sót chi tiết nhỏ",
+      "meticulous and considerate in every way",
+      "7-9"
+    ]
+  ],
+  "无忧无虑": [
+    [
+      "wúyōu-wúlǜ",
+      "expression",
+      "vô tư; không lo lắng",
+      "carefree",
+      "7-9"
+    ]
+  ],
+  "无恶不作": [
+    [
+      "wú'è-bùzuò",
+      "expression",
+      "không việc ác nào không làm; vô cùng hung ác",
+      "commit every evil; utterly wicked",
+      "7-9"
+    ]
+  ],
+  "无情无义": [
+    [
+      "wúqíng-wúyì",
+      "expression",
+      "vô tình vô nghĩa; bạc bẽo",
+      "heartless and ungrateful; devoid of human feeling",
+      "7-9"
+    ]
+  ],
+  "无所事事": [
+    [
+      "wúsuǒshìshì",
+      "expression",
+      "không làm gì cả; nhàn rỗi",
+      "idle; doing nothing",
+      "7-9"
+    ]
+  ],
+  "无所作为": [
+    [
+      "wúsuǒzuòwéi",
+      "expression",
+      "không làm nên việc gì; không có thành tựu",
+      "accomplish nothing; lack achievement",
+      "7-9"
+    ]
+  ],
+  "无比": [
+    [
+      "wúbǐ",
+      "adjective/adverb",
+      "không gì sánh bằng; vô cùng",
+      "incomparable; extremely",
+      "7-9"
+    ]
+  ],
+  "无济于事": [
+    [
+      "wújìyúshì",
+      "expression",
+      "không giúp ích gì; vô ích",
+      "of no help; to no avail",
+      "7-9"
+    ]
+  ],
+  "无精打采": [
+    [
+      "wújīng-dǎcǎi",
+      "expression",
+      "uể oải; thiếu sức sống",
+      "listless; dispirited",
+      "7-9"
+    ]
+  ],
+  "无线": [
+    [
+      "wúxiàn",
+      "adjective",
+      "không dây",
+      "wireless",
+      "7-9"
+    ]
+  ],
+  "无能": [
+    [
+      "wúnéng",
+      "adjective",
+      "kém cỏi; không có năng lực; bất tài",
+      "incompetent; incapable",
+      "7-9"
+    ]
+  ],
+  "无能为力": [
+    [
+      "wúnéngwéilì",
+      "expression",
+      "bất lực; không thể làm gì được",
+      "powerless; unable to do anything about it",
+      "7-9"
+    ]
+  ],
+  "无话可说": [
+    [
+      "wúhuà-kěshuō",
+      "expression",
+      "không còn gì để nói; không có lời nào để nói",
+      "to have nothing to say; speechless",
+      "7-9"
+    ]
+  ],
+  "日新月异": [
+    [
+      "rìxīn-yuèyì",
+      "expression",
+      "thay đổi từng ngày; mỗi ngày một mới",
+      "changing rapidly; with each passing day",
+      "7-9"
+    ]
+  ],
+  "时好时坏": [
+    [
+      "shíhǎo-shíhuài",
+      "expression",
+      "lúc tốt lúc xấu; thất thường",
+      "sometimes good, sometimes bad; fluctuating",
+      "7-9"
+    ]
+  ],
+  "显而易见": [
+    [
+      "xiǎn'éryìjiàn",
+      "adjective",
+      "rõ ràng; hiển nhiên; dễ thấy",
+      "obvious; evident; clear",
+      "7-9"
+    ]
+  ],
+  "晒太阳": [
+    [
+      "shàitàiyáng",
+      "verb",
+      "phơi nắng; tắm nắng",
+      "to bask in the sun; to sunbathe",
+      "7-9"
+    ]
+  ],
+  "有口无心": [
+    [
+      "yǒukǒu-wúxīn",
+      "expression",
+      "nói mà không suy nghĩ; vô tâm; nói cho qua",
+      "to speak carelessly without meaning harm",
+      "7-9"
+    ]
+  ],
+  "有声有色": [
+    [
+      "yǒushēng-yǒusè",
+      "expression",
+      "sôi nổi; sống động; hấp dẫn",
+      "vivid and impressive; lively",
+      "7-9"
+    ]
+  ],
+  "有所不同": [
+    [
+      "yǒusuǒbùtóng",
+      "expression",
+      "có chút khác biệt; có phần khác nhau",
+      "to differ somewhat; to be somewhat different",
+      "7-9"
+    ]
+  ],
+  "有朝一日": [
+    [
+      "yǒuzhāo-yīrì",
+      "expression",
+      "một ngày nào đó; có ngày",
+      "some day; one day",
+      "7-9"
+    ]
+  ],
+  "有的放矢": [
+    [
+      "yǒudì-fàngshǐ",
+      "expression",
+      "có mục tiêu rõ ràng; nhắm đúng đích",
+      "to have a clear target; well-targeted",
+      "7-9"
+    ]
+  ],
+  "朝三暮四": [
+    [
+      "zhāosān-mùsì",
+      "expression",
+      "thay đổi thất thường; trước sau bất nhất",
+      "to chop and change; fickle",
+      "7-9"
+    ]
+  ],
+  "朝夕相处": [
+    [
+      "zhāoxī-xiāngchǔ",
+      "expression",
+      "ngày ngày gần gũi nhau; sống chung hằng ngày",
+      "to be together day and night; to spend every day together",
+      "7-9"
+    ]
+  ],
+  "朝气蓬勃": [
+    [
+      "zhāoqì-péngbó",
+      "expression",
+      "tràn đầy sức sống; đầy nhiệt huyết",
+      "full of youthful vigor; vibrant",
+      "7-9"
+    ]
+  ],
+  "杂乱无章": [
+    [
+      "záluàn-wúzhāng",
+      "adjective",
+      "lộn xộn; lung tung; không có trật tự",
+      "disorderly; chaotic; messy",
+      "7-9"
+    ]
+  ],
+  "来年": [
+    [
+      "láinián",
+      "noun",
+      "năm sau; sang năm",
+      "next year; the coming year",
+      "7-9"
+    ]
+  ],
+  "极少数": [
+    [
+      "jíshǎoshù",
+      "noun",
+      "số rất ít; thiểu số rất nhỏ",
+      "a very small number; a tiny minority",
+      "7-9"
+    ]
+  ],
+  "横七竖八": [
+    [
+      "héngqī-shùbā",
+      "expression",
+      "ngổn ngang; lung tung; bừa bộn",
+      "scattered about in disorder; at sixes and sevens",
+      "7-9"
+    ]
+  ],
+  "欢声笑语": [
+    [
+      "huānshēng-xiàoyǔ",
+      "expression",
+      "tiếng cười nói vui vẻ; không khí rộn ràng",
+      "cheerful voices and laughter",
+      "7-9"
+    ]
+  ],
+  "欣欣向荣": [
+    [
+      "xīnxīn-xiàngróng",
+      "expression",
+      "phồn vinh, thịnh vượng",
+      "thriving and prosperous",
+      "7-9"
+    ]
+  ],
+  "止咳": [
+    [
+      "zhǐké",
+      "verb",
+      "giảm ho, trị ho",
+      "relieve a cough",
+      "7-9"
+    ]
+  ],
+  "此起彼伏": [
+    [
+      "cǐqǐ-bǐfú",
+      "expression",
+      "liên tiếp không dứt, chỗ này lặn chỗ kia trồi",
+      "rising and falling in succession",
+      "7-9"
+    ]
+  ],
+  "死心塌地": [
+    [
+      "sǐxīn-tādì",
+      "expression",
+      "một lòng một dạ, không thay đổi",
+      "wholeheartedly devoted",
+      "7-9"
+    ]
+  ],
+  "每当": [
+    [
+      "měidāng",
+      "preposition",
+      "mỗi khi",
+      "whenever",
+      "7-9"
+    ]
+  ],
+  "每逢": [
+    [
+      "měiféng",
+      "verb",
+      "mỗi khi gặp, vào mỗi dịp",
+      "on every occasion of",
+      "7-9"
+    ]
+  ],
+  "比不上": [
+    [
+      "bǐbushàng",
+      "verb",
+      "không bằng, kém hơn",
+      "cannot compare with; not as good as",
+      "7-9"
+    ]
+  ],
+  "比比皆是": [
+    [
+      "bǐbǐ-jiēshì",
+      "expression",
+      "đầy rẫy, khắp nơi đều có",
+      "ubiquitous; found everywhere",
+      "7-9"
+    ]
+  ],
+  "比起": [
+    [
+      "bǐqǐ",
+      "phrase",
+      "so với",
+      "compared with",
+      "7-9"
+    ]
+  ],
+  "毫不犹豫": [
+    [
+      "háobùyóuyù",
+      "expression",
+      "không chút do dự",
+      "without hesitation",
+      "7-9"
+    ]
+  ],
+  "水涨船高": [
+    [
+      "shuǐzhǎng-chuángāo",
+      "expression",
+      "nước dâng thuyền cao; hoàn cảnh tốt lên thì sự việc cũng tốt lên",
+      "when the water rises, the boat rises; things improve with circumstances",
+      "7-9"
+    ]
+  ],
+  "水源": [
+    [
+      "shuǐyuán",
+      "noun",
+      "nguồn nước",
+      "water source",
+      "7-9"
+    ]
+  ],
+  "水灵灵": [
+    [
+      "shuǐlínglíng",
+      "adjective",
+      "mọng nước, tươi mát",
+      "fresh and juicy",
+      "7-9"
+    ],
+    [
+      "shuǐlínglíng",
+      "adjective",
+      "long lanh, sáng trong",
+      "bright and sparkling",
+      "7-9"
+    ]
+  ],
+  "水落石出": [
+    [
+      "shuǐluò-shíchū",
+      "expression",
+      "nước rút đá lộ; sự thật sáng tỏ",
+      "the truth comes out",
+      "7-9"
+    ]
+  ],
+  "水面": [
+    [
+      "shuǐmiàn",
+      "noun",
+      "mặt nước",
+      "water surface",
+      "7-9"
+    ]
+  ],
+  "没完没了": [
+    [
+      "méiwán-méiliǎo",
+      "expression",
+      "không dứt, dai dẳng, triền miên",
+      "endless; ceaseless",
+      "7-9"
+    ]
+  ],
+  "沽名钓誉": [
+    [
+      "gūmíng-diàoyù",
+      "expression",
+      "mua danh chuộc tiếng, câu danh",
+      "seek fame and praise",
+      "7-9"
+    ]
+  ],
+  "流水": [
+    [
+      "liúshuǐ",
+      "noun",
+      "nước chảy",
+      "flowing water",
+      "7-9"
+    ],
+    [
+      "liúshuǐ",
+      "noun",
+      "doanh thu, dòng tiền",
+      "turnover; cash flow",
+      "7-9"
+    ]
+  ],
+  "流泪": [
+    [
+      "liúlèi",
+      "verb",
+      "rơi lệ, khóc",
+      "shed tears",
+      "7-9"
+    ]
+  ],
+  "深入人心": [
+    [
+      "shēnrù-rénxīn",
+      "expression",
+      "ăn sâu vào lòng người",
+      "deeply rooted in people's hearts",
+      "7-9"
+    ]
+  ],
+  "清明": [
+    [
+      "qīngmíng",
+      "adjective",
+      "trong trẻo, sáng sủa",
+      "clear and bright",
+      "7-9"
+    ],
+    [
+      "qīngmíng",
+      "proper noun",
+      "Tết Thanh Minh",
+      "Qingming Festival",
+      "7-9"
+    ]
+  ],
+  "渔民": [
+    [
+      "yúmín",
+      "noun",
+      "ngư dân; người đánh cá",
+      "fisherman",
+      "7-9"
+    ]
+  ],
+  "渔船": [
+    [
+      "yúchuán",
+      "noun",
+      "thuyền đánh cá; tàu cá",
+      "fishing boat",
+      "7-9"
+    ]
+  ],
+  "源源不断": [
+    [
+      "yuányuán-bùduàn",
+      "expression",
+      "liên tục không ngừng; dồn dập không dứt",
+      "in a steady stream; continuous",
+      "7-9"
+    ]
+  ],
+  "滔滔不绝": [
+    [
+      "tāotāo-bùjué",
+      "expression",
+      "nói liên tục không ngớt; thao thao bất tuyệt",
+      "talk on and on; flow incessantly",
+      "7-9"
+    ]
+  ],
+  "潜移默化": [
+    [
+      "qiányí-mòhuà",
+      "expression",
+      "ảnh hưởng âm thầm, dần dần thay đổi",
+      "exert a subtle influence; imperceptibly influence",
+      "7-9"
+    ]
+  ],
+  "潜能": [
+    [
+      "qiánnéng",
+      "noun",
+      "tiềm năng",
+      "potential",
+      "7-9"
+    ]
+  ],
+  "灵机一动": [
+    [
+      "língjī-yīdòng",
+      "expression",
+      "bỗng nảy ra ý hay; lóe sáng ý tưởng",
+      "have a sudden inspiration; hit on an idea",
+      "7-9"
+    ]
+  ],
+  "烘干": [
+    [
+      "hōnggān",
+      "verb",
+      "sấy khô; phơi khô",
+      "dry by heat; bake dry",
+      "7-9"
+    ]
+  ],
+  "热带": [
+    [
+      "rèdài",
+      "noun",
+      "vùng nhiệt đới; xứ nóng",
+      "tropics; tropical zone",
+      "7-9"
+    ]
+  ],
+  "照例": [
+    [
+      "zhàolì",
+      "adverb",
+      "theo lệ thường; như thường lệ",
+      "as usual; according to custom",
+      "7-9"
+    ]
+  ],
+  "照明": [
+    [
+      "zhàomíng",
+      "verb",
+      "chiếu sáng",
+      "light; illuminate",
+      "7-9"
+    ]
+  ],
+  "熙熙攘攘": [
+    [
+      "xīxī-rǎngrǎng",
+      "adjective",
+      "đông đúc nhộn nhịp; tấp nập",
+      "bustling; crowded",
+      "7-9"
+    ]
+  ],
+  "燃气": [
+    [
+      "ránqì",
+      "noun",
+      "khí đốt; khí gas",
+      "fuel gas; gas",
+      "7-9"
+    ]
+  ],
+  "燃油": [
+    [
+      "rányóu",
+      "noun",
+      "dầu nhiên liệu; xăng dầu",
+      "fuel oil; fuel",
+      "7-9"
+    ]
+  ],
+  "爪子": [
+    [
+      "zhuǎzi",
+      "noun",
+      "móng vuốt; chân (động vật)",
+      "claw; paw",
+      "7-9"
+    ]
+  ],
+  "爱理不理": [
+    [
+      "àilǐ-bùlǐ",
+      "expression",
+      "thờ ơ, không muốn để ý; lạnh nhạt",
+      "cold and indifferent; give someone the cold shoulder",
+      "7-9"
+    ]
+  ],
+  "牧民": [
+    [
+      "mùmín",
+      "noun",
+      "người chăn nuôi gia súc; dân du mục",
+      "herdsman; pastoralist",
+      "7-9"
+    ]
+  ],
+  "特产": [
+    [
+      "tèchǎn",
+      "noun",
+      "đặc sản",
+      "specialty product; local specialty",
+      "7-9"
+    ]
+  ],
+  "特例": [
+    [
+      "tèlì",
+      "noun",
+      "trường hợp đặc biệt; ngoại lệ",
+      "special case; exception",
+      "7-9"
+    ]
+  ],
+  "特制": [
+    [
+      "tèzhì",
+      "verb/adjective",
+      "chế tạo riêng; làm theo yêu cầu",
+      "specially made; custom-made",
+      "7-9"
+    ]
+  ],
+  "特邀": [
+    [
+      "tèyāo",
+      "verb",
+      "mời đặc biệt; mời riêng",
+      "to specially invite",
+      "7-9"
+    ]
+  ],
+  "独一无二": [
+    [
+      "dúyī-wú'èr",
+      "expression",
+      "độc nhất vô nhị; không ai sánh bằng",
+      "unique; one of a kind",
+      "7-9"
+    ]
+  ],
+  "独立自主": [
+    [
+      "dúlì-zìzhǔ",
+      "expression",
+      "độc lập tự chủ; tự lực tự cường",
+      "independent and self-reliant",
+      "7-9"
+    ]
+  ],
+  "狭小": [
+    [
+      "xiáxiǎo",
+      "adjective",
+      "chật hẹp; nhỏ hẹp",
+      "narrow and small; cramped",
+      "7-9"
+    ]
+  ],
+  "狭窄": [
+    [
+      "xiázhǎi",
+      "adjective",
+      "hẹp; chật hẹp; hạn hẹp",
+      "narrow; cramped; limited",
+      "7-9"
+    ]
+  ],
+  "玩耍": [
+    [
+      "wánshuǎ",
+      "verb",
+      "vui chơi; nô đùa",
+      "to play; to have fun",
+      "7-9"
+    ]
+  ],
+  "环球": [
+    [
+      "huánqiú",
+      "verb/adjective",
+      "đi vòng quanh thế giới; toàn cầu",
+      "to travel around the world; worldwide",
+      "7-9"
+    ]
+  ],
+  "珍藏": [
+    [
+      "zhēncáng",
+      "verb",
+      "trân trọng cất giữ; sưu tầm và giữ gìn",
+      "to treasure; to collect and keep",
+      "7-9"
+    ],
+    [
+      "zhēncáng",
+      "noun",
+      "vật quý được cất giữ",
+      "treasured item; collection",
+      "7-9"
+    ]
+  ],
+  "理所当然": [
+    [
+      "lǐsuǒdāngrán",
+      "expression",
+      "đương nhiên; lẽ đương nhiên",
+      "as a matter of course; naturally",
+      "7-9"
+    ]
+  ],
+  "甚至于": [
+    [
+      "shènzhìyú",
+      "adverb",
+      "thậm chí; thậm chí đến mức",
+      "even; so much so that",
+      "7-9"
+    ]
+  ],
+  "用人": [
+    [
+      "yòngrén",
+      "verb",
+      "dùng người; tuyển và sử dụng nhân lực",
+      "to employ people; to make use of personnel",
+      "7-9"
+    ]
+  ],
+  "用力": [
+    [
+      "yònglì",
+      "verb/adverb",
+      "dùng sức; ra sức",
+      "to exert force; to put in effort",
+      "7-9"
+    ]
+  ],
+  "电网": [
+    [
+      "diànwǎng",
+      "noun",
+      "lưới điện",
+      "power grid",
+      "7-9"
+    ]
+  ],
+  "画蛇添足": [
+    [
+      "huàshé-tiānzú",
+      "expression",
+      "vẽ rắn thêm chân; làm việc thừa",
+      "to gild the lily; to make an unnecessary addition",
+      "7-9"
+    ]
+  ],
+  "画龙点睛": [
+    [
+      "huàlóng-diǎnjīng",
+      "expression",
+      "vẽ rồng điểm mắt; thêm nét chấm phá",
+      "to add the finishing touch",
+      "7-9"
+    ]
+  ],
+  "疲惫不堪": [
+    [
+      "píbèi-bùkān",
+      "expression",
+      "vô cùng mệt mỏi; kiệt sức",
+      "utterly exhausted",
+      "7-9"
+    ]
+  ],
+  "盛气凌人": [
+    [
+      "shèngqì-língrén",
+      "expression",
+      "hống hách; lấn át người khác",
+      "arrogant and overbearing",
+      "7-9"
+    ]
+  ],
+  "目不转睛": [
+    [
+      "mùbùzhuǎnjīng",
+      "expression",
+      "nhìn chằm chằm; không rời mắt",
+      "to gaze intently; without blinking",
+      "7-9"
+    ]
+  ],
+  "目中无人": [
+    [
+      "mùzhōng-wúrén",
+      "expression",
+      "coi trời bằng vung; không coi ai ra gì",
+      "to look down on everyone; arrogant",
+      "7-9"
+    ]
+  ],
+  "目瞪口呆": [
+    [
+      "mùdèng-kǒudāi",
+      "expression",
+      "há hốc mồm; sững sờ",
+      "dumbstruck; stunned",
+      "7-9"
+    ]
+  ],
+  "相依为命": [
+    [
+      "xiāngyī-wéimìng",
+      "expression",
+      "nương tựa vào nhau mà sống; sống dựa vào nhau",
+      "to depend on each other for survival",
+      "7-9"
+    ]
+  ],
+  "相对而言": [
+    [
+      "xiāngduì-éryán",
+      "phrase",
+      "tương đối mà nói; so ra thì",
+      "relatively speaking",
+      "7-9"
+    ]
+  ],
+  "相提并论": [
+    [
+      "xiāngtí-bìnglùn",
+      "expression",
+      "đặt ngang hàng; so sánh ngang bằng",
+      "to mention in the same breath; compare on a par",
+      "7-9"
+    ]
+  ],
+  "相辅相成": [
+    [
+      "xiāngfǔ-xiāngchéng",
+      "expression",
+      "bổ trợ lẫn nhau; hỗ trợ và bổ sung cho nhau",
+      "to complement each other",
+      "7-9"
+    ]
+  ],
+  "眉开眼笑": [
+    [
+      "méikāi-yǎnxiào",
+      "expression",
+      "mặt mày hớn hở; vui mừng ra mặt",
+      "beaming with joy",
+      "7-9"
+    ]
+  ],
+  "着眼于": [
+    [
+      "zhuóyǎnyú",
+      "verb",
+      "nhằm vào; tập trung vào; chú trọng vào",
+      "to focus on; aim at",
+      "7-9"
+    ]
+  ],
+  "突如其来": [
+    [
+      "tūrú-qílái",
+      "expression",
+      "đột ngột ập đến; bất ngờ xảy ra",
+      "to come unexpectedly; abrupt",
+      "7-9"
+    ]
+  ],
+  "竭尽全力": [
+    [
+      "jiéjìn-quánlì",
+      "expression",
+      "dốc hết sức lực; cố gắng hết mình",
+      "to do one's utmost; spare no effort",
+      "7-9"
+    ]
+  ],
+  "粗心大意": [
+    [
+      "cūxīn-dàyì",
+      "expression",
+      "cẩu thả; sơ suất; bất cẩn",
+      "careless; negligent",
+      "7-9"
+    ]
+  ],
+  "素不相识": [
+    [
+      "sùbùxiāngshí",
+      "expression",
+      "vốn không quen biết; chưa từng quen nhau",
+      "to not know each other at all; strangers",
+      "7-9"
+    ]
+  ],
+  "约定俗成": [
+    [
+      "yuēdìng-súchéng",
+      "expression",
+      "thành quy ước; được hình thành theo thói quen và được mọi người công nhận",
+      "established by custom; conventionally accepted",
+      "7-9"
+    ]
+  ],
+  "纵横交错": [
+    [
+      "zònghéng-jiāocuò",
+      "expression",
+      "chằng chịt; ngang dọc đan xen",
+      "crisscrossing; intersecting",
+      "7-9"
+    ]
+  ],
+  "纵然": [
+    [
+      "zòngrán",
+      "conjunction",
+      "dù cho; dẫu rằng",
+      "even if; although",
+      "7-9"
+    ]
+  ],
+  "经久不息": [
+    [
+      "jīngjiǔ-bùxī",
+      "expression",
+      "kéo dài mãi không dứt; lâu bền không ngớt",
+      "lasting without end; prolonged",
+      "7-9"
+    ]
+  ],
+  "绘声绘色": [
+    [
+      "huìshēng-huìsè",
+      "expression",
+      "sinh động như thật; kể chuyện có hồn",
+      "vivid; graphic",
+      "7-9"
+    ]
+  ],
+  "络绎不绝": [
+    [
+      "luòyì-bùjué",
+      "expression",
+      "nườm nượp không ngớt; đông đúc liên tục",
+      "in an endless stream; continuous",
+      "7-9"
+    ]
+  ],
+  "缴费": [
+    [
+      "jiǎofèi",
+      "verb",
+      "đóng phí; nộp tiền",
+      "to pay a fee",
+      "7-9"
+    ]
+  ],
+  "罪魁祸首": [
+    [
+      "zuìkuí-huòshǒu",
+      "expression",
+      "kẻ chủ mưu; thủ phạm chính",
+      "chief culprit; main cause",
+      "7-9"
+    ]
+  ],
+  "美中不足": [
+    [
+      "měizhōng-bùzú",
+      "expression",
+      "điểm chưa hoàn hảo; tì vết nhỏ",
+      "a slight blemish; a fly in the ointment",
+      "7-9"
+    ]
+  ],
+  "翻天覆地": [
+    [
+      "fāntiān-fùdì",
+      "expression",
+      "long trời lở đất; biến đổi to lớn",
+      "earth-shaking; tremendous change",
+      "7-9"
+    ]
+  ],
+  "翻来覆去": [
+    [
+      "fānlái-fùqù",
+      "expression",
+      "trằn trọc; lặp đi lặp lại",
+      "toss and turn; repeatedly",
+      "7-9"
+    ]
+  ],
+  "耐人寻味": [
+    [
+      "nàirénxúnwèi",
+      "expression",
+      "đáng suy ngẫm; sâu xa thú vị",
+      "thought-provoking; meaningful",
+      "7-9"
+    ]
+  ],
+  "耳熟能详": [
+    [
+      "ěrshú-néngxiáng",
+      "expression",
+      "quen thuộc đến mức thuộc lòng",
+      "familiar enough to recount in detail",
+      "7-9"
+    ]
+  ],
+  "耳目一新": [
+    [
+      "ěrmù-yīxīn",
+      "expression",
+      "cảm thấy mới mẻ; tươi mới",
+      "refreshing; new and impressive",
+      "7-9"
+    ]
+  ],
+  "耳闻目睹": [
+    [
+      "ěrwén-mùdǔ",
+      "expression",
+      "tai nghe mắt thấy; chứng kiến tận mắt",
+      "see and hear for oneself",
+      "7-9"
+    ]
+  ],
+  "胡思乱想": [
+    [
+      "húsī-luànxiǎng",
+      "expression",
+      "suy nghĩ lung tung; nghĩ viển vông",
+      "let one's mind wander; think nonsense",
+      "7-9"
+    ]
+  ],
+  "胸有成竹": [
+    [
+      "xiōngyǒuchéngzhú",
+      "expression",
+      "trong lòng đã có tính toán; tự tin nắm chắc",
+      "have a well-thought-out plan; be confident",
+      "7-9"
+    ]
+  ],
+  "脱口而出": [
+    [
+      "tuōkǒu'érchū",
+      "expression",
+      "buột miệng nói ra",
+      "blurt out; say without thinking",
+      "7-9"
+    ]
+  ],
+  "脱颖而出": [
+    [
+      "tuōyǐng'érchū",
+      "expression",
+      "nổi bật hẳn lên; xuất chúng",
+      "stand out from the crowd; come to the fore",
+      "7-9"
+    ]
+  ],
+  "自以为是": [
+    [
+      "zìyǐwéishì",
+      "expression",
+      "tự cho mình là đúng; tự phụ",
+      "self-righteous; opinionated",
+      "7-9"
+    ]
+  ],
+  "自力更生": [
+    [
+      "zìlì-gēngshēng",
+      "expression",
+      "tự lực cánh sinh; dựa vào sức mình",
+      "self-reliance; rely on one's own efforts",
+      "7-9"
+    ]
+  ],
+  "自始至终": [
+    [
+      "zìshǐ-zhìzhōng",
+      "expression",
+      "từ đầu đến cuối; xuyên suốt",
+      "from beginning to end; throughout",
+      "7-9"
+    ]
+  ],
+  "自强不息": [
+    [
+      "zìqiáng-bùxī",
+      "expression",
+      "tự cường không ngừng; nỗ lực không mệt mỏi",
+      "constantly strive to improve oneself; unremitting self-improvement",
+      "7-9"
+    ]
+  ],
+  "自然而然": [
+    [
+      "zìrán'érrán",
+      "expression",
+      "tự nhiên mà thành; đương nhiên",
+      "naturally; as a matter of course",
+      "7-9"
+    ]
+  ],
+  "自由自在": [
+    [
+      "zìyóu-zìzài",
+      "expression",
+      "tự do tự tại; thoải mái không ràng buộc",
+      "free and unrestrained; carefree",
+      "7-9"
+    ]
+  ],
+  "自相矛盾": [
+    [
+      "zìxiāng-máodùn",
+      "expression",
+      "tự mâu thuẫn",
+      "self-contradictory",
+      "7-9"
+    ]
+  ],
+  "自私自利": [
+    [
+      "zìsī-zìlì",
+      "expression",
+      "ích kỷ vụ lợi",
+      "selfish; self-serving",
+      "7-9"
+    ]
+  ],
+  "致使": [
+    [
+      "zhìshǐ",
+      "verb/conjunction",
+      "khiến cho; dẫn đến",
+      "cause; lead to; result in",
+      "7-9"
+    ]
+  ],
+  "茅台": [
+    [
+      "Máotái",
+      "noun",
+      "rượu Mao Đài",
+      "Moutai liquor",
+      "7-9"
+    ]
+  ],
+  "莫名其妙": [
+    [
+      "mòmíngqímiào",
+      "expression",
+      "không hiểu ra sao; khó hiểu, vô lý",
+      "baffling; inexplicable",
+      "7-9"
+    ]
+  ],
+  "莫过于": [
+    [
+      "mòguòyú",
+      "verb",
+      "không gì bằng; hơn cả",
+      "nothing is more than; nothing beats",
+      "7-9"
+    ]
+  ],
+  "萍水相逢": [
+    [
+      "píngshuǐ-xiāngféng",
+      "expression",
+      "tình cờ gặp gỡ; gặp nhau như bèo trôi",
+      "meet by chance; meet as strangers",
+      "7-9"
+    ]
+  ],
+  "虽说": [
+    [
+      "suīshuō",
+      "conjunction",
+      "tuy rằng; mặc dù",
+      "although; even though",
+      "7-9"
+    ]
+  ],
+  "袖手旁观": [
+    [
+      "xiùshǒu-pángguān",
+      "expression",
+      "khoanh tay đứng nhìn; thờ ơ không giúp",
+      "stand by with folded arms; look on indifferently",
+      "7-9"
+    ]
+  ],
+  "要不": [
+    [
+      "yàobù",
+      "conjunction",
+      "không thì; hay là",
+      "otherwise; or else",
+      "7-9"
+    ]
+  ],
+  "要不是": [
+    [
+      "yàobùshì",
+      "conjunction",
+      "nếu không phải; nếu không có",
+      "if it were not for; but for",
+      "7-9"
+    ]
+  ],
+  "见义勇为": [
+    [
+      "jiànyì-yǒngwéi",
+      "expression",
+      "thấy việc nghĩa thì dấn thân làm; gan dạ làm việc nghĩa",
+      "act courageously for justice; do what is right",
+      "7-9"
+    ]
+  ],
+  "见仁见智": [
+    [
+      "jiànrén-jiànzhì",
+      "expression",
+      "mỗi người một ý; quan điểm khác nhau",
+      "opinions differ; each has their own view",
+      "7-9"
+    ]
+  ],
+  "见钱眼开": [
+    [
+      "jiànqián-yǎnkāi",
+      "expression",
+      "thấy tiền là sáng mắt; tham tiền",
+      "be money-grubbing; be dazzled by money",
+      "7-9"
+    ]
+  ],
+  "触目惊心": [
+    [
+      "chùmù-jīngxīn",
+      "expression",
+      "đập vào mắt mà kinh sợ; cảnh tượng đáng sợ",
+      "shocking to behold; startling",
+      "7-9"
+    ]
+  ],
+  "讨价还价": [
+    [
+      "tǎojià-huánjià",
+      "expression",
+      "mặc cả; trả giá",
+      "bargain; haggle over price",
+      "7-9"
+    ]
+  ],
+  "记忆犹新": [
+    [
+      "jìyì-yóuxīn",
+      "expression",
+      "ký ức còn mới nguyên; nhớ như in",
+      "remain fresh in one's memory",
+      "7-9"
+    ]
+  ],
+  "诚心诚意": [
+    [
+      "chéngxīn-chéngyì",
+      "expression",
+      "thành tâm thành ý; chân thành",
+      "sincere and wholehearted",
+      "7-9"
+    ]
+  ],
+  "说干就干": [
+    [
+      "shuōgànjiùgàn",
+      "expression",
+      "nói làm là làm ngay; hành động ngay",
+      "act without delay; do it right away",
+      "7-9"
+    ]
+  ],
+  "说起来": [
+    [
+      "shuōqǐlái",
+      "phrase",
+      "nói đến thì; nhắc đến thì",
+      "speaking of; when it comes to",
+      "7-9"
+    ]
+  ],
+  "诸如此类": [
+    [
+      "zhūrú-cǐlèi",
+      "expression",
+      "những loại tương tự; vân vân",
+      "and such like; things of that kind",
+      "7-9"
+    ]
+  ],
+  "赞不绝口": [
+    [
+      "zànbùjuékǒu",
+      "expression",
+      "khen không dứt lời; hết lời ca ngợi",
+      "praise endlessly; be full of praise",
+      "7-9"
+    ]
+  ],
+  "走投无路": [
+    [
+      "zǒutóu-wúlù",
+      "expression",
+      "đường cùng; không lối thoát",
+      "be driven into a corner; have no way out",
+      "7-9"
+    ]
+  ],
+  "足智多谋": [
+    [
+      "zúzhì-duōmóu",
+      "expression",
+      "tài trí mưu mẹo; mưu trí đa tài",
+      "resourceful and wise; full of stratagems",
+      "7-9"
+    ]
+  ],
+  "跟不上": [
+    [
+      "gēnbushàng",
+      "verb",
+      "không theo kịp; không đuổi kịp",
+      "cannot keep up with; fall behind",
+      "7-9"
+    ]
+  ],
+  "身不由己": [
+    [
+      "shēnbùyóujǐ",
+      "expression",
+      "không tự chủ được bản thân; bị hoàn cảnh chi phối",
+      "unable to control oneself; involuntarily",
+      "7-9"
+    ]
+  ],
+  "近年来": [
+    [
+      "jìnniánlái",
+      "phrase",
+      "những năm gần đây; mấy năm nay",
+      "in recent years",
+      "7-9"
+    ]
+  ],
+  "这样一来": [
+    [
+      "zhèyàng-yīlái",
+      "phrase",
+      "như vậy thì; như thế thì",
+      "in this way; thus",
+      "7-9"
+    ]
+  ],
+  "进而": [
+    [
+      "jìn'ér",
+      "conjunction",
+      "hơn nữa; tiếp đó; từ đó mà",
+      "and then; further; thereby",
+      "7-9"
+    ]
+  ],
+  "迷惑不解": [
+    [
+      "míhuò-bùjiě",
+      "expression",
+      "bối rối không hiểu; mơ hồ không hiểu",
+      "puzzled and unable to understand",
+      "7-9"
+    ]
+  ],
+  "针锋相对": [
+    [
+      "zhēnfēng-xiāngduì",
+      "expression",
+      "đối đầu gay gắt; đối chọi từng ly từng tí",
+      "to be diametrically opposed; tit-for-tat",
+      "7-9"
+    ]
+  ],
+  "错综复杂": [
+    [
+      "cuòzōng-fùzá",
+      "adjective",
+      "rối ren phức tạp; chằng chịt",
+      "intricate and complicated",
+      "7-9"
+    ]
+  ],
+  "门当户对": [
+    [
+      "méndāng-hùduì",
+      "expression",
+      "môn đăng hộ đối; tương xứng gia thế",
+      "of matched social and family status in marriage",
+      "7-9"
+    ]
+  ],
+  "随处可见": [
+    [
+      "suíchùkějiàn",
+      "expression",
+      "có thể thấy khắp nơi; đâu đâu cũng thấy",
+      "can be seen everywhere",
+      "7-9"
+    ]
+  ],
+  "随心所欲": [
+    [
+      "suíxīnsuǒyù",
+      "expression",
+      "tùy theo ý muốn; muốn gì làm nấy",
+      "to do as one pleases",
+      "7-9"
+    ]
+  ],
+  "难以想象": [
+    [
+      "nányǐ-xiǎngxiàng",
+      "expression",
+      "khó mà tưởng tượng",
+      "hard to imagine",
+      "7-9"
+    ]
+  ],
+  "难以置信": [
+    [
+      "nányǐ-zhìxìn",
+      "expression",
+      "khó tin; khó mà tin được",
+      "hard to believe; incredible",
+      "7-9"
+    ]
+  ],
+  "难得一见": [
+    [
+      "nándéyījiàn",
+      "expression",
+      "hiếm khi gặp; khó gặp",
+      "rarely seen; seldom encountered",
+      "7-9"
+    ]
+  ],
+  "雪上加霜": [
+    [
+      "xuěshàng-jiāshuāng",
+      "expression",
+      "càng khó càng thêm khó; họa vô đơn chí",
+      "to make matters worse",
+      "7-9"
+    ]
+  ],
+  "面目全非": [
+    [
+      "miànmù-quánfēi",
+      "expression",
+      "biến đổi hoàn toàn; không còn nhận ra",
+      "changed beyond recognition",
+      "7-9"
+    ]
+  ],
+  "面红耳赤": [
+    [
+      "miànhóng-ěrchì",
+      "expression",
+      "mặt đỏ tai hồng; đỏ mặt tía tai",
+      "red in the face from anger or shame",
+      "7-9"
+    ]
+  ],
+  "面面俱到": [
+    [
+      "miànmiàn-jùdào",
+      "expression",
+      "chu đáo mọi mặt; không bỏ sót mặt nào",
+      "all aspects covered; thorough in every respect",
+      "7-9"
+    ]
+  ],
+  "顺其自然": [
+    [
+      "shùnqízìrán",
+      "expression",
+      "thuận theo tự nhiên; để mọi sự tự nhiên",
+      "let nature take its course",
+      "7-9"
+    ]
+  ],
+  "顾全大局": [
+    [
+      "gùquán-dàjú",
+      "expression",
+      "vì đại cục; giữ toàn cục",
+      "to take the overall situation into account",
+      "7-9"
+    ]
+  ],
+  "鸦雀无声": [
+    [
+      "yāquè-wúshēng",
+      "expression",
+      "im phăng phắc, yên lặng như tờ",
+      "dead silent; so quiet you could hear a pin drop",
+      "7-9"
+    ]
+  ],
+  "鹏程万里": [
+    [
+      "péngchéng-wànlǐ",
+      "expression",
+      "tương lai xán lạn, tiền đồ rộng mở",
+      "bright prospects; a future with boundless possibilities",
+      "7-9"
+    ]
+  ],
+  "鹤立鸡群": [
+    [
+      "hèlìjīqún",
+      "expression",
+      "nổi bật hơn hẳn người khác, một mình một cõi",
+      "to stand out from the crowd; head and shoulders above others",
+      "7-9"
+    ]
+  ],
+  "默默无闻": [
+    [
+      "mòmò-wúwén",
+      "expression",
+      "thầm lặng, không ai biết đến",
+      "unknown; obscure; unsung",
+      "7-9"
+    ]
+  ],
+  "齐心协力": [
+    [
+      "qíxīn-xiélì",
+      "expression",
+      "đồng lòng hợp sức, chung sức chung lòng",
+      "to work together with one heart; to make concerted efforts",
+      "7-9"
     ]
   ]
 }

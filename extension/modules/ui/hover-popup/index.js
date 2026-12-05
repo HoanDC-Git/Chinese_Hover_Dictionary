@@ -60,7 +60,7 @@ function createUIElements() {
       const charSpan = e.target.closest(".zh-char");
       if (charSpan) {
         const char = charSpan.getAttribute("data-char");
-        if (/[\u4e00-\u9fa5]/.test(char)) {
+        if (/[\u3007\u4e00-\u9fa5]/.test(char)) {
           if (VZ.ui.stroke.strokeHideTimer) {
             clearTimeout(VZ.ui.stroke.strokeHideTimer);
             VZ.ui.stroke.strokeHideTimer = null;
@@ -185,6 +185,13 @@ function renderPopup(matches, definitions, originalMatches = {}) {
   }
 
   popupElement.innerHTML = html;
+
+  // The popup element is reused between words and is itself the scroll
+  // container (max-height + overflow-y). Without this reset, a new lookup
+  // keeps the previous word's scroll offset and can open halfway down its
+  // meanings.
+  popupElement.scrollTop = 0;
+  popupElement.scrollLeft = 0;
 }
 // Hide popup and remove highlights
 function hidePopup() {
