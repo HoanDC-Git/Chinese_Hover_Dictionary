@@ -12,6 +12,7 @@ window.VZ.ui.sentence = (function() {
   let sentenceTargetLang = 'vi';
   let sentenceShowPinyin = false;
   let cachedTranslations = { vi: null, en: null, pinyin: null };
+  let translationRequestId = 0;
 
 chrome.storage.local.get(['sentenceTargetLang', 'showPinyinInSentence'], (result) => {
   if (result.sentenceTargetLang) {
@@ -23,19 +24,19 @@ chrome.storage.local.get(['sentenceTargetLang', 'showPinyinInSentence'], (result
 });
 
 function createSelectionIcon() {
-  if (!selectionIcon) {
-    selectionIcon = document.createElement("div");
-    selectionIcon.className = "zh-selection-icon zh-theme-" + (true ? getCfg().theme : 'light');
-    selectionIcon.title = "Dịch đoạn văn này";
-    selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" style="pointer-events: none;">`;
-    document.body.appendChild(selectionIcon);
-  }
+  if (selectionIcon) return;
+
+  selectionIcon = document.createElement("div");
+  selectionIcon.className = "zh-selection-icon zh-theme-" + (true ? getCfg().theme : 'light');
+  selectionIcon.title = "Dịch đoạn văn này";
+  selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" style="pointer-events: none;">`;
+  document.body.appendChild(selectionIcon);
 
   selectionIcon.addEventListener("mousedown", (e) => {
     e.preventDefault();
     e.stopPropagation();
   });
-  
+
   selectionIcon.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -116,6 +117,42 @@ function hideSelectionIcon() {
   if (selectionIcon) selectionIcon.classList.remove("zh-visible");
 }
 
+function showTranslationError(isLongText) {
+  const target = isLongText
+    ? sentenceModalOverlay.querySelector("#zh-sentence-modal-content")
+    : sentencePopup;
+  if (!target) return;
+
+  target.innerHTML = `
+    <div class="zh-sentence-error-state" role="alert">
+      <div class="zh-sentence-error-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7.5v5"></path>
+          <path d="M12 16.5h.01"></path>
+        </svg>
+      </div>
+      <div class="zh-sentence-error-title">Không thể dịch</div>
+      <div class="zh-sentence-error-desc">Dịch vụ dịch tạm thời không phản hồi. Kiểm tra kết nối mạng rồi thử lại.</div>
+      <button type="button" class="zh-sentence-retry-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.34 6.34"></path>
+          <path d="M20 4v7h-7"></path>
+        </svg>
+        Thử lại
+      </button>
+    </div>
+  `;
+
+  const retryBtn = target.querySelector(".zh-sentence-retry-btn");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      retryBtn.disabled = true;
+      openSentencePopup();
+    });
+  }
+}
+
 document.addEventListener("mousedown", (e) => {
   if (sentencePopup && sentencePopup.classList.contains("zh-visible")) {
     // If click is outside the popup and not on the icon, close popup
@@ -126,25 +163,29 @@ document.addEventListener("mousedown", (e) => {
 });
 
 async function openSentencePopup() {
+  const requestId = ++translationRequestId;
+  const selectionText = currentSelection;
+  const selectionRange = currentRange;
+
   if (selectionIcon) selectionIcon.classList.remove("zh-visible");
   
   // Send preload request to background (Edge TTS) only when popup is actually opened
-  chrome.runtime.sendMessage({ action: "preloadTTS", text: currentSelection });
+  chrome.runtime.sendMessage({ action: "preloadTTS", text: selectionText });
   
-  const isLongText = currentSelection.length > 30;
+  const isLongText = selectionText.length > 30;
 
   if (isLongText) {
     createSentenceModal();
     if (sentencePopup) sentencePopup.classList.remove("zh-visible");
     sentenceModalOverlay.className = "zh-report-overlay zh-theme-" + (true ? getCfg().theme : 'light');
     const contentDiv = sentenceModalOverlay.querySelector("#zh-sentence-modal-content");
-    contentDiv.innerHTML = `<div class="zh-spinner" style="margin: 20px auto; border-color: #2563eb; border-top-color: transparent;"></div><div style="text-align: center; color: #64748b;">Đang dịch...</div>`;
+    contentDiv.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
     sentenceModalOverlay.classList.add("zh-visible");
   } else {
     createSentencePopup();
     sentencePopup.className = "zh-sentence-popup zh-theme-" + (true ? getCfg().theme : 'light');
-    sentencePopup.innerHTML = `<div class="zh-sentence-loading">Đang dịch...</div>`;
-    const rect = currentRange.getBoundingClientRect();
+    sentencePopup.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
+    const rect = selectionRange.getBoundingClientRect();
     let leftPos = rect.left + window.scrollX;
     const viewportLeft = window.scrollX + 10;
     const viewportRight = window.scrollX + window.innerWidth - 10;
@@ -161,14 +202,20 @@ async function openSentencePopup() {
     // Reset cache
     cachedTranslations = { vi: null, en: null, pinyin: null };
     
-    const primaryResult = await VZ.services.translator.translateSentence(currentSelection, primaryLang);
+    const primaryResult = await VZ.services.translator.translateSentence(selectionText, primaryLang);
+    if (requestId !== translationRequestId) return;
+
     cachedTranslations[primaryLang] = primaryResult.translation;
     cachedTranslations.pinyin = primaryResult.pinyin;
     const { pinyin } = primaryResult;
     
     setTimeout(async () => {
+      if (requestId !== translationRequestId) return;
+
       try {
-        const backupResult = await VZ.services.translator.translateSentence(currentSelection, backupLang);
+        const backupResult = await VZ.services.translator.translateSentence(selectionText, backupLang);
+        if (requestId !== translationRequestId) return;
+
         cachedTranslations[backupLang] = backupResult.translation;
         
         if (sentenceTargetLang === backupLang) {
@@ -185,7 +232,7 @@ async function openSentencePopup() {
       }
     }, 800);
     
-    const charSpans = currentSelection.split('').map(char => {
+    const charSpans = selectionText.split('').map(char => {
       if (/[\u3007\u4e00-\u9fa5]/.test(char)) {
         return `<span class="${isLongText ? '' : 'zh-sentence-char'}" style="${isLongText ? '' : 'cursor: pointer;'}">${char}</span>`;
       }
@@ -220,28 +267,30 @@ async function openSentencePopup() {
       <div class="zh-box-wrapper" id="zh-box-hanzi" style="${boxWrapperStyle} ${isLongText ? 'flex: 1; min-height: 0;' : ''}">
         <div style="${headerStyle}">
           <span>Hán tự</span>
-          <button class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; font-size: 12px; transition: all 0.2s ease;">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Phát âm
-          </button>
-          ${isLongText ? `
-          <div class="zh-audio-loader-container" id="zhAudioLoader" style="display: none; align-items: center; justify-content: center; width: 60px; height: 24px;">
-             <div class="zh-audio-loader" style="color: ${titleColor};"></div>
+          <div class="zh-audio-slot${isLongText ? ' zh-audio-slot-long' : ''}">
+            <button class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; font-size: 12px; transition: all 0.2s ease;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Phát âm
+            </button>
+            ${isLongText ? `
+            <div class="zh-audio-loader-container" id="zhAudioLoader" style="display: none; align-items: center; justify-content: center; width: 100%; height: 100%;">
+               <div class="zh-audio-loader" style="color: ${titleColor};"></div>
+            </div>
+            <div class="zh-audio-controls" id="zhAudioControls" style="display: none; align-items: center; justify-content: center; gap: 12px; background: ${isDark ? '#1b1b1d' : '#f1f5f9'}; padding: 2px 10px; border-radius: 20px; width: 100%; height: 28px; box-sizing: border-box;">
+              <button id="zhAudioRewind" title="Lùi 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                 <img src="${chrome.runtime.getURL('icons/replay_5.svg')}" width="20" height="20" style="${isDark ? 'filter: invert(1);' : ''}">
+              </button>
+              <button id="zhAudioPlayPause" title="Tạm dừng" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                 <img class="zh-icon-pause" src="${chrome.runtime.getURL('icons/pause.svg')}" width="20" height="20" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+                 <img class="zh-icon-play" src="${chrome.runtime.getURL('icons/play.svg')}" width="20" height="20" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+                 <img class="zh-icon-replay" src="${chrome.runtime.getURL('icons/replay.svg')}" width="20" height="20" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+              </button>
+              <button id="zhAudioForward" title="Tới 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                 <img src="${chrome.runtime.getURL('icons/forward_5.svg')}" width="20" height="20" style="${isDark ? 'filter: invert(1);' : ''}">
+              </button>
+            </div>
+            ` : ''}
           </div>
-          <div class="zh-audio-controls" id="zhAudioControls" style="display: none; align-items: center; gap: 12px; background: ${isDark ? '#1b1b1d' : '#f1f5f9'}; padding: 2px 10px; border-radius: 20px; min-height: 28px; box-sizing: border-box;">
-            <button id="zhAudioRewind" title="Lùi 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-               <img src="${chrome.runtime.getURL('icons/replay_5.svg')}" width="20" height="20" style="${isDark ? 'filter: invert(1);' : ''}">
-            </button>
-            <button id="zhAudioPlayPause" title="Tạm dừng" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
-               <img class="zh-icon-pause" src="${chrome.runtime.getURL('icons/pause.svg')}" width="22" height="22" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-               <img class="zh-icon-play" src="${chrome.runtime.getURL('icons/play.svg')}" width="22" height="22" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-               <img class="zh-icon-replay" src="${chrome.runtime.getURL('icons/replay.svg')}" width="22" height="22" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-            </button>
-            <button id="zhAudioForward" title="Tới 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-               <img src="${chrome.runtime.getURL('icons/forward_5.svg')}" width="20" height="20" style="${isDark ? 'filter: invert(1);' : ''}">
-            </button>
-          </div>
-          ` : ''}
-          <button class="zh-copy-btn" data-copy="${currentSelection.replace(/"/g, '&quot;')}" style="${copyBtnStyle} margin-left: auto;">
+          <button class="zh-copy-btn" data-copy="${selectionText.replace(/"/g, '&quot;')}" style="${copyBtnStyle} margin-left: auto;">
             <span class="zh-copy-text" style="font-size: 13px; margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
             <span class="zh-copy-feedback" style="display: none; font-size: 13px; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
             <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
@@ -300,7 +349,7 @@ async function openSentencePopup() {
     }
     
     let sizeHanzi, sizePinyin, sizeTrans;
-    const len = currentSelection.length;
+    const len = selectionText.length;
     
       const attachBoxEvents = (container) => {
       const ttsBtn = container.querySelector("#zhSentenceTTS");
@@ -361,7 +410,7 @@ async function openSentencePopup() {
             audioState = 'loading';
             updateAudioUI();
           }
-          chrome.runtime.sendMessage({ action: "speak", text: currentSelection }).then(() => {
+          chrome.runtime.sendMessage({ action: "speak", text: selectionText }).then(() => {
             if (isLongText && audioState !== 'stopped') {
               audioState = 'ended';
               updateAudioUI();
@@ -387,7 +436,7 @@ async function openSentencePopup() {
             chrome.runtime.sendMessage({ action: "resume_audio" });
           } else if (audioState === 'ended') {
             audioState = 'playing';
-            chrome.runtime.sendMessage({ action: "speak", text: currentSelection }).then(() => {
+            chrome.runtime.sendMessage({ action: "speak", text: selectionText }).then(() => {
               if (audioState !== 'stopped') {
                 audioState = 'ended';
                 updateAudioUI();
@@ -554,7 +603,7 @@ async function openSentencePopup() {
       
       requestAnimationFrame(() => {
         const popupRect = sentencePopup.getBoundingClientRect();
-        const selectionRect = currentRange.getBoundingClientRect();
+        const selectionRect = selectionRange.getBoundingClientRect();
         const viewportTop = window.scrollY + 10;
         const viewportBottom = window.scrollY + window.innerHeight - 10;
         const viewportLeft = window.scrollX + 10;
@@ -576,11 +625,10 @@ async function openSentencePopup() {
     }
     
   } catch (err) {
-    if (isLongText) {
-      sentenceModalOverlay.querySelector("#zh-sentence-modal-content").innerHTML = `<div class="zh-sentence-error" style="color: red; text-align: center;">Lỗi dịch thuật: ${err.message}</div>`;
-    } else {
-      sentencePopup.innerHTML = `<div class="zh-sentence-error">Lỗi dịch thuật: ${err.message}</div>`;
-    }
+    if (requestId !== translationRequestId) return;
+
+    console.error("Sentence translation failed:", err);
+    showTranslationError(isLongText);
   }
 }
 
