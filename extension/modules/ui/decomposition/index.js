@@ -388,7 +388,7 @@ window.VZ.ui.decompPopup = (function () {
             </span>
           </button>
           <button type="button" class="zh-decomp-report-btn" title="Báo lỗi từ này" aria-label="Báo lỗi từ này">
-            <img class="zh-icon" src="${chrome.runtime.getURL("icons/report.svg")}" width="18" height="18" alt="">
+            <svg class="zh-icon" viewBox="0 -960 960 960" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"/></svg>
           </button>`
               : ""
           }

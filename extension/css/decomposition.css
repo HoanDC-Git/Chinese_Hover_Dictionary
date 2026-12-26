@@ -159,6 +159,13 @@
   background: var(--zh-rose-soft);
 }
 
+.zh-decomp-report-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
 .zh-decomp-body {
   flex: 1;
   overflow-y: auto;
@@ -216,16 +223,7 @@
   width: 28px;
   height: 28px;
   margin-bottom: 4px;
-  border: 3px solid var(--zh-decomp-spinner-track);
-  border-top-color: var(--zh-decomp-accent);
-  border-radius: 50%;
-  animation: zh-decomp-spin 0.8s linear infinite;
-}
-
-@keyframes zh-decomp-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  border-width: 3px;
 }
 
 .zh-decomp-loading-text {
@@ -251,24 +249,28 @@
 .zh-decomp-retry {
   margin-top: 6px;
   padding: 8px 20px;
-  background: var(--zh-decomp-accent);
-  border: 1px solid var(--zh-decomp-accent);
+  background: var(--zh-primary);
+  border: 1px solid var(--zh-primary);
   border-radius: 8px;
-  color: var(--zh-decomp-action-foreground);
+  color: var(--zh-primary-foreground);
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.18s ease;
 }
 
 .zh-decomp-retry:hover {
-  background: var(--zh-decomp-accent-hover);
-  border-color: var(--zh-decomp-accent-hover);
+  background: var(--zh-primary-hover-background);
+  border-color: var(--zh-primary-hover-background);
+}
+
+.zh-decomp-retry:active {
+  transform: scale(0.98);
 }
 
 .zh-decomp-retry:focus-visible {
-  outline: 2px solid var(--zh-decomp-action-focus);
+  outline: 2px solid var(--zh-primary);
   outline-offset: 2px;
 }
 
@@ -503,7 +505,7 @@
 .zh-decomp-stroke-switch-wrapper:focus-visible,
 .zh-decomp-close:focus-visible,
 .zh-decomp-report-btn:focus-visible {
-  outline: 2px solid var(--zh-decomp-action-focus);
+  outline: 2px solid var(--zh-primary);
   outline-offset: 2px;
 }
 .zh-toggle-text {
@@ -518,7 +520,7 @@
   display: block;
   width: 44px;
   height: 24px;
-  background-color: var(--zh-switch-track);
+  background-color: var(--zh-control-track);
   border-radius: 12px;
   position: relative;
   transition: background-color 0.3s ease;
@@ -535,7 +537,7 @@
   box-shadow: var(--zh-switch-thumb-shadow);
 }
 .zh-switch.active {
-  background-color: var(--zh-switch-active);
+  background-color: var(--zh-control-active);
 }
 .zh-switch.active .zh-switch-thumb {
   transform: translateX(20px);

@@ -467,8 +467,54 @@ window.VZ.theme = (function () {
     },
   };
 
-  const SPINNER_SHADOW =
-    "0 -18px 0 0 rgba(220, 38, 38, 1), 13px -13px 0 0 rgba(220, 38, 38, 0.8), 18px 0 0 0 rgba(220, 38, 38, 0.6), 13px 13px 0 0 rgba(220, 38, 38, 0.4), 0 18px 0 0 rgba(220, 38, 38, 0.2), -13px 13px 0 0 rgba(220, 38, 38, 0.1), -18px 0 0 0 rgba(220, 38, 38, 0.1), -13px -13px 0 0 rgba(220, 38, 38, 0.1)";
+  // Pick a mid-tone track that stays visible against every surface and
+  // against the control thumb, so switches remain legible in every theme.
+  function pickControlTrack(surfaceColor, foregroundColor, backgrounds, thumbColor) {
+    const passes = (color) =>
+      contrastRatio(color, thumbColor) >= 3 &&
+      backgrounds.every((bg) => contrastRatio(color, bg) >= 3);
+    let best = null;
+    let bestScore = -1;
+    for (let i = 0; i <= 100; i++) {
+      const color = mix(surfaceColor, foregroundColor, i / 100);
+      if (!passes(color)) continue;
+      const score = Math.min(
+        contrastRatio(color, thumbColor),
+        ...backgrounds.map((bg) => contrastRatio(color, bg)),
+      );
+      if (score > bestScore) {
+        best = color;
+        bestScore = score;
+      }
+    }
+    return best || mix(surfaceColor, foregroundColor, 0.3);
+  }
+
+  // The active/checked color must contrast with both the thumb/checkmark and
+  // the surrounding surfaces. If the palette primary is too light (common in
+  // dark pastel themes), nudge it just enough to keep 3:1 non-text contrast.
+  function pickControlActive(baseColor, backgrounds, foregroundColor, minRatio = 3) {
+    const base = normalizeHex(baseColor) || baseColor;
+    const passes = (color) =>
+      contrastRatio(color, foregroundColor) >= minRatio &&
+      backgrounds.every((bg) => contrastRatio(color, bg) >= minRatio);
+    if (passes(base)) return base;
+    let best = null;
+    let bestDistance = Infinity;
+    for (const target of ["#000000", "#ffffff"]) {
+      for (let i = 1; i <= 100; i++) {
+        const candidate = mix(base, target, i / 100);
+        if (!passes(candidate)) continue;
+        const distance = colorDistance(base, candidate);
+        if (distance < bestDistance) {
+          best = candidate;
+          bestDistance = distance;
+        }
+        break;
+      }
+    }
+    return best || base;
+  }
 
   function buildTokens(palette, kind) {
     const p = palette || {};
@@ -528,18 +574,19 @@ window.VZ.theme = (function () {
     const primaryBright = p.primaryBright
       ? normalizeHex(p.primaryBright)
       : primary;
+    const primaryHoverBackground = ensureContrast(
+      p.primaryHoverBackground
+        ? normalizeHex(p.primaryHoverBackground)
+        : mix(primary, isDark ? "#ffffff" : "#000000", 0.16),
+      primaryForeground,
+      4.5,
+    );
     const linkHover = p.linkHover
       ? normalizeHex(p.linkHover)
       : primaryBright;
 
     const infoRaw = p.info ? normalizeHex(p.info) : primaryBright;
     const info = ensureOnBackgrounds(infoRaw, textBackgrounds, 3);
-    const reportSubmitBackground = ensureContrast(
-      mix(infoRaw, "#000000", 0.25),
-      "#ffffff",
-      4.5,
-    );
-    const reportSubmitHover = mix(reportSubmitBackground, "#000000", 0.16);
 
     const successRaw =
       normalizeHex(p.success) || (isDark ? "#22c55e" : "#15803d");
@@ -594,7 +641,12 @@ window.VZ.theme = (function () {
     const pinyin = ensureOnBackgrounds(pinyinRaw, textBackgrounds, 4.5);
 
     const roseRaw = normalizeHex(p.rose) || pinyinRaw || dangerRaw;
-    const rose = ensureOnBackgrounds(roseRaw, textBackgrounds, 4.5);
+    const roseSoft = p.roseSoft || withAlpha(roseRaw, isDark ? 0.2 : 0.1);
+    const roseBackgrounds = [
+      ...textBackgrounds,
+      ...textBackgrounds.map((bg) => blendOver(roseSoft, bg)),
+    ];
+    const rose = ensureOnBackgrounds(roseRaw, roseBackgrounds, 4.5);
 
     const statusSuccessRaw =
       normalizeHex(p.statusSuccess) || successRaw;
@@ -648,7 +700,6 @@ window.VZ.theme = (function () {
       (isDark
         ? withAlpha(borderSolid, 0.8)
         : withAlpha(border, 0.8));
-    const checkboxBorder = p.checkboxBorder || mix(foreground, rawBg, 0.45);
     const reportInputBorder = p.reportInputBorder || inputBorder;
     const reportButtonBorder =
       p.reportButtonBorder ||
@@ -669,6 +720,57 @@ window.VZ.theme = (function () {
       blendOver(hskBackground, rawBg),
       4.5,
     );
+
+    const reportButtonBackground =
+      p.reportButtonBackground ||
+      (isDark ? mix(surface, foreground, 0.08) : surface);
+    let reportButtonHoverBackground =
+      p.reportButtonHoverBackground ||
+      (isDark ? mix(surface, foreground, 0.18) : mix(surface, foreground, 0.06));
+    if (
+      enforce &&
+      contrastRatio(foregroundSoft, reportButtonHoverBackground) + 1e-9 < 4.5
+    ) {
+      for (let i = 1; i <= 100; i++) {
+        const candidate = mix(reportButtonHoverBackground, surface, i / 100);
+        if (contrastRatio(foregroundSoft, candidate) + 1e-9 >= 4.5) {
+          reportButtonHoverBackground = candidate;
+          break;
+        }
+      }
+    }
+
+    const copyFeedbackBackground =
+      p.copyFeedbackBackground ||
+      (isDark ? mix(rawBg, successRaw, 0.35) : mix(rawBg, successRaw, 0.18));
+    const copyFeedbackColor = ensureOnBackgrounds(
+      p.copyFeedbackColor || successRaw,
+      [
+        ...textBackgrounds,
+        ...textBackgrounds.map((bg) => blendOver(copyFeedbackBackground, bg)),
+      ],
+      4.5,
+    );
+
+    // Shared state tokens for switches, toggles and checkboxes.
+    const controlThumb = p.controlThumb
+      ? normalizeHex(p.controlThumb)
+      : "#ffffff";
+    const controlBackground = p.controlBackground
+      ? normalizeHex(p.controlBackground)
+      : "#ffffff";
+    const controlTrack = p.controlTrack
+      ? normalizeHex(p.controlTrack)
+      : pickControlTrack(surface, foreground, textBackgrounds, controlThumb);
+    const controlActive = p.controlActive
+      ? normalizeHex(p.controlActive)
+      : pickControlActive(primary, textBackgrounds, controlThumb, 3.1);
+    const controlActiveForeground = p.controlActiveForeground
+      ? normalizeHex(p.controlActiveForeground)
+      : controlThumb;
+    const controlBorder = p.controlBorder
+      ? normalizeHex(p.controlBorder)
+      : controlTrack;
 
     const tokens = {
       /* Core surfaces */
@@ -720,32 +822,19 @@ window.VZ.theme = (function () {
         p.langToggleActiveBackground || (isDark ? primary : surface),
       "lang-toggle-active-foreground":
         p.langToggleActiveForeground || (isDark ? primaryForeground : foreground),
-      "toggle-off-background":
-        p.toggleOffBackground ||
-        (isDark ? mix(foreground, rawBg, 0.35) : mix(surface, foreground, 0.22)),
-      "toggle-on-background": p.toggleOnBackground || primary,
-      "switch-track":
-        p.switchTrack ||
-        (isDark ? mix(surface, foreground, 0.2) : mix(surface, foreground, 0.22)),
-      "switch-track-options":
-        p.switchTrackOptions ||
-        (isDark ? withAlpha(foreground, 0.15) : mix(surface, foreground, 0.22)),
-      "switch-active": p.switchActive || (isDark ? primaryBright : primary),
-      "switch-active-options":
-        p.switchActiveOptions || (isDark ? withAlpha(foreground, 0.15) : primary),
-      "control-thumb": p.controlThumb || "#ffffff",
-      "checkbox-background": p.checkboxBackground || "#ffffff",
+      "control-track": controlTrack,
+      "control-active": controlActive,
+      "control-active-foreground": controlActiveForeground,
+      "control-thumb": controlThumb,
+      "control-background": controlBackground,
+      "control-border": controlBorder,
       "report-input-background":
         p.reportInputBackground || (isDark ? canvas : surface),
       "report-footer-background":
         p.reportFooterBackground ||
         (isDark ? canvas : mix(surface, foreground, 0.03)),
-      "report-button-background":
-        p.reportButtonBackground ||
-        (isDark ? mix(surface, foreground, 0.08) : surface),
-      "report-button-hover-background":
-        p.reportButtonHoverBackground ||
-        (isDark ? mix(surface, foreground, 0.18) : mix(surface, foreground, 0.06)),
+      "report-button-background": reportButtonBackground,
+      "report-button-hover-background": reportButtonHoverBackground,
       "report-loading-background": p.reportLoadingBackground || rawBg,
       "report-success-background":
         p.reportSuccessBackground ||
@@ -768,9 +857,7 @@ window.VZ.theme = (function () {
       overlay: "rgba(0, 0, 0, 0.5)",
       "tip-background":
         p.tipBackground || withAlpha(primary, isDark ? 0.08 : 0.05),
-      "copy-feedback-background":
-        p.copyFeedbackBackground ||
-        (isDark ? mix(rawBg, successRaw, 0.35) : mix(rawBg, successRaw, 0.18)),
+      "copy-feedback-background": copyFeedbackBackground,
       "danger-soft":
         p.dangerSoft ||
         (isDark ? withAlpha(dangerRaw, 0.14) : mix(rawBg, dangerRaw, 0.08)),
@@ -778,15 +865,10 @@ window.VZ.theme = (function () {
         p.dangerHoverBackground || withAlpha(dangerRaw, 0.08),
       "danger-confirm-background":
         p.dangerConfirmBackground || withAlpha(dangerRaw, 0.12),
-      "rose-soft":
-        p.roseSoft || withAlpha(roseRaw, isDark ? 0.2 : 0.1),
+      "rose-soft": roseSoft,
       "primary-soft":
         p.primarySoft || withAlpha(primary, isDark ? 0.15 : 0.1),
       "primary-tint": p.primaryTint || withAlpha(primary, 0.1),
-      "retry-background":
-        p.retryBackground || withAlpha(primary, isDark ? 0.15 : 0.08),
-      "retry-background-hover":
-        p.retryBackgroundHover || withAlpha(primary, isDark ? 0.24 : 0.14),
       "warning-soft": p.warningSoft || withAlpha(warningRaw, 0.05),
 
       /* Text */
@@ -836,19 +918,10 @@ window.VZ.theme = (function () {
         p.reportLoadingText || foregroundSoft,
         4.5,
       ),
-      "report-close-foreground": ensureText(
-        p.reportCloseForeground || muted,
-        4.5,
-      ),
-      "report-submit-foreground": "#ffffff",
       "success-title": successTitle,
       "success-icon-color": successIconColor,
       "success-bright": successBright,
-      "copy-feedback-color": ensureOnBackgrounds(
-        p.copyFeedbackColor || successRaw,
-        [rawBg],
-        4.5,
-      ),
+      "copy-feedback-color": copyFeedbackColor,
       "danger-strong": dangerStrong,
       rose,
       "primary-hover-text": primaryHoverText,
@@ -871,20 +944,11 @@ window.VZ.theme = (function () {
       "sentence-header-border": sentenceHeaderBorder,
       "sentence-box-border": sentenceBoxBorder,
       "decomp-header-border": decompHeaderBorder,
-      "checkbox-border": checkboxBorder,
       "report-input-border": reportInputBorder,
       "report-button-border": reportButtonBorder,
-      "report-submit-background": reportSubmitBackground,
-      "report-submit-hover": reportSubmitHover,
       "danger-border":
         p.dangerBorder ||
         (isDark ? withAlpha(dangerRaw, 0.3) : mix(rawBg, dangerRaw, 0.2)),
-      "retry-border":
-        p.retryBorder ||
-        withAlpha(primary, isDark ? 0.35 : 0.3),
-      "retry-border-hover":
-        p.retryBorderHover ||
-        withAlpha(primary, isDark ? 0.55 : 0.5),
       "success-border":
         p.successBorder ||
         (isDark ? withAlpha(successRaw, 0.4) : mix(rawBg, successRaw, 0.3)),
@@ -903,6 +967,7 @@ window.VZ.theme = (function () {
       /* Core accents */
       primary,
       "primary-foreground": primaryForeground,
+      "primary-hover-background": primaryHoverBackground,
       pinyin,
       success,
       "success-solid": successSolid,
@@ -927,28 +992,11 @@ window.VZ.theme = (function () {
         (isDark ? withAlpha(foreground, 0.3) : withAlpha(muted, 0.6)),
       highlight,
       "highlight-soft": withAlpha(highlight, 0.15),
-      "copy-btn-hover-background":
-        p.copyBtnHoverBackground ||
-        (isDark ? withAlpha(foreground, 0.1) : withAlpha(muted, 0.15)),
       "stroke-color": p.strokeColor || (isDark ? primaryBright : "#000000"),
 
-      /* Spinners and retry actions */
-      "decomp-spinner-track":
+      /* Loading */
+      "spinner-track":
         isDark ? withAlpha(foreground, 0.16) : withAlpha(muted, 0.25),
-      "sentence-spinner-track":
-        isDark ? withAlpha(primaryBright, 0.25) : withAlpha(primary, 0.2),
-      "retry-foreground":
-        p.retryForeground ||
-        (isDark
-          ? ensureContrast(primaryBright, rawBg, 4.5)
-          : ensureContrast(primary, rawBg, 4.5)),
-      "decomp-accent": p.decompAccent || primaryBright,
-      "decomp-accent-hover":
-        p.decompAccentHover ||
-        mix(primaryBright, isDark ? "#ffffff" : "#000000", 0.16),
-      "decomp-action-foreground":
-        p.decompActionForeground || chooseTextColor(primaryBright),
-      "decomp-action-focus": p.decompActionFocus || primary,
 
       /* Shadows */
       ...shadows,
@@ -959,9 +1007,8 @@ window.VZ.theme = (function () {
         0.15,
       )}`,
       "status-dot-shadow": `0 0 0 3px ${withAlpha(statusSuccessRaw, 0.14)}`,
-      "report-input-focus-shadow": `0 0 0 2px ${withAlpha(info, 0.2)}`,
+      "report-input-focus-shadow": `0 0 0 2px ${withAlpha(primary, 0.2)}`,
       "highlight-shadow": `0 0 4px ${withAlpha(highlight, 0.2)}`,
-      "spinner-shadow": SPINNER_SHADOW,
 
       /* HSK badge (single shared style) */
       "hsk-foreground": hskForeground,

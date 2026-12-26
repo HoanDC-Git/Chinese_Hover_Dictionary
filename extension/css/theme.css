@@ -30,14 +30,13 @@ html[data-theme="light"] {
   --zh-lang-toggle-background: #e2e8f0;
   --zh-lang-toggle-active-background: #ffffff;
   --zh-lang-toggle-active-foreground: #0f172a;
-  --zh-toggle-off-background: #7b8799;
-  --zh-toggle-on-background: #3b82f6;
-  --zh-switch-track: #7b8799;
-  --zh-switch-track-options: #7b8799;
-  --zh-switch-active: #3b82f6;
-  --zh-switch-active-options: #2563eb;
+  /* Shared control state (switch, toggle, checkbox) */
+  --zh-control-track: #7b8799;
+  --zh-control-active: #2563eb;
+  --zh-control-active-foreground: #ffffff;
   --zh-control-thumb: #ffffff;
-  --zh-checkbox-background: #ffffff;
+  --zh-control-background: #ffffff;
+  --zh-control-border: #7b8799;
   --zh-report-input-background: #ffffff;
   --zh-report-footer-background: #f8fafc;
   --zh-report-button-background: #ffffff;
@@ -58,8 +57,6 @@ html[data-theme="light"] {
   --zh-rose-soft: rgba(244, 63, 94, 0.1);
   --zh-primary-soft: rgba(59, 130, 246, 0.1);
   --zh-primary-tint: rgba(59, 130, 246, 0.1);
-  --zh-retry-background: #eff6ff;
-  --zh-retry-background-hover: #dbeafe;
   --zh-warning-soft: rgba(245, 158, 11, 0.05);
 
   /* Text */
@@ -85,8 +82,6 @@ html[data-theme="light"] {
   --zh-tooltip-foreground: #f8fafc;
   --zh-report-loading-title: #b91c1c;
   --zh-report-loading-text: #475569;
-  --zh-report-close-foreground: #556274;
-  --zh-report-submit-foreground: #ffffff;
   --zh-success-title: #166534;
   --zh-success-icon-color: #15803d;
   --zh-success-bright: #15803d;
@@ -113,14 +108,9 @@ html[data-theme="light"] {
   --zh-sentence-header-border: #e5e7eb;
   --zh-sentence-box-border: #e2e8f0;
   --zh-decomp-header-border: rgba(226, 232, 240, 0.8);
-  --zh-checkbox-border: #7b8799;
   --zh-report-input-border: #7b8799;
   --zh-report-button-border: #7b8799;
-  --zh-report-submit-background: #0369a1;
-  --zh-report-submit-hover: #075985;
   --zh-danger-border: #fecaca;
-  --zh-retry-border: #bfdbfe;
-  --zh-retry-border-hover: #93c5fd;
   --zh-success-border: #86efac;
   --zh-warning-border: rgba(245, 158, 11, 0.2);
   --zh-qr-border: rgba(245, 158, 11, 0.2);
@@ -131,6 +121,7 @@ html[data-theme="light"] {
   /* Core accents */
   --zh-primary: #2563eb;
   --zh-primary-foreground: #ffffff;
+  --zh-primary-hover-background: #1f53c5;
   --zh-pinyin: #be123c;
   --zh-success: #15803d;
   --zh-success-solid: #166534;
@@ -147,17 +138,10 @@ html[data-theme="light"] {
   --zh-decomp-scrollbar-thumb-hover: rgba(148, 163, 184, 0.6);
   --zh-highlight: #22c55e;
   --zh-highlight-soft: rgba(34, 197, 94, 0.15);
-  --zh-copy-btn-hover-background: rgba(148, 163, 184, 0.15);
   --zh-stroke-color: #000000;
 
-  /* Spinners and retry actions */
-  --zh-decomp-spinner-track: rgba(148, 163, 184, 0.25);
-  --zh-sentence-spinner-track: rgba(37, 99, 235, 0.2);
-  --zh-retry-foreground: #1d4ed8;
-  --zh-decomp-accent: #2563eb;
-  --zh-decomp-accent-hover: #1d4ed8;
-  --zh-decomp-action-foreground: #ffffff;
-  --zh-decomp-action-focus: #2563eb;
+  /* Loading */
+  --zh-spinner-track: rgba(148, 163, 184, 0.25);
 
   /* Shadows */
   --zh-popup-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 6px 12px -4px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -176,7 +160,7 @@ html[data-theme="light"] {
   --zh-stroke-preview-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   --zh-selection-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   --zh-report-modal-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --zh-report-input-focus-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  --zh-report-input-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
   --zh-decomp-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
   --zh-node-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   --zh-node-hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
@@ -187,7 +171,6 @@ html[data-theme="light"] {
   --zh-sentence-box-inset-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
   --zh-highlight-shadow: 0 0 4px rgba(34, 197, 94, 0.2);
   --zh-lang-toggle-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  --zh-spinner-shadow: 0 -18px 0 0 rgba(220, 38, 38, 1), 13px -13px 0 0 rgba(220, 38, 38, 0.8), 18px 0 0 0 rgba(220, 38, 38, 0.6), 13px 13px 0 0 rgba(220, 38, 38, 0.4), 0 18px 0 0 rgba(220, 38, 38, 0.2), -13px 13px 0 0 rgba(220, 38, 38, 0.1), -18px 0 0 0 rgba(220, 38, 38, 0.1), -13px -13px 0 0 rgba(220, 38, 38, 0.1);
 
   /* HSK badge (single shared style) */
   --zh-hsk-foreground: #1d4ed8;
@@ -218,14 +201,13 @@ html[data-theme="dark"],
   --zh-lang-toggle-background: #111111;
   --zh-lang-toggle-active-background: #2563eb;
   --zh-lang-toggle-active-foreground: #ffffff;
-  --zh-toggle-off-background: #6b7889;
-  --zh-toggle-on-background: #3b82f6;
-  --zh-switch-track: #6b7889;
-  --zh-switch-track-options: #6b7889;
-  --zh-switch-active: #3b82f6;
-  --zh-switch-active-options: #3b82f6;
+  /* Shared control state (switch, toggle, checkbox) */
+  --zh-control-track: #6b7889;
+  --zh-control-active: #3b82f6;
+  --zh-control-active-foreground: #ffffff;
   --zh-control-thumb: #ffffff;
-  --zh-checkbox-background: #ffffff;
+  --zh-control-background: #ffffff;
+  --zh-control-border: #6b7889;
   --zh-report-input-background: #0f172a;
   --zh-report-footer-background: #0f172a;
   --zh-report-button-background: #1e293b;
@@ -246,8 +228,6 @@ html[data-theme="dark"],
   --zh-rose-soft: rgba(251, 113, 133, 0.2);
   --zh-primary-soft: rgba(96, 165, 250, 0.15);
   --zh-primary-tint: rgba(59, 130, 246, 0.1);
-  --zh-retry-background: rgba(59, 130, 246, 0.15);
-  --zh-retry-background-hover: rgba(59, 130, 246, 0.24);
   --zh-warning-soft: rgba(245, 158, 11, 0.05);
 
   /* Text */
@@ -273,8 +253,6 @@ html[data-theme="dark"],
   --zh-tooltip-foreground: #0f172a;
   --zh-report-loading-title: #f87171;
   --zh-report-loading-text: #a1a1aa;
-  --zh-report-close-foreground: #94a3b8;
-  --zh-report-submit-foreground: #ffffff;
   --zh-success-title: #4ade80;
   --zh-success-icon-color: #4ade80;
   --zh-success-bright: #4ade80;
@@ -301,14 +279,9 @@ html[data-theme="dark"],
   --zh-sentence-header-border: #334155;
   --zh-sentence-box-border: rgba(255, 255, 255, 0.12);
   --zh-decomp-header-border: rgba(51, 65, 85, 0.8);
-  --zh-checkbox-border: #6b7889;
   --zh-report-input-border: #6b7889;
   --zh-report-button-border: #6b7889;
-  --zh-report-submit-background: #0369a1;
-  --zh-report-submit-hover: #075985;
   --zh-danger-border: rgba(248, 113, 113, 0.3);
-  --zh-retry-border: rgba(96, 165, 250, 0.35);
-  --zh-retry-border-hover: rgba(147, 197, 253, 0.55);
   --zh-success-border: rgba(16, 185, 129, 0.4);
   --zh-warning-border: rgba(245, 158, 11, 0.15);
   --zh-qr-border: rgba(245, 158, 11, 0.2);
@@ -319,6 +292,7 @@ html[data-theme="dark"],
   /* Core accents */
   --zh-primary: #60a5fa;
   --zh-primary-foreground: #0f172a;
+  --zh-primary-hover-background: #79b3fb;
   --zh-pinyin: #fb7185;
   --zh-success: #22c55e;
   --zh-success-solid: #16a34a;
@@ -335,17 +309,10 @@ html[data-theme="dark"],
   --zh-decomp-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
   --zh-highlight: #22c55e;
   --zh-highlight-soft: rgba(34, 197, 94, 0.15);
-  --zh-copy-btn-hover-background: rgba(255, 255, 255, 0.1);
   --zh-stroke-color: #38bdf8;
 
-  /* Spinners and retry actions */
-  --zh-decomp-spinner-track: rgba(255, 255, 255, 0.16);
-  --zh-sentence-spinner-track: rgba(96, 165, 250, 0.25);
-  --zh-retry-foreground: #93c5fd;
-  --zh-decomp-accent: #38bdf8;
-  --zh-decomp-accent-hover: #7dd3fc;
-  --zh-decomp-action-foreground: #0f172a;
-  --zh-decomp-action-focus: #60a5fa;
+  /* Loading */
+  --zh-spinner-track: rgba(255, 255, 255, 0.16);
 
   /* Shadows */
   --zh-popup-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 6px 12px -4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -364,7 +331,7 @@ html[data-theme="dark"],
   --zh-stroke-preview-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
   --zh-selection-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   --zh-report-modal-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-  --zh-report-input-focus-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  --zh-report-input-focus-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
   --zh-decomp-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
   --zh-node-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   --zh-node-hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
@@ -375,7 +342,6 @@ html[data-theme="dark"],
   --zh-sentence-box-inset-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
   --zh-highlight-shadow: 0 0 4px rgba(34, 197, 94, 0.2);
   --zh-lang-toggle-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  --zh-spinner-shadow: 0 -18px 0 0 rgba(220, 38, 38, 1), 13px -13px 0 0 rgba(220, 38, 38, 0.8), 18px 0 0 0 rgba(220, 38, 38, 0.6), 13px 13px 0 0 rgba(220, 38, 38, 0.4), 0 18px 0 0 rgba(220, 38, 38, 0.2), -13px 13px 0 0 rgba(220, 38, 38, 0.1), -18px 0 0 0 rgba(220, 38, 38, 0.1), -13px -13px 0 0 rgba(220, 38, 38, 0.1);
 
   /* HSK badge (single shared style) */
   --zh-hsk-foreground: #60a5fa;

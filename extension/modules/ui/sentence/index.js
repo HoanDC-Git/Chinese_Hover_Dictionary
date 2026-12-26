@@ -8,10 +8,6 @@ window.VZ.ui.sentence = (function() {
       window.VZ.theme.applyToElement(el, cfg.theme);
     }
   };
-  const isDarkTheme = (cfg) =>
-    window.VZ.theme
-      ? window.VZ.theme.isDark(cfg.theme)
-      : cfg.theme === "dark";
   const syncPopupElement = (el, baseClass, cfg) => {
     if (!el) return;
     const visible = el.classList.contains("zh-visible");
@@ -49,7 +45,7 @@ function createSelectionIcon() {
   applyTheme(selectionIcon, iconCfg);
   selectionIcon.title = "Dịch đoạn văn này";
   selectionIcon.setAttribute("aria-label", "Dịch đoạn văn này");
-  selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" alt="" style="pointer-events: none;">`;
+  selectionIcon.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>`;
   document.body.appendChild(selectionIcon);
 
   selectionIcon.addEventListener("mousedown", (e) => {
@@ -238,7 +234,6 @@ async function openSentencePopup() {
       return `<span>${char}</span>`;
     }).join('');
     
-    const isDark = isDarkTheme(getCfg());
     const boxBg = 'var(--zh-surface-muted)';
     const boxBorder = 'var(--zh-sentence-box-border)';
     const titleColor = 'var(--zh-sentence-muted)';
@@ -247,6 +242,15 @@ async function openSentencePopup() {
 
     const copyIconSvg = `<svg class="zh-copy-icon" viewBox="0 -960 960 960" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg>`;
     const copyFeedbackSvg = `<svg class="zh-copy-feedback-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    const audioIconPaths = {
+      rewind5: "M520-320H410q-13 0-21.5-8.5T380-350q0-13 8.5-21.5T410-380h90v-40h-90q-13 0-21.5-8.5T380-450v-80q0-13 8.5-21.5T410-560h120q13 0 21.5 8.5T560-530q0 13-8.5 21.5T530-500h-90v40h90q13 0 21.5 8.5T560-430v70q0 17-11.5 28.5T520-320ZM339.5-108.5q-65.5-28.5-114-77t-77-114Q120-365 120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720h-6l34 34q12 12 11.5 28T508-630q-12 12-28.5 12.5T451-629L348-732q-12-12-12-28t12-28l103-103q12-12 28.5-11.5T508-890q11 12 11.5 28T508-834l-34 34h6q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80q-75 0-140.5-28.5Z",
+      pause: "M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z",
+      play: "M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z",
+      replay: "M339.5-108.5q-65.5-28.5-114-77t-77-114Q120-365 120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720h-6l34 34q12 12 11.5 28T508-630q-12 12-28.5 12.5T451-629L348-732q-12-12-12-28t12-28l103-103q12-12 28.5-11.5T508-890q11 12 11.5 28T508-834l-34 34h6q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80q-75 0-140.5-28.5Z",
+      forward5: "M339.5-108.5q-65.5-28.5-114-77t-77-114Q120-365 120-440t28.5-140.5q28.5-65.5 77-114t114-77Q405-800 480-800h6l-34-34q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T509-891l103 103q12 12 12 28t-12 28L509-629q-12 12-28.5 11.5T452-630q-11-12-11.5-28t11.5-28l34-34h-6q-117 0-198.5 81.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-17 11.5-28.5T800-480q17 0 28.5 11.5T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80q-75 0-140.5-28.5ZM520-320H410q-13 0-21.5-8.5T380-350q0-13 8.5-21.5T410-380h90v-40h-90q-13 0-21.5-8.5T380-450v-80q0-13 8.5-21.5T410-560h120q13 0 21.5 8.5T560-530q0 13-8.5 21.5T530-500h-90v40h90q13 0 21.5 8.5T560-430v70q0 17-11.5 28.5T520-320Z",
+    };
+    const audioIconSvg = (className, path, hidden = false) =>
+      `<svg${className ? ` class="${className}"` : ""} viewBox="0 -960 960 960" width="20" height="20" fill="currentColor" aria-hidden="true"${hidden ? ' style="display:none"' : ""}><path d="${path}"/></svg>`;
 
     const copyBtnStyle = `background: none; border: none; cursor: pointer; padding: 4px; color: ${titleColor}; opacity: 1; transition: transform 0.2s, color 0.2s, background-color 0.2s; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-left: 4px;`;
     const copyButtonHtml = (value, label, extra = "") =>
@@ -279,16 +283,16 @@ async function openSentencePopup() {
                <div class="zh-audio-loader" style="color: ${titleColor};"></div>
             </div>
             <div class="zh-audio-controls" id="zhAudioControls" style="display: none; align-items: center; justify-content: center; gap: 12px; background: var(--zh-audio-controls-background); padding: 2px 10px; border-radius: 20px; width: 100%; height: 28px; box-sizing: border-box;">
-              <button type="button" id="zhAudioRewind" title="Lùi 5 giây" aria-label="Lùi 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-                 <img src="${chrome.runtime.getURL('icons/replay_5.svg')}" width="20" height="20" alt="" style="${isDark ? 'filter: invert(1);' : ''}">
+              <button type="button" id="zhAudioRewind" class="zh-audio-control-btn" title="Lùi 5 giây" aria-label="Lùi 5 giây">
+                 ${audioIconSvg("", audioIconPaths.rewind5)}
               </button>
-              <button type="button" id="zhAudioPlayPause" title="Tạm dừng" aria-label="Tạm dừng" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
-                 <img class="zh-icon-pause" src="${chrome.runtime.getURL('icons/pause.svg')}" width="20" height="20" alt="" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-                 <img class="zh-icon-play" src="${chrome.runtime.getURL('icons/play.svg')}" width="20" height="20" alt="" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-                 <img class="zh-icon-replay" src="${chrome.runtime.getURL('icons/replay.svg')}" width="20" height="20" alt="" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+              <button type="button" id="zhAudioPlayPause" class="zh-audio-control-btn" title="Tạm dừng" aria-label="Tạm dừng">
+                 ${audioIconSvg("zh-icon-pause", audioIconPaths.pause, true)}
+                 ${audioIconSvg("zh-icon-play", audioIconPaths.play, true)}
+                 ${audioIconSvg("zh-icon-replay", audioIconPaths.replay, true)}
               </button>
-              <button type="button" id="zhAudioForward" title="Tới 5 giây" aria-label="Tới 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-                 <img src="${chrome.runtime.getURL('icons/forward_5.svg')}" width="20" height="20" alt="" style="${isDark ? 'filter: invert(1);' : ''}">
+              <button type="button" id="zhAudioForward" class="zh-audio-control-btn" title="Tới 5 giây" aria-label="Tới 5 giây">
+                 ${audioIconSvg("", audioIconPaths.forward5)}
               </button>
             </div>
             ` : ''}
@@ -304,7 +308,7 @@ async function openSentencePopup() {
         <div class="zh-box-header" style="${headerStyle}">
           <span>Pinyin</span>
           ${isLongText ? `
-          <button type="button" id="zhPinyinToggle" class="zh-pinyin-toggle" role="switch" aria-checked="${isPinyinVisible ? 'true' : 'false'}" title="${isPinyinVisible ? 'Ẩn pinyin' : 'Hiển thị pinyin'}" aria-label="Hiển thị pinyin" style="width: 36px; height: 20px; background: ${isPinyinVisible ? 'var(--zh-toggle-on-background)' : 'var(--zh-toggle-off-background)'}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: var(--zh-toggle-inset-shadow);">
+          <button type="button" id="zhPinyinToggle" class="zh-pinyin-toggle" role="switch" aria-checked="${isPinyinVisible ? 'true' : 'false'}" title="${isPinyinVisible ? 'Ẩn pinyin' : 'Hiển thị pinyin'}" aria-label="Hiển thị pinyin" style="width: 36px; height: 20px; background: ${isPinyinVisible ? 'var(--zh-control-active)' : 'var(--zh-control-track)'}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: var(--zh-toggle-inset-shadow);">
             <span class="zh-slider-knob" style="width: 16px; height: 16px; background: var(--zh-control-thumb); border-radius: 50%; position: absolute; left: ${isPinyinVisible ? '18px' : '2px'}; transition: left 0.3s; box-shadow: var(--zh-slider-knob-shadow);"></span>
           </button>
           ` : ''}
@@ -561,7 +565,7 @@ async function openSentencePopup() {
           const collapsedHeight = headerHeight + 12; // 6px header margin + 4px separator mt + 2px separator height
           
           if (visible) {
-            pinyinToggle.style.background = 'var(--zh-toggle-on-background)';
+            pinyinToggle.style.background = 'var(--zh-control-active)';
             pinyinToggle.setAttribute('aria-checked', 'true');
             pinyinToggle.title = 'Ẩn pinyin';
             knob.style.left = '18px';
@@ -584,7 +588,7 @@ async function openSentencePopup() {
               pinyinSeparator.style.marginBottom = '0px';
             }
           } else {
-            pinyinToggle.style.background = 'var(--zh-toggle-off-background)';
+            pinyinToggle.style.background = 'var(--zh-control-track)';
             pinyinToggle.setAttribute('aria-checked', 'false');
             pinyinToggle.title = 'Hiển thị pinyin';
             knob.style.left = '2px';

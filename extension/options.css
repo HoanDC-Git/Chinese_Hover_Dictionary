@@ -536,7 +536,7 @@ h1 {
   position: absolute;
   inset: 0;
   cursor: pointer;
-  background-color: var(--zh-switch-track-options);
+  background-color: var(--zh-control-track);
   border-radius: 999px;
   transition: background-color 0.25s;
 }
@@ -554,7 +554,7 @@ h1 {
 }
 
 input:checked + .slider {
-  background-color: var(--zh-switch-active-options);
+  background-color: var(--zh-control-active);
 }
 
 input:checked + .slider::before {

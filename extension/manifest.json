@@ -97,8 +97,7 @@
         "data/dictionary.json",
         "data/decompostion/*.json",
         "fonts/*.woff2",
-        "icons/*.png",
-        "icons/*.svg"
+        "icons/*.png"
       ],
       "matches": [
         "<all_urls>"

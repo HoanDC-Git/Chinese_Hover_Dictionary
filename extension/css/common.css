@@ -110,13 +110,21 @@
 }
 .zh-copied-toast.zh-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* Loading Spinner */
-.zh-spinner {
-  width: 10px;
-  height: 10px;
+/* Loading spinner shared by report, decomposition and sentence views */
+.zh-spinner,
+.zh-decomp-spinner,
+.zh-sentence-spinner {
+  box-sizing: border-box;
   border-radius: 50%;
-  animation: zh-spinner-spin 1s linear infinite;
-  box-shadow: var(--zh-spinner-shadow);
+  border-style: solid;
+  border-color: var(--zh-spinner-track);
+  border-top-color: var(--zh-primary);
+  animation: zh-spinner-spin 0.8s linear infinite;
+}
+.zh-spinner {
+  width: 32px;
+  height: 32px;
+  border-width: 3.5px;
   margin: 18px auto;
 }
 @keyframes zh-spinner-spin {
@@ -164,7 +172,8 @@
   transition: all 0.2s ease;
 }
 .zh-copy-btn:hover {
-  background: var(--zh-copy-btn-hover-background) !important;
+  background: var(--zh-primary-soft) !important;
+  color: var(--zh-primary-hover-text) !important;
   transform: scale(1.05);
 }
 .zh-copy-btn.zh-copied,

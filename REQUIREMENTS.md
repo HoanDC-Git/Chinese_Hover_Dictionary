@@ -17,6 +17,9 @@ Tài liệu này ghi lại những quy tắc và thiết lập cốt lõi của 
 - Theme Tối giữ nền popup đồng bộ `#1b1b1d` (hoặc `rgba(27, 27, 29, 0.96)`) với viền sáng dịu `rgba(255, 255, 255, 0.12)`. Các màu chữ, màu nhấn và màu điều khiển được tinh chỉnh để đạt tương phản chuẩn.
 - Giữ nguyên phong cách bo góc (`border-radius`) và đổ bóng (`box-shadow`) hiện có; chỉ thay đổi khi có yêu cầu rõ ràng.
 - Thẻ HSK dùng chung một cặp màu chữ/nền theo màu chủ đạo của theme; cấp độ được thể hiện bằng nội dung `HSK ...`, không dùng màu riêng cho từng cấp.
+- Các điều khiển cùng nhóm (công tắc, bật/tắt, checkbox) dùng chung bộ token trạng thái `--zh-control-track`, `--zh-control-active`, `--zh-control-active-foreground`, `--zh-control-thumb`, `--zh-control-background`, `--zh-control-border`; không tách token trạng thái riêng theo từng màn hình.
+- Spinner/loading dùng chung `--zh-spinner-track` và màu nhấn `--zh-primary`. Nút hành động chính dùng `--zh-primary`, `--zh-primary-foreground`, `--zh-primary-hover-background`; nút thành công dùng nhóm `--zh-success-*`; nút trung tính ở chân modal báo lỗi dùng nhóm `--zh-report-button-*` có chủ đích cho vai trò đó.
+- Icon hành động dùng inline SVG với `currentColor` (hoặc mask theo token); không dùng ảnh SVG/bitmap có màu cứng hoặc `filter: invert`/`brightness` thay đổi theo theme.
 
 ## 3. Quản Lý Dữ Liệu Từ Điển
 

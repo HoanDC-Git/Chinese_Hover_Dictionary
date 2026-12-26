@@ -58,12 +58,12 @@
 
 .zh-report-header { padding: 16px 20px; font-weight: 600; font-size: 16px; border-bottom: 1px solid var(--zh-border-solid); display: flex; justify-content: space-between; align-items: center; color: var(--zh-foreground-strong); }
 
-.zh-report-close-btn { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--zh-report-close-foreground); padding: 2px 6px; border-radius: 4px; }
-.zh-report-close-btn:hover { color: var(--zh-rose); }
+.zh-report-close-btn { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--zh-muted); padding: 2px 6px; border-radius: 4px; transition: color 0.2s ease, background-color 0.2s ease; }
+.zh-report-close-btn:hover { color: var(--zh-rose); background: var(--zh-rose-soft); }
 .zh-report-close-btn:focus-visible,
 .zh-report-btn:focus-visible,
 .zh-report-success-btn:focus-visible {
-  outline: 2px solid var(--zh-info);
+  outline: 2px solid var(--zh-primary);
   outline-offset: 2px;
 }
 
@@ -74,29 +74,29 @@
 .zh-report-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; }
 .zh-report-options input[type="checkbox"] {
   appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0;
-  background-color: var(--zh-checkbox-background) !important; border: 1px solid var(--zh-checkbox-border); border-radius: 3px;
+  background-color: var(--zh-control-background) !important; border: 1px solid var(--zh-control-border); border-radius: 3px;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
 }
-.zh-report-options input[type="checkbox"]:checked { background-color: var(--zh-info) !important; border-color: var(--zh-info); }
+.zh-report-options input[type="checkbox"]:checked { background-color: var(--zh-control-active) !important; border-color: var(--zh-control-active); }
 .zh-report-options input[type="checkbox"]:checked::after {
-  content: ""; width: 4px; height: 8px; border: solid var(--zh-primary-foreground); border-width: 0 2px 2px 0;
+  content: ""; width: 4px; height: 8px; border: solid var(--zh-control-active-foreground); border-width: 0 2px 2px 0;
   transform: rotate(45deg); margin-top: -2px;
 }
-.zh-report-options input[type="checkbox"]:focus-visible { outline: 2px solid var(--zh-info); outline-offset: 2px; }
+.zh-report-options input[type="checkbox"]:focus-visible { outline: 2px solid var(--zh-primary); outline-offset: 2px; }
 
 .zh-report-textarea-container { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 .zh-report-textarea-container.expanded { grid-template-rows: 1fr; }
 .zh-report-textarea-wrapper { overflow: hidden; }
 .zh-report-textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--zh-report-input-border); border-radius: 6px; font-size: 13px; font-family: inherit; resize: vertical; min-height: 60px; box-sizing: border-box; margin-top: 4px; background: var(--zh-report-input-background); color: var(--zh-foreground-strong); }
-.zh-report-textarea:focus { outline: none; border-color: var(--zh-info); box-shadow: var(--zh-report-input-focus-shadow); }
+.zh-report-textarea:focus { outline: none; border-color: var(--zh-primary); box-shadow: var(--zh-report-input-focus-shadow); }
 
 .zh-report-footer { padding: 16px 20px; border-top: 1px solid var(--zh-border-solid); display: flex; justify-content: flex-end; gap: 12px; background: var(--zh-report-footer-background); }
 
 .zh-report-btn { padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid var(--zh-report-button-border); background: var(--zh-report-button-background); color: var(--zh-foreground-soft); font-family: inherit; }
 .zh-report-btn:hover { background: var(--zh-report-button-hover-background); }
 
-.zh-report-submit-btn { background: var(--zh-report-submit-background); border-color: var(--zh-report-submit-background); color: var(--zh-report-submit-foreground); }
-.zh-report-submit-btn:hover { background: var(--zh-report-submit-hover); }
+.zh-report-submit-btn { background: var(--zh-primary); border-color: var(--zh-primary); color: var(--zh-primary-foreground); }
+.zh-report-submit-btn:hover { background: var(--zh-primary-hover-background); border-color: var(--zh-primary-hover-background); }
 .zh-report-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
 .zh-report-status { margin-top: 16px; font-size: 13px; font-weight: 500; }
@@ -120,7 +120,7 @@
   padding: 24px;
   background: var(--zh-report-loading-background);
 }
-.zh-report-spinner { margin-bottom: 24px; }
+.zh-report-spinner { width: 36px; height: 36px; border-width: 4px; margin: 0 0 24px; }
 .zh-report-loading-title { margin: 0 0 12px 0; font-size: 24px; font-weight: 700; color: var(--zh-report-loading-title); }
 .zh-report-loading-text { margin: 0; font-size: 16px; color: var(--zh-report-loading-text); }
 
