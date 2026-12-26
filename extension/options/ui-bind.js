@@ -382,7 +382,8 @@ function updateMockups() {
   const font = fontSelect.value;
   const size = sizeSelect.value;
   document.querySelectorAll(".theme-mockup").forEach((m) => {
-    m.className = `theme-mockup ${m.classList.contains("light-mockup") ? "light-mockup" : "dark-mockup"} size-${size}`;
+    const isLight = m.classList.contains("light-mockup");
+    m.className = `theme-mockup ${isLight ? "light-mockup zh-theme-light" : "dark-mockup zh-theme-dark"} size-${size}`;
     m.querySelectorAll(".mockup-header").forEach((header) => {
       header.className = `mockup-header ${font}`;
     });

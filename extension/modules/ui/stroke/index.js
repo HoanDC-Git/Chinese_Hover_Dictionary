@@ -143,8 +143,9 @@ function show(char, anchorEl) {
   strokePopupElement.style.left = `${left}px`;
   strokePopupElement.classList.add("zh-visible");
 
-  const strokeColor = getCfg().theme === "dark" ? "#38bdf8" : "#000000";
-  const outlineColor = "#DDDDDD";
+  const strokeStyle = getComputedStyle(strokePopupElement);
+  const strokeColor = strokeStyle.getPropertyValue("--zh-stroke-color").trim();
+  const outlineColor = strokeStyle.getPropertyValue("--zh-stroke-outline").trim();
   const targetSize = getCfg().fontSize === "small" ? 100 : getCfg().fontSize === "large" ? 144 : 120;
   strokeTarget.style.width = `${targetSize}px`;
   strokeTarget.style.height = `${targetSize}px`;

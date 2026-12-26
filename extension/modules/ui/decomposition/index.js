@@ -668,8 +668,9 @@ window.VZ.ui.decompPopup = (function () {
             window.decompHanziWriter.cancelAnimation();
           }
           strokeTarget.innerHTML = "";
-          const strokeColor = getCfg().theme === "dark" ? "#38bdf8" : "#000000";
-          const outlineColor = "#DDDDDD";
+          const panelStyle = getComputedStyle(panelEl);
+          const strokeColor = panelStyle.getPropertyValue("--zh-stroke-color").trim();
+          const outlineColor = panelStyle.getPropertyValue("--zh-stroke-outline").trim();
           // HanziWriter has no request timeout. If the CDN is unreachable the
           // preview would stay blank, so replace it with a clear message.
           strokeStateTimer = setTimeout(failStroke, 8000);

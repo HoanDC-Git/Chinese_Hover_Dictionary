@@ -79,6 +79,7 @@
         "content.js"
       ],
       "css": [
+        "css/theme.css",
         "css/common.css",
         "css/hover-popup.css",
         "css/stroke-popup.css",

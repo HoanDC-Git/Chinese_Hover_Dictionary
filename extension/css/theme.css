@@ -1,0 +1,408 @@
+/* ============================================================
+   VietZhong shared color tokens
+   Every popup and the options page consume the same variables.
+   A theme only needs to override values in this file.
+   ============================================================ */
+
+:root,
+.zh-theme-light,
+html[data-theme="light"] {
+  /* Core surfaces */
+  --zh-canvas: #f1f5f9;
+  --zh-surface: #ffffff;
+  --zh-background: rgba(255, 255, 255, 0.95);
+  --zh-popup-solid: #ffffff;
+  --zh-stroke-background: rgba(255, 255, 255, 0.98);
+  --zh-decomp-background: rgba(248, 250, 252, 0.95);
+  --zh-decomp-header-background: rgba(255, 255, 255, 0.5);
+  --zh-tree-node-background: #ffffff;
+  --zh-etymology-background: rgba(255, 255, 255, 0.6);
+  --zh-stroke-preview-background: rgba(255, 255, 255, 0.8);
+  --zh-surface-muted: #f8fafc;
+  --zh-surface-hover: #f8fafc;
+  --zh-input-background: #ffffff;
+  --zh-chip-background: #f1f5f9;
+  --zh-pos-background: rgba(241, 245, 249, 0.95);
+  --zh-key-background: #f1f5f9;
+  --zh-audio-controls-background: #f1f5f9;
+  --zh-lang-toggle-background: #e2e8f0;
+  --zh-lang-toggle-active-background: #ffffff;
+  --zh-lang-toggle-active-foreground: #0f172a;
+  --zh-toggle-off-background: #cbd5e1;
+  --zh-toggle-on-background: #3b82f6;
+  --zh-switch-track: #cbd5e1;
+  --zh-switch-track-options: #cbd5e1;
+  --zh-switch-active: #3b82f6;
+  --zh-switch-active-options: #2563eb;
+  --zh-control-thumb: #ffffff;
+  --zh-checkbox-background: #ffffff;
+  --zh-report-input-background: #ffffff;
+  --zh-report-footer-background: #f8fafc;
+  --zh-report-button-background: #ffffff;
+  --zh-report-button-hover-background: #f1f5f9;
+  --zh-report-loading-background: #fdfaf6;
+  --zh-report-success-background: radial-gradient(circle at 50% 28%, #dcfce7 0, #f0fdf4 42%, #f8fafc 100%);
+  --zh-success-surface: #f0fdf4;
+  --zh-success-icon-background: #dcfce7;
+  --zh-success-loading-background: rgba(220, 252, 231, 0.95);
+  --zh-tooltip-background: #1e293b;
+  --zh-qr-background: #ffffff;
+  --zh-overlay: rgba(0, 0, 0, 0.5);
+  --zh-tip-background: rgba(37, 99, 235, 0.05);
+  --zh-copy-feedback-background: #dcfce3;
+  --zh-danger-soft: #fef2f2;
+  --zh-danger-hover-background: rgba(239, 68, 68, 0.08);
+  --zh-danger-confirm-background: rgba(239, 68, 68, 0.12);
+  --zh-rose-soft: rgba(244, 63, 94, 0.1);
+  --zh-primary-soft: rgba(59, 130, 246, 0.1);
+  --zh-primary-tint: rgba(59, 130, 246, 0.1);
+  --zh-retry-background: #eff6ff;
+  --zh-retry-background-hover: #dbeafe;
+  --zh-warning-soft: rgba(245, 158, 11, 0.05);
+
+  /* Text */
+  --zh-foreground: #0f172a;
+  --zh-hover-popup-foreground: #000000;
+  --zh-foreground-strong: #0f172a;
+  --zh-foreground-secondary: #334155;
+  --zh-foreground-soft: #475569;
+  --zh-heading: #0f172a;
+  --zh-body: #1e293b;
+  --zh-muted: #64748b;
+  --zh-muted-options: #64748b;
+  --zh-muted-subtle: #94a3b8;
+  --zh-placeholder: #94a3b8;
+  --zh-sentence-base: #333333;
+  --zh-sentence-foreground: #0f172a;
+  --zh-sentence-secondary: #334155;
+  --zh-sentence-muted: #64748b;
+  --zh-key-foreground: #0f172a;
+  --zh-guide-label: #475569;
+  --zh-etymology-title: #1e293b;
+  --zh-state-title: #334155;
+  --zh-tooltip-foreground: #f8fafc;
+  --zh-report-loading-title: #b91c1c;
+  --zh-report-loading-text: #475569;
+  --zh-report-close-foreground: #64748b;
+  --zh-report-submit-foreground: #ffffff;
+  --zh-success-title: #166534;
+  --zh-success-icon-color: #15803d;
+  --zh-success-bright: #22c55e;
+  --zh-copy-feedback-color: #16a34a;
+  --zh-danger-strong: #dc2626;
+  --zh-rose: #f43f5e;
+  --zh-primary-hover-text: #2563eb;
+  --zh-primary-bright: #3b82f6;
+  --zh-link-hover: #3b82f6;
+  --zh-info: #38bdf8;
+  --zh-warning-flat: #f59e0b;
+
+  /* Borders */
+  --zh-border: #e2e8f0;
+  --zh-border-soft: rgba(226, 232, 240, 0.8);
+  --zh-border-solid: #e2e8f0;
+  --zh-border-hover: #94a3b8;
+  --zh-border-subtle: rgba(15, 23, 42, 0.1);
+  --zh-divider: rgba(0, 0, 0, 0.08);
+  --zh-divider-dashed: rgba(148, 163, 184, 0.28);
+  --zh-key-border: rgba(15, 23, 42, 0.18);
+  --zh-input-border: #cbd5e1;
+  --zh-sentence-border: #e5e7eb;
+  --zh-sentence-header-border: #e5e7eb;
+  --zh-sentence-box-border: #e2e8f0;
+  --zh-decomp-header-border: rgba(226, 232, 240, 0.8);
+  --zh-checkbox-border: #94a3b8;
+  --zh-report-input-border: #cbd5e1;
+  --zh-report-button-border: #cbd5e1;
+  --zh-report-submit-background: #38bdf8;
+  --zh-report-submit-hover: #0284c7;
+  --zh-danger-border: #fecaca;
+  --zh-retry-border: #bfdbfe;
+  --zh-retry-border-hover: #93c5fd;
+  --zh-success-border: #86efac;
+  --zh-warning-border: rgba(245, 158, 11, 0.2);
+  --zh-qr-border: rgba(245, 158, 11, 0.2);
+  --zh-tip-border: rgba(37, 99, 235, 0.15);
+  --zh-tree-line: #cbd5e1;
+  --zh-stroke-outline: #dddddd;
+
+  /* Core accents */
+  --zh-primary: #2563eb;
+  --zh-primary-foreground: #ffffff;
+  --zh-pinyin: #be123c;
+  --zh-success: #15803d;
+  --zh-success-solid: #15803d;
+  --zh-success-button-background: #16a34a;
+  --zh-warning: #f59e0b;
+  --zh-danger: #ef4444;
+  --zh-status-success: #10b981;
+  --zh-toast-error-background: #b91c1c;
+
+  /* Scrollbars, highlights, artwork */
+  --zh-scrollbar-thumb: rgba(148, 163, 184, 0.15);
+  --zh-scrollbar-thumb-hover: rgba(148, 163, 184, 0.5);
+  --zh-decomp-scrollbar-thumb: rgba(148, 163, 184, 0.3);
+  --zh-decomp-scrollbar-thumb-hover: rgba(148, 163, 184, 0.6);
+  --zh-highlight: #22c55e;
+  --zh-highlight-soft: rgba(34, 197, 94, 0.15);
+  --zh-copy-btn-hover-background: rgba(148, 163, 184, 0.15);
+  --zh-stroke-color: #000000;
+
+  /* Spinners and retry actions */
+  --zh-decomp-spinner-track: rgba(148, 163, 184, 0.25);
+  --zh-sentence-spinner-track: rgba(37, 99, 235, 0.2);
+  --zh-retry-foreground: #1d4ed8;
+  --zh-decomp-accent: #2563eb;
+  --zh-decomp-accent-hover: #1d4ed8;
+  --zh-decomp-action-foreground: #ffffff;
+  --zh-decomp-action-focus: #2563eb;
+
+  /* Shadows */
+  --zh-popup-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15), 0 6px 12px -4px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --zh-sentence-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --zh-panel-shadow: 0 18px 40px -34px rgba(15, 23, 42, 0.55);
+  --zh-toast-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --zh-copied-toast-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  --zh-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  --zh-field-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  --zh-card-selected-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  --zh-mockup-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --zh-support-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --zh-status-dot-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+  --zh-guide-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  --zh-stroke-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --zh-stroke-preview-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --zh-selection-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --zh-report-modal-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --zh-report-input-focus-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  --zh-decomp-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
+  --zh-node-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --zh-node-hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  --zh-tooltip-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --zh-switch-thumb-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --zh-toggle-inset-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  --zh-slider-knob-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --zh-sentence-box-inset-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+  --zh-highlight-shadow: 0 0 4px rgba(34, 197, 94, 0.2);
+  --zh-lang-toggle-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --zh-spinner-shadow: 0 -18px 0 0 rgba(220, 38, 38, 1), 13px -13px 0 0 rgba(220, 38, 38, 0.8), 18px 0 0 0 rgba(220, 38, 38, 0.6), 13px 13px 0 0 rgba(220, 38, 38, 0.4), 0 18px 0 0 rgba(220, 38, 38, 0.2), -13px 13px 0 0 rgba(220, 38, 38, 0.1), -18px 0 0 0 rgba(220, 38, 38, 0.1), -13px -13px 0 0 rgba(220, 38, 38, 0.1);
+
+  /* HSK badges */
+  --zh-hsk-1: #0369a1;
+  --zh-hsk-1-bg: #e0f2fe;
+  --zh-hsk-2: #15803d;
+  --zh-hsk-2-bg: #dcfce7;
+  --zh-hsk-3: #a16207;
+  --zh-hsk-3-bg: #fef9c3;
+  --zh-hsk-4: #b91c1c;
+  --zh-hsk-4-bg: #fee2e2;
+  --zh-hsk-5: #6b21a8;
+  --zh-hsk-5-bg: #f3e8ff;
+  --zh-hsk-6: #86198f;
+  --zh-hsk-6-bg: #fae8ff;
+  --zh-hsk-7: #4338ca;
+  --zh-hsk-7-bg: #e0e7ff;
+}
+
+html[data-theme="dark"],
+.zh-theme-dark {
+  /* Core surfaces */
+  --zh-canvas: #1a1d1e;
+  --zh-surface: #242728;
+  --zh-background: rgba(27, 27, 29, 0.96);
+  --zh-popup-solid: #1b1b1d;
+  --zh-stroke-background: #1b1b1d;
+  --zh-decomp-background: rgba(27, 27, 29, 0.96);
+  --zh-decomp-header-background: rgba(255, 255, 255, 0.05);
+  --zh-tree-node-background: rgba(255, 255, 255, 0.05);
+  --zh-etymology-background: rgba(255, 255, 255, 0.05);
+  --zh-stroke-preview-background: #1b1b1d;
+  --zh-surface-muted: rgba(255, 255, 255, 0.06);
+  --zh-surface-hover: #2a2a2e;
+  --zh-input-background: #1a1d1e;
+  --zh-chip-background: rgba(255, 255, 255, 0.1);
+  --zh-pos-background: rgba(255, 255, 255, 0.1);
+  --zh-key-background: rgba(255, 255, 255, 0.2);
+  --zh-audio-controls-background: #1b1b1d;
+  --zh-lang-toggle-background: #111111;
+  --zh-lang-toggle-active-background: #3b82f6;
+  --zh-lang-toggle-active-foreground: #ffffff;
+  --zh-toggle-off-background: #4b5563;
+  --zh-toggle-on-background: #3b82f6;
+  --zh-switch-track: #334155;
+  --zh-switch-track-options: rgba(255, 255, 255, 0.15);
+  --zh-switch-active: #38bdf8;
+  --zh-switch-active-options: rgba(255, 255, 255, 0.15);
+  --zh-control-thumb: #ffffff;
+  --zh-checkbox-background: #ffffff;
+  --zh-report-input-background: #0f172a;
+  --zh-report-footer-background: #0f172a;
+  --zh-report-button-background: #1e293b;
+  --zh-report-button-hover-background: #334155;
+  --zh-report-loading-background: #1b1b1d;
+  --zh-report-success-background: radial-gradient(circle at 50% 28%, rgba(34, 197, 94, 0.12) 0, #1b1b1d 55%);
+  --zh-success-surface: rgba(16, 185, 129, 0.15);
+  --zh-success-icon-background: rgba(34, 197, 94, 0.15);
+  --zh-success-loading-background: rgba(34, 197, 94, 0.15);
+  --zh-tooltip-background: #e2e8f0;
+  --zh-qr-background: #ffffff;
+  --zh-overlay: rgba(0, 0, 0, 0.5);
+  --zh-tip-background: rgba(56, 189, 248, 0.08);
+  --zh-copy-feedback-background: #065f46;
+  --zh-danger-soft: rgba(220, 38, 38, 0.14);
+  --zh-danger-hover-background: rgba(239, 68, 68, 0.08);
+  --zh-danger-confirm-background: rgba(239, 68, 68, 0.12);
+  --zh-rose-soft: rgba(251, 113, 133, 0.2);
+  --zh-primary-soft: rgba(96, 165, 250, 0.15);
+  --zh-primary-tint: rgba(59, 130, 246, 0.1);
+  --zh-retry-background: rgba(59, 130, 246, 0.15);
+  --zh-retry-background-hover: rgba(59, 130, 246, 0.24);
+  --zh-warning-soft: rgba(245, 158, 11, 0.05);
+
+  /* Text */
+  --zh-foreground: #f1f5f9;
+  --zh-hover-popup-foreground: #f1f5f9;
+  --zh-foreground-strong: #f8fafc;
+  --zh-foreground-secondary: #cbd5e1;
+  --zh-foreground-soft: #cbd5e1;
+  --zh-heading: #e0e0e0;
+  --zh-body: #b0b0b0;
+  --zh-muted: #94a3b8;
+  --zh-muted-options: #8b949e;
+  --zh-muted-subtle: #64748b;
+  --zh-placeholder: #94a3b8;
+  --zh-sentence-base: #f1f5f9;
+  --zh-sentence-foreground: #f4f4f5;
+  --zh-sentence-secondary: #d4d4d8;
+  --zh-sentence-muted: #a1a1aa;
+  --zh-key-foreground: #ffffff;
+  --zh-guide-label: #94a3b8;
+  --zh-etymology-title: #f8fafc;
+  --zh-state-title: #e2e8f0;
+  --zh-tooltip-foreground: #0f172a;
+  --zh-report-loading-title: #f87171;
+  --zh-report-loading-text: #a1a1aa;
+  --zh-report-close-foreground: #64748b;
+  --zh-report-submit-foreground: #cbd5e1;
+  --zh-success-title: #4ade80;
+  --zh-success-icon-color: #4ade80;
+  --zh-success-bright: #4ade80;
+  --zh-copy-feedback-color: #4ade80;
+  --zh-danger-strong: #f87171;
+  --zh-rose: #fb7185;
+  --zh-primary-hover-text: #60a5fa;
+  --zh-primary-bright: #60a5fa;
+  --zh-link-hover: #3b82f6;
+  --zh-info: #38bdf8;
+  --zh-warning-flat: #f59e0b;
+
+  /* Borders */
+  --zh-border: rgba(255, 255, 255, 0.08);
+  --zh-border-soft: rgba(255, 255, 255, 0.12);
+  --zh-border-solid: #334155;
+  --zh-border-hover: #94a3b8;
+  --zh-border-subtle: rgba(255, 255, 255, 0.1);
+  --zh-divider: rgba(255, 255, 255, 0.08);
+  --zh-divider-dashed: rgba(255, 255, 255, 0.1);
+  --zh-key-border: rgba(0, 0, 0, 0.3);
+  --zh-input-border: rgba(255, 255, 255, 0.15);
+  --zh-sentence-border: rgba(255, 255, 255, 0.12);
+  --zh-sentence-header-border: #334155;
+  --zh-sentence-box-border: rgba(255, 255, 255, 0.12);
+  --zh-decomp-header-border: rgba(51, 65, 85, 0.8);
+  --zh-checkbox-border: #94a3b8;
+  --zh-report-input-border: #334155;
+  --zh-report-button-border: #475569;
+  --zh-report-submit-background: #0284c7;
+  --zh-report-submit-hover: #0369a1;
+  --zh-danger-border: rgba(248, 113, 113, 0.3);
+  --zh-retry-border: rgba(96, 165, 250, 0.35);
+  --zh-retry-border-hover: rgba(147, 197, 253, 0.55);
+  --zh-success-border: rgba(16, 185, 129, 0.4);
+  --zh-warning-border: rgba(245, 158, 11, 0.15);
+  --zh-qr-border: rgba(245, 158, 11, 0.2);
+  --zh-tip-border: rgba(56, 189, 248, 0.2);
+  --zh-tree-line: #475569;
+  --zh-stroke-outline: #dddddd;
+
+  /* Core accents */
+  --zh-primary: #3b82f6;
+  --zh-primary-foreground: #ffffff;
+  --zh-pinyin: #fb7185;
+  --zh-success: #22c55e;
+  --zh-success-solid: #15803d;
+  --zh-success-button-background: #16a34a;
+  --zh-warning: #fbbf24;
+  --zh-danger: #ef4444;
+  --zh-status-success: #10b981;
+  --zh-toast-error-background: #b91c1c;
+
+  /* Scrollbars, highlights, artwork */
+  --zh-scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --zh-scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+  --zh-decomp-scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --zh-decomp-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+  --zh-highlight: #22c55e;
+  --zh-highlight-soft: rgba(34, 197, 94, 0.15);
+  --zh-copy-btn-hover-background: rgba(255, 255, 255, 0.1);
+  --zh-stroke-color: #38bdf8;
+
+  /* Spinners and retry actions */
+  --zh-decomp-spinner-track: rgba(255, 255, 255, 0.16);
+  --zh-sentence-spinner-track: rgba(96, 165, 250, 0.25);
+  --zh-retry-foreground: #93c5fd;
+  --zh-decomp-accent: #38bdf8;
+  --zh-decomp-accent-hover: #7dd3fc;
+  --zh-decomp-action-foreground: #0f172a;
+  --zh-decomp-action-focus: #2563eb;
+
+  /* Shadows */
+  --zh-popup-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 6px 12px -4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --zh-sentence-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --zh-panel-shadow: 0 18px 40px -34px rgba(0, 0, 0, 0.9);
+  --zh-toast-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  --zh-copied-toast-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  --zh-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  --zh-field-focus-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  --zh-card-selected-shadow: 0 4px 12px rgba(56, 189, 248, 0.1);
+  --zh-mockup-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --zh-support-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --zh-status-dot-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+  --zh-guide-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  --zh-stroke-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  --zh-stroke-preview-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  --zh-selection-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --zh-report-modal-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  --zh-report-input-focus-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  --zh-decomp-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  --zh-node-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --zh-node-hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  --zh-tooltip-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --zh-switch-thumb-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --zh-toggle-inset-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  --zh-slider-knob-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --zh-sentence-box-inset-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+  --zh-highlight-shadow: 0 0 4px rgba(34, 197, 94, 0.2);
+  --zh-lang-toggle-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --zh-spinner-shadow: 0 -18px 0 0 rgba(220, 38, 38, 1), 13px -13px 0 0 rgba(220, 38, 38, 0.8), 18px 0 0 0 rgba(220, 38, 38, 0.6), 13px 13px 0 0 rgba(220, 38, 38, 0.4), 0 18px 0 0 rgba(220, 38, 38, 0.2), -13px 13px 0 0 rgba(220, 38, 38, 0.1), -18px 0 0 0 rgba(220, 38, 38, 0.1), -13px -13px 0 0 rgba(220, 38, 38, 0.1);
+
+  /* HSK badges */
+  --zh-hsk-1: #38bdf8;
+  --zh-hsk-1-bg: rgba(3, 105, 161, 0.25);
+  --zh-hsk-2: #4ade80;
+  --zh-hsk-2-bg: rgba(21, 128, 61, 0.25);
+  --zh-hsk-3: #facc15;
+  --zh-hsk-3-bg: rgba(161, 98, 7, 0.25);
+  --zh-hsk-4: #f87171;
+  --zh-hsk-4-bg: rgba(185, 28, 28, 0.25);
+  --zh-hsk-5: #c084fc;
+  --zh-hsk-5-bg: rgba(107, 33, 168, 0.25);
+  --zh-hsk-6: #e879f9;
+  --zh-hsk-6-bg: rgba(134, 25, 143, 0.25);
+  --zh-hsk-7: #818cf8;
+  --zh-hsk-7-bg: rgba(67, 56, 202, 0.25);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
