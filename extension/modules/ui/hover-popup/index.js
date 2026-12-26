@@ -186,15 +186,14 @@ function renderPopup(matches, definitions, originalMatches = {}) {
               ${
                 cfg.enableQuickActions
                   ? `
-              <button class="zh-hover-speaker" data-word="${displayWord}" title="Phát âm${speakKeyHint ? ` (Phím tắt: ${speakKeyHint})` : ""}">
-                <svg viewBox="0 0 24 24"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-                ${speakKeyHint ? `<span class="zh-hover-speaker-key">(${speakKeyHint})</span>` : ""}
+              <button class="zh-hover-speaker" type="button" data-word="${displayWord}" title="Phát âm${speakKeyHint ? ` (Phím tắt: ${speakKeyHint})` : ""}" aria-label="Phát âm${speakKeyHint ? ` (Phím tắt: ${speakKeyHint})` : ""}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
               </button>
               `
                   : ""
               }
-              <button class="zh-hover-report-btn" data-word="${word}" title="Báo lỗi từ này">
-                <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"/></svg>
+              <button class="zh-hover-report-btn" type="button" data-word="${word}" title="Báo lỗi từ này" aria-label="Báo lỗi từ này">
+                <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor" aria-hidden="true"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"/></svg>
               </button>
             </div>
           </div>

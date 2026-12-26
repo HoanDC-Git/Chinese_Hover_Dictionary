@@ -46,7 +46,7 @@ window.VZ.ui.report = (function() {
         <div id="zh-report-form-view">
           <div class="zh-report-header">
             <span id="zh-report-title">Báo cáo lỗi từ vựng</span>
-            <button type="button" class="zh-report-close-btn" aria-label="Đóng">&times;</button>
+            <button type="button" class="zh-report-close-btn" title="Đóng" aria-label="Đóng">&times;</button>
           </div>
           <div class="zh-report-body">
             <p>Phản hồi của bạn giúp chúng tôi cải thiện từ điển. Vui lòng cho biết vấn đề của từ: <strong id="zh-report-word-display"></strong></p>

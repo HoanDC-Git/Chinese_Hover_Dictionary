@@ -93,15 +93,20 @@
 .zh-hover-speaker:hover { color: var(--zh-primary-hover-text); background: var(--zh-primary-soft); transform: scale(1.05); }
 .zh-hover-speaker:active { transform: scale(0.95); }
 .zh-hover-speaker svg { width: 16px; height: 16px; fill: currentColor; display: block; }
-.zh-hover-speaker-key { font-size: 12px; font-weight: 700; }
 .zh-hover-speaker.zh-loading { animation: zh-speaker-pulse 0.8s infinite alternate !important; color: var(--zh-success-bright) !important; background: var(--zh-success-loading-background) !important; }
 
 /* Meanings */
 .zh-hover-meanings { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.4; }
-.zh-hover-meaning-row { box-sizing: border-box; display: flex; align-items: flex-start; gap: 5px; }
-.zh-hover-lang-label { font-size: 16px; font-weight: 700; background: var(--zh-chip-background); color: var(--zh-muted); padding: 2px 5px; border-radius: 4px; min-width: 24px; text-align: center; margin-top: 2px; line-height: 1.2; }
+.zh-hover-meaning-row { box-sizing: border-box; display: flex; align-items: baseline; gap: 5px; }
+.zh-hover-lang-label { font-size: 16px; font-weight: 700; background: var(--zh-chip-background); color: var(--zh-muted); padding: 2px 5px; border-radius: 4px; min-width: 24px; text-align: center; line-height: 1.2; }
 .zh-hover-meaning-text { color: var(--zh-foreground-secondary); flex: 1; word-break: break-word; }
 
 /* Report Button */
 .zh-hover-report-btn { background: none; border: none; padding: 4px; cursor: pointer; border-radius: 4px; color: var(--zh-muted); display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; margin-left: 2px; }
 .zh-hover-report-btn:hover { background: var(--zh-rose-soft); color: var(--zh-rose); }
+
+.zh-hover-speaker:focus-visible,
+.zh-hover-report-btn:focus-visible {
+  outline: 2px solid var(--zh-primary);
+  outline-offset: 2px;
+}

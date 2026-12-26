@@ -492,7 +492,19 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+}
+.zh-decomp-stroke-switch-wrapper:focus-visible,
+.zh-decomp-close:focus-visible,
+.zh-decomp-report-btn:focus-visible {
+  outline: 2px solid var(--zh-decomp-action-focus);
+  outline-offset: 2px;
 }
 .zh-toggle-text {
   font-size: 14px;
@@ -503,6 +515,7 @@
 
 /* iOS-style Switch */
 .zh-switch {
+  display: block;
   width: 44px;
   height: 24px;
   background-color: var(--zh-switch-track);

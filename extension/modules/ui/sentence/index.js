@@ -42,12 +42,14 @@ chrome.storage.local.get(['sentenceTargetLang', 'showPinyinInSentence'], (result
 function createSelectionIcon() {
   if (selectionIcon) return;
 
-  selectionIcon = document.createElement("div");
+  selectionIcon = document.createElement("button");
+  selectionIcon.type = "button";
   const iconCfg = getCfg();
   selectionIcon.className = `zh-selection-icon zh-theme-${iconCfg.theme} zh-size-${iconCfg.fontSize}`;
   applyTheme(selectionIcon, iconCfg);
   selectionIcon.title = "Dịch đoạn văn này";
-  selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" style="pointer-events: none;">`;
+  selectionIcon.setAttribute("aria-label", "Dịch đoạn văn này");
+  selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" alt="" style="pointer-events: none;">`;
   document.body.appendChild(selectionIcon);
 
   selectionIcon.addEventListener("mousedown", (e) => {
@@ -78,7 +80,7 @@ function createSentenceModal() {
     <div class="zh-report-modal zh-sentence-report-modal" style="display: flex; flex-direction: column;">
       <div class="zh-report-header">
         Dịch đoạn văn
-        <button class="zh-report-close-btn" id="zh-sentence-modal-close" aria-label="Đóng">&times;</button>
+        <button type="button" class="zh-report-close-btn" id="zh-sentence-modal-close" title="Đóng" aria-label="Đóng">&times;</button>
       </div>
       <div class="zh-report-body" style="overflow-y: hidden; flex: 1; display: flex; flex-direction: column;">
         <div id="zh-sentence-modal-content" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">Đang dịch...</div>
@@ -236,7 +238,6 @@ async function openSentencePopup() {
       return `<span>${char}</span>`;
     }).join('');
     
-    const copyIconUrl = chrome.runtime.getURL('icons/copy.svg');
     const isDark = isDarkTheme(getCfg());
     const boxBg = 'var(--zh-surface-muted)';
     const boxBorder = 'var(--zh-sentence-box-border)';
@@ -244,7 +245,12 @@ async function openSentencePopup() {
     const textColor = 'var(--zh-sentence-foreground)';
     const textMuted = 'var(--zh-sentence-secondary)';
 
-    const copyBtnStyle = `background: none; border: none; cursor: pointer; padding: 4px; opacity: 1; transition: transform 0.2s; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-left: 4px;`;
+    const copyIconSvg = `<svg class="zh-copy-icon" viewBox="0 -960 960 960" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg>`;
+    const copyFeedbackSvg = `<svg class="zh-copy-feedback-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+
+    const copyBtnStyle = `background: none; border: none; cursor: pointer; padding: 4px; color: ${titleColor}; opacity: 1; transition: transform 0.2s, color 0.2s, background-color 0.2s; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-left: 4px;`;
+    const copyButtonHtml = (value, label, extra = "") =>
+      `<button type="button" class="zh-copy-btn" ${extra} data-copy="${String(value).replace(/"/g, '&quot;')}" data-copy-label="${label}" title="${label}" aria-label="${label}" style="${copyBtnStyle} margin-left: auto;">${copyIconSvg}${copyFeedbackSvg}</button>`;
     const headerStyle = `display: flex; justify-content: flex-start; align-items: center; margin-bottom: 6px; color: ${titleColor}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; padding: 0 4px; gap: 12px; min-height: 28px;`;
     const boxWrapperStyle = `margin-bottom: 10px; display: flex; flex-direction: column;`;
     const boxContentStyle = `border: 1px solid ${boxBorder}; border-radius: 8px; padding: 8px; background: ${boxBg}; box-shadow: var(--zh-sentence-box-inset-shadow);`;
@@ -265,33 +271,29 @@ async function openSentencePopup() {
         <div class="zh-box-header" style="${headerStyle}">
           <span>Hán tự</span>
           <div class="zh-audio-slot${isLongText ? ' zh-audio-slot-long' : ''}">
-            <button class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; transition: all 0.2s ease;">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Phát âm
+            <button type="button" class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" aria-label="Phát âm" style="display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; transition: all 0.2s ease;">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
             </button>
             ${isLongText ? `
             <div class="zh-audio-loader-container" id="zhAudioLoader" style="display: none; align-items: center; justify-content: center; width: 100%; height: 100%;">
                <div class="zh-audio-loader" style="color: ${titleColor};"></div>
             </div>
             <div class="zh-audio-controls" id="zhAudioControls" style="display: none; align-items: center; justify-content: center; gap: 12px; background: var(--zh-audio-controls-background); padding: 2px 10px; border-radius: 20px; width: 100%; height: 28px; box-sizing: border-box;">
-              <button id="zhAudioRewind" title="Lùi 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-                 <img src="${chrome.runtime.getURL('icons/replay_5.svg')}" width="20" height="20" style="${isDark ? 'filter: invert(1);' : ''}">
+              <button type="button" id="zhAudioRewind" title="Lùi 5 giây" aria-label="Lùi 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                 <img src="${chrome.runtime.getURL('icons/replay_5.svg')}" width="20" height="20" alt="" style="${isDark ? 'filter: invert(1);' : ''}">
               </button>
-              <button id="zhAudioPlayPause" title="Tạm dừng" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
-                 <img class="zh-icon-pause" src="${chrome.runtime.getURL('icons/pause.svg')}" width="20" height="20" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-                 <img class="zh-icon-play" src="${chrome.runtime.getURL('icons/play.svg')}" width="20" height="20" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
-                 <img class="zh-icon-replay" src="${chrome.runtime.getURL('icons/replay.svg')}" width="20" height="20" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+              <button type="button" id="zhAudioPlayPause" title="Tạm dừng" aria-label="Tạm dừng" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                 <img class="zh-icon-pause" src="${chrome.runtime.getURL('icons/pause.svg')}" width="20" height="20" alt="" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+                 <img class="zh-icon-play" src="${chrome.runtime.getURL('icons/play.svg')}" width="20" height="20" alt="" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
+                 <img class="zh-icon-replay" src="${chrome.runtime.getURL('icons/replay.svg')}" width="20" height="20" alt="" style="display:none; ${isDark ? 'filter: invert(1);' : ''}">
               </button>
-              <button id="zhAudioForward" title="Tới 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
-                 <img src="${chrome.runtime.getURL('icons/forward_5.svg')}" width="20" height="20" style="${isDark ? 'filter: invert(1);' : ''}">
+              <button type="button" id="zhAudioForward" title="Tới 5 giây" aria-label="Tới 5 giây" style="background:none; border:none; cursor:pointer; padding:2px; display:flex; align-items:center; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                 <img src="${chrome.runtime.getURL('icons/forward_5.svg')}" width="20" height="20" alt="" style="${isDark ? 'filter: invert(1);' : ''}">
               </button>
             </div>
             ` : ''}
           </div>
-          <button class="zh-copy-btn" data-copy="${selectionText.replace(/"/g, '&quot;')}" style="${copyBtnStyle} margin-left: auto;">
-            <span class="zh-copy-text" style="margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
-            <span class="zh-copy-feedback" style="display: none; margin-right: 4px; color: var(--zh-copy-feedback-color); font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
-            <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
-          </button>
+          ${copyButtonHtml(selectionText, 'Sao chép Hán tự')}
         </div>
         <div class="zh-custom-scrollbar" style="${boxContentStyle} ${boxScrollStyle}">
           <div class="zh-sentence-original" style="font-size: ${fontSizeHanzi}px; line-height: 1.6; color: ${textColor}; word-break: break-word; white-space: pre-wrap; ${fontFamilyStyle}">${charSpans}</div>
@@ -302,15 +304,11 @@ async function openSentencePopup() {
         <div class="zh-box-header" style="${headerStyle}">
           <span>Pinyin</span>
           ${isLongText ? `
-          <div id="zhPinyinToggle" style="width: 36px; height: 20px; background: ${isPinyinVisible ? 'var(--zh-toggle-on-background)' : 'var(--zh-toggle-off-background)'}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: var(--zh-toggle-inset-shadow);">
-            <div class="zh-slider-knob" style="width: 16px; height: 16px; background: var(--zh-control-thumb); border-radius: 50%; position: absolute; left: ${isPinyinVisible ? '18px' : '2px'}; transition: left 0.3s; box-shadow: var(--zh-slider-knob-shadow);"></div>
-          </div>
-          ` : ''}
-          <button class="zh-copy-btn" data-copy="${pinyin ? pinyin.replace(/"/g, '&quot;') : ''}" style="${copyBtnStyle} margin-left: auto;">
-            <span class="zh-copy-text" style="margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
-            <span class="zh-copy-feedback" style="display: none; margin-right: 4px; color: var(--zh-copy-feedback-color); font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
-            <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
+          <button type="button" id="zhPinyinToggle" class="zh-pinyin-toggle" role="switch" aria-checked="${isPinyinVisible ? 'true' : 'false'}" title="${isPinyinVisible ? 'Ẩn pinyin' : 'Hiển thị pinyin'}" aria-label="Hiển thị pinyin" style="width: 36px; height: 20px; background: ${isPinyinVisible ? 'var(--zh-toggle-on-background)' : 'var(--zh-toggle-off-background)'}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: var(--zh-toggle-inset-shadow);">
+            <span class="zh-slider-knob" style="width: 16px; height: 16px; background: var(--zh-control-thumb); border-radius: 50%; position: absolute; left: ${isPinyinVisible ? '18px' : '2px'}; transition: left 0.3s; box-shadow: var(--zh-slider-knob-shadow);"></span>
           </button>
+          ` : ''}
+          ${copyButtonHtml(pinyin || '', 'Sao chép pinyin')}
         </div>
         <div class="zh-custom-scrollbar" style="${boxContentStyle} ${boxScrollStyle} transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) ${isPinyinVisible ? '0.3s' : '0s'}; transform-origin: top; ${isPinyinVisible ? 'opacity: 1; max-height: 500px; margin-top: 0px; visibility: visible;' : 'opacity: 0; max-height: 0px; margin-top: 0px; padding-top: 0px; padding-bottom: 0px; visibility: hidden; border: none;'}">
           <div class="zh-sentence-pinyin" style="font-size: ${fontSizePinyin}px; line-height: 1.6; color: ${textMuted}; word-break: break-word; white-space: pre-wrap; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">${pinyin || ""}</div>
@@ -321,15 +319,11 @@ async function openSentencePopup() {
       <div class="zh-box-wrapper" id="zh-box-trans" style="${boxWrapperStyle} ${isLongText ? 'flex: 1; min-height: 0;' : ''} margin-bottom: 0;">
         <div class="zh-box-header" style="${headerStyle}">
           <span>Dịch nghĩa</span>
-          <div class="zh-lang-toggle" style="display: flex; background: var(--zh-lang-toggle-background); border-radius: 4px; padding: 2px; cursor: pointer; margin-left: 12px;">
-            <span class="zh-lang-btn" data-lang="vi" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">VI</span>
-            <span class="zh-lang-btn" data-lang="en" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">EN</span>
+          <div class="zh-lang-toggle" role="group" aria-label="Ngôn ngữ dịch" style="display: flex; background: var(--zh-lang-toggle-background); border-radius: 4px; padding: 2px; cursor: pointer; margin-left: 12px;">
+            <button type="button" class="zh-lang-btn" data-lang="vi" aria-pressed="${sentenceTargetLang === 'vi' ? 'true' : 'false'}" title="Dịch sang tiếng Việt" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">VI</button>
+            <button type="button" class="zh-lang-btn" data-lang="en" aria-pressed="${sentenceTargetLang === 'en' ? 'true' : 'false'}" title="Dịch sang tiếng Anh" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">EN</button>
           </div>
-          <button class="zh-copy-btn" id="zh-trans-copy" data-copy="${(cachedTranslations[sentenceTargetLang] || 'Đang dịch...').replace(/"/g, '&quot;')}" style="${copyBtnStyle} margin-left: auto;">
-            <span class="zh-copy-text" style="margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
-            <span class="zh-copy-feedback" style="display: none; margin-right: 4px; color: var(--zh-copy-feedback-color); font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
-            <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
-          </button>
+          ${copyButtonHtml(cachedTranslations[sentenceTargetLang] || 'Đang dịch...', 'Sao chép bản dịch', 'id="zh-trans-copy"')}
         </div>
         <div class="zh-custom-scrollbar" style="${boxContentStyle} ${boxScrollStyle}">
           <div id="zh-trans-text" class="zh-sentence-translation" style="font-size: ${fontSizeTrans}px; line-height: 1.6; color: ${textColor}; word-break: break-word; white-space: pre-wrap;">${cachedTranslations[sentenceTargetLang] || 'Đang dịch...'}</div>
@@ -378,12 +372,15 @@ async function openSentencePopup() {
           if (audioState === 'playing') {
             if (iconPause) iconPause.style.display = 'block';
             playPauseBtn.title = 'Tạm dừng';
+            playPauseBtn.setAttribute('aria-label', 'Tạm dừng');
           } else if (audioState === 'paused') {
             if (iconPlay) iconPlay.style.display = 'block';
             playPauseBtn.title = 'Phát';
+            playPauseBtn.setAttribute('aria-label', 'Phát');
           } else if (audioState === 'ended') {
             if (iconReplay) iconReplay.style.display = 'block';
             playPauseBtn.title = 'Phát lại';
+            playPauseBtn.setAttribute('aria-label', 'Phát lại');
           }
         }
       };
@@ -452,24 +449,42 @@ async function openSentencePopup() {
         forwardBtn.addEventListener("click", () => chrome.runtime.sendMessage({ action: "seek_audio", seconds: 5 }));
       }
       
+      let copyStatus = container.querySelector('.zh-copy-status');
+      if (!copyStatus) {
+        copyStatus = document.createElement('span');
+        copyStatus.className = 'zh-sr-only zh-copy-status';
+        copyStatus.setAttribute('role', 'status');
+        copyStatus.setAttribute('aria-live', 'polite');
+        container.appendChild(copyStatus);
+      }
+
       container.querySelectorAll(".zh-copy-btn").forEach(btn => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           navigator.clipboard.writeText(btn.getAttribute("data-copy"));
-          
-          const textSpan = btn.querySelector('.zh-copy-text');
-          const feedback = btn.querySelector('.zh-copy-feedback');
-          if (textSpan) textSpan.style.display = 'none';
-          if (feedback) feedback.style.display = 'inline';
-          btn.style.opacity = "1";
-          btn.style.background = 'var(--zh-copy-feedback-background)';
-          
-          setTimeout(() => { 
-            if (textSpan) textSpan.style.display = 'inline';
-            if (feedback) feedback.style.display = 'none';
-            btn.style.background = "none"; 
-            btn.style.opacity = "1"; 
+
+          const label = btn.getAttribute('data-copy-label') || 'Sao chép';
+          const copyIcon = btn.querySelector('.zh-copy-icon');
+          const feedbackIcon = btn.querySelector('.zh-copy-feedback-icon');
+          if (btn._copyTimer) clearTimeout(btn._copyTimer);
+          btn.classList.add('zh-copied');
+          if (copyIcon) copyIcon.style.display = 'none';
+          if (feedbackIcon) feedbackIcon.style.display = 'block';
+          btn.setAttribute('title', 'Đã sao chép');
+          btn.setAttribute('aria-label', 'Đã sao chép');
+          if (copyStatus) {
+            copyStatus.textContent = '';
+            setTimeout(() => { copyStatus.textContent = 'Đã sao chép'; }, 20);
+          }
+
+          btn._copyTimer = setTimeout(() => {
+            btn.classList.remove('zh-copied');
+            if (copyIcon) copyIcon.style.display = 'block';
+            if (feedbackIcon) feedbackIcon.style.display = 'none';
+            btn.setAttribute('title', label);
+            btn.setAttribute('aria-label', label);
+            if (copyStatus) copyStatus.textContent = '';
           }, 1500);
         });
       });
@@ -483,7 +498,9 @@ async function openSentencePopup() {
         if (viBtn && enBtn && transText && transCopy) {
           viBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}`;
           enBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}`;
-          
+          viBtn.setAttribute('aria-pressed', sentenceTargetLang === 'vi' ? 'true' : 'false');
+          enBtn.setAttribute('aria-pressed', sentenceTargetLang === 'en' ? 'true' : 'false');
+
           const trans = cachedTranslations[sentenceTargetLang] || 'Đang dịch...';
           transText.innerText = trans;
           transCopy.setAttribute('data-copy', trans);
@@ -545,6 +562,8 @@ async function openSentencePopup() {
           
           if (visible) {
             pinyinToggle.style.background = 'var(--zh-toggle-on-background)';
+            pinyinToggle.setAttribute('aria-checked', 'true');
+            pinyinToggle.title = 'Ẩn pinyin';
             knob.style.left = '18px';
             pinyinBox.style.transition = 'flex 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s, min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s';
             pinyinBox.style.flex = isLongText ? '1 1 0%' : '';
@@ -566,6 +585,8 @@ async function openSentencePopup() {
             }
           } else {
             pinyinToggle.style.background = 'var(--zh-toggle-off-background)';
+            pinyinToggle.setAttribute('aria-checked', 'false');
+            pinyinToggle.title = 'Hiển thị pinyin';
             knob.style.left = '2px';
             pinyinBox.style.transition = 'flex 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s';
             pinyinBox.style.flex = isLongText ? `0 0 ${collapsedHeight}px` : 'none';

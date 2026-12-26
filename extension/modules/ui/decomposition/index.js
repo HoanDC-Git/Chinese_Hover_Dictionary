@@ -381,18 +381,18 @@ window.VZ.ui.decompPopup = (function () {
         <div class="zh-decomp-header-actions">
           ${
             showStroke
-              ? `<div class="zh-decomp-stroke-switch-wrapper" id="zhDecompStrokeToggle" title="Bật/tắt nét bút">
+              ? `<button type="button" class="zh-decomp-stroke-switch-wrapper" id="zhDecompStrokeToggle" role="switch" aria-checked="${getCfg().showDecompStroke ? "true" : "false"}" title="Bật/tắt nét bút" aria-label="Bật/tắt nét bút">
             <span class="zh-toggle-text">Nét bút</span>
-            <div class="zh-switch ${getCfg().showDecompStroke ? "active" : ""}">
-              <div class="zh-switch-thumb"></div>
-            </div>
-          </div>
-          <button class="zh-decomp-report-btn" title="Báo lỗi từ này">
-            <img class="zh-icon" src="${chrome.runtime.getURL("icons/report.svg")}" width="18" height="18" alt="Báo lỗi">
+            <span class="zh-switch ${getCfg().showDecompStroke ? "active" : ""}">
+              <span class="zh-switch-thumb"></span>
+            </span>
+          </button>
+          <button type="button" class="zh-decomp-report-btn" title="Báo lỗi từ này" aria-label="Báo lỗi từ này">
+            <img class="zh-icon" src="${chrome.runtime.getURL("icons/report.svg")}" width="18" height="18" alt="">
           </button>`
               : ""
           }
-          <button class="zh-decomp-close">✕</button>
+          <button type="button" class="zh-decomp-close" title="Đóng" aria-label="Đóng">✕</button>
         </div>
       </div>
       ${
@@ -745,6 +745,7 @@ window.VZ.ui.decompPopup = (function () {
         const container = panelEl.querySelector("#zhDecompStrokeContainer");
         if (toggleBtn && container) {
           const switchEl = toggleBtn.querySelector(".zh-switch");
+          toggleBtn.setAttribute("aria-checked", newCfg.showDecompStroke ? "true" : "false");
           if (newCfg.showDecompStroke) {
             if (switchEl) switchEl.classList.add("active");
             container.classList.add("visible");

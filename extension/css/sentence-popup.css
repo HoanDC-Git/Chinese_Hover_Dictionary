@@ -4,6 +4,8 @@
   z-index: 2147483646;
   width: 36px;
   height: 36px;
+  padding: 0;
+  border: none;
   background: var(--zh-popup-solid);
   color: var(--zh-primary-bright);
   border-radius: 50%;
@@ -13,11 +15,13 @@
   cursor: pointer;
   box-shadow: var(--zh-selection-shadow);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(10px) scale(0.9);
   transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-.zh-selection-icon.zh-visible { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+.zh-selection-icon.zh-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+.zh-selection-icon:focus-visible { outline: 2px solid var(--zh-primary); outline-offset: 2px; }
 .zh-selection-icon:hover { background: var(--zh-surface-hover); transform: translateY(-2px) scale(1.05); }
 .zh-selection-icon img { width: 24px; height: 24px; pointer-events: none; }
 .zh-selection-icon.zh-size-small { width: 32px; height: 32px; }
@@ -182,6 +186,23 @@
   height: 14px;
 }
 
+.zh-lang-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.zh-pinyin-toggle {
+  border: none;
+  padding: 0;
+}
+.zh-sentence-popup button:focus-visible,
+.zh-report-overlay .zh-sentence-report-modal button:focus-visible {
+  outline: 2px solid var(--zh-primary);
+  outline-offset: 2px;
+}
+
 /* Keep the audio controls at a stable size while switching between the
    speaker button, loading indicator and playback controls. */
 .zh-audio-slot {
@@ -198,9 +219,17 @@
   flex-basis: 116px;
 }
 
+.zh-sentence-tts {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+}
+
 .zh-audio-slot-long .zh-sentence-tts {
   box-sizing: border-box;
   width: 100%;
+  height: 100%;
   justify-content: center;
 }
 
@@ -213,36 +242,18 @@
   to { opacity: 1; }
 }
 
-/* Sentence popup / modal header + action labels scale with the size setting */
+/* Sentence popup / modal header labels scale with the size setting */
 .zh-sentence-popup .zh-box-header,
 .zh-report-overlay .zh-box-header { font-size: 13px; }
-.zh-sentence-popup .zh-sentence-tts,
-.zh-report-overlay .zh-sentence-tts { font-size: 13px; }
-.zh-sentence-popup .zh-copy-text,
-.zh-sentence-popup .zh-copy-feedback,
-.zh-report-overlay .zh-copy-text,
-.zh-report-overlay .zh-copy-feedback { font-size: 13px; }
 .zh-sentence-popup .zh-lang-btn,
 .zh-report-overlay .zh-lang-btn { font-size: 11px; }
 
 .zh-sentence-popup.zh-size-small .zh-box-header,
 .zh-report-overlay.zh-size-small .zh-box-header { font-size: 12px; }
-.zh-sentence-popup.zh-size-small .zh-sentence-tts,
-.zh-report-overlay.zh-size-small .zh-sentence-tts,
-.zh-sentence-popup.zh-size-small .zh-copy-text,
-.zh-sentence-popup.zh-size-small .zh-copy-feedback,
-.zh-report-overlay.zh-size-small .zh-copy-text,
-.zh-report-overlay.zh-size-small .zh-copy-feedback { font-size: 12px; }
 .zh-sentence-popup.zh-size-small .zh-lang-btn,
 .zh-report-overlay.zh-size-small .zh-lang-btn { font-size: 10px; }
 
 .zh-sentence-popup.zh-size-large .zh-box-header,
 .zh-report-overlay.zh-size-large .zh-box-header { font-size: 15px; }
-.zh-sentence-popup.zh-size-large .zh-sentence-tts,
-.zh-report-overlay.zh-size-large .zh-sentence-tts,
-.zh-sentence-popup.zh-size-large .zh-copy-text,
-.zh-sentence-popup.zh-size-large .zh-copy-feedback,
-.zh-report-overlay.zh-size-large .zh-copy-text,
-.zh-report-overlay.zh-size-large .zh-copy-feedback { font-size: 14px; }
 .zh-sentence-popup.zh-size-large .zh-lang-btn,
 .zh-report-overlay.zh-size-large .zh-lang-btn { font-size: 12px; }
