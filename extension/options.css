@@ -127,10 +127,11 @@ h1 {
 }
 
 .audio-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 16px;
+  align-items: start;
 }
 
 .audio-field {
@@ -138,6 +139,7 @@ h1 {
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  max-width: 420px;
 }
 
 .audio-field-head {
@@ -368,10 +370,10 @@ h1 {
 .tts-rate-control {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   max-width: 100%;
-  padding: 12px 14px;
+  padding: 10px 12px;
   background: var(--zh-background);
   border: 1px solid var(--zh-border);
   border-radius: 12px;
@@ -435,7 +437,7 @@ h1 {
 .rate-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 
 .rate-preset {
@@ -445,9 +447,9 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 1px;
-  min-width: 38px;
+  min-width: 32px;
   min-height: 40px;
-  padding: 4px 2px;
+  padding: 4px 1px;
   border: 1px solid var(--zh-border);
   border-radius: 8px;
   background: var(--zh-surface);
@@ -904,7 +906,7 @@ kbd {
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 14px;
   align-content: start;
@@ -920,7 +922,7 @@ kbd {
 }
 
 .quick-grid .quick-copy {
-  grid-column: 1 / -1;
+  grid-column: span 2;
   padding: 10px 12px;
   gap: 8px;
 }
@@ -1303,10 +1305,8 @@ kbd {
   }
 
   .audio-fields {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
-    align-items: start;
   }
 }
 
@@ -1315,6 +1315,11 @@ kbd {
     display: flex;
     flex-direction: column;
     gap: 16px;
+  }
+
+  .audio-field {
+    width: 100%;
+    max-width: 420px;
   }
 
   .support-container {
