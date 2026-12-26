@@ -11,9 +11,12 @@ Tài liệu này ghi lại những quy tắc và thiết lập cốt lõi của 
 
 ## 2. Màu Sắc Giao Diện (Color Theme)
 
-- Các mã màu hiện tại (cả Light mode và Dark mode) đã được hiệu chỉnh chính xác theo nhu cầu người dùng.
-- Đặc biệt, mã màu nền Dark Mode của các popup (Hover popup, Stroke popup, v.v.) phải luôn được thiết lập đồng bộ là `#1b1b1d` (hoặc `rgba(27, 27, 29, 0.96)`) cho nền và viền sáng dịu `rgba(255, 255, 255, 0.12)`.
-- Tuyệt đối không tự ý thay đổi bảng màu, độ bo góc (`border-radius`), hay các lớp đổ bóng (`box-shadow`) có sẵn để giữ nguyên "Aesthetics" cao cấp của tiện ích.
+- Mọi giao diện dùng chung hệ thống token `--zh-*`: Sáng và Tối được khai báo trong `extension/css/theme.css`; các theme bổ sung được dựng từ palette ngữ nghĩa trong `extension/shared/theme-engine.js`. Không hard-code màu rời rạc trong popup hoặc trang Cài đặt.
+- Các theme dựng sẵn gồm Sáng, Tối, Catppuccin Mocha, Dracula, Gruvbox Dark và Tokyo Night. Thêm theme mới bằng cách khai báo palette trong theme engine, không thêm bộ chọn màu thủ công.
+- Mọi theme phải đạt tối thiểu WCAG 2.2 AA: chữ thường tối thiểu `4.5:1`, chữ lớn tối thiểu `3:1`, thành phần điều khiển/icon thiết yếu tối thiểu `3:1`. Khi chỉnh màu phải kiểm tra lại các cặp màu chữ/nền, nút, viền input, checkbox và công tắc.
+- Theme Tối giữ nền popup đồng bộ `#1b1b1d` (hoặc `rgba(27, 27, 29, 0.96)`) với viền sáng dịu `rgba(255, 255, 255, 0.12)`. Các màu chữ, màu nhấn và màu điều khiển được tinh chỉnh để đạt tương phản chuẩn.
+- Giữ nguyên phong cách bo góc (`border-radius`) và đổ bóng (`box-shadow`) hiện có; chỉ thay đổi khi có yêu cầu rõ ràng.
+- Thẻ HSK dùng chung một cặp màu chữ/nền theo màu chủ đạo của theme; cấp độ được thể hiện bằng nội dung `HSK ...`, không dùng màu riêng cho từng cấp.
 
 ## 3. Quản Lý Dữ Liệu Từ Điển
 

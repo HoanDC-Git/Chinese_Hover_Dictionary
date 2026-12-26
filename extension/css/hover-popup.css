@@ -93,7 +93,7 @@
 .zh-hover-speaker:hover { color: var(--zh-primary-hover-text); background: var(--zh-primary-soft); transform: scale(1.05); }
 .zh-hover-speaker:active { transform: scale(0.95); }
 .zh-hover-speaker svg { width: 16px; height: 16px; fill: currentColor; display: block; }
-.zh-hover-speaker-key { font-size: 12px; font-weight: 700; opacity: 0.85; }
+.zh-hover-speaker-key { font-size: 12px; font-weight: 700; }
 .zh-hover-speaker.zh-loading { animation: zh-speaker-pulse 0.8s infinite alternate !important; color: var(--zh-success-bright) !important; background: var(--zh-success-loading-background) !important; }
 
 /* Meanings */

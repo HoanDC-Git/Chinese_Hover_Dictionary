@@ -54,7 +54,7 @@
   align-items: center;
   gap: 12px;
 }
-.zh-guide-shortcut span:last-child {
+.zh-guide-shortcut > span:last-child {
   color: var(--zh-guide-label);
 }
 
@@ -78,7 +78,6 @@
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--zh-border-subtle);
-  opacity: 0.85;
   line-height: 1.4;
   color: var(--zh-muted);
 }

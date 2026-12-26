@@ -1,10 +1,10 @@
 window.VZ = window.VZ || {};
 
 // Shared theme engine.
-// Light and Dark remain defined in css/theme.css so their exact palette is
-// preserved. Every additional theme is one entry in THEME_DEFINITIONS below:
-// a compact semantic palette that buildTokens() expands into the full --zh-*
-// token set. Adding a new theme only requires adding an entry here.
+// Light and Dark are maintained as explicit token sets in css/theme.css.
+// Every additional theme is one entry in THEME_DEFINITIONS below: a compact
+// semantic palette that buildTokens() expands into the full --zh-* token set.
+// Adding a new theme only requires adding an entry here.
 window.VZ.theme = (function () {
   "use strict";
 
@@ -288,7 +288,7 @@ window.VZ.theme = (function () {
       kind: "dark",
       group: "builtin",
       contrast: {
-        primary: "#3b82f6",
+        primary: "#60a5fa",
         foreground: "#f1f5f9",
         background: "#1b1b1d",
       },

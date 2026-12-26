@@ -1,11 +1,13 @@
 /* ============================================================
    VietZhong shared color tokens
    Every popup and the options page consume the same variables.
-   A theme only needs to override values in this file.
+   Light and Dark are defined explicitly here; additional themes
+   are built from semantic palettes in shared/theme-engine.js.
    ============================================================ */
 
 :root,
 .zh-theme-light,
+[data-theme-kind="light"],
 html[data-theme="light"] {
   /* Core surfaces */
   --zh-canvas: #f1f5f9;
@@ -28,10 +30,10 @@ html[data-theme="light"] {
   --zh-lang-toggle-background: #e2e8f0;
   --zh-lang-toggle-active-background: #ffffff;
   --zh-lang-toggle-active-foreground: #0f172a;
-  --zh-toggle-off-background: #cbd5e1;
+  --zh-toggle-off-background: #7b8799;
   --zh-toggle-on-background: #3b82f6;
-  --zh-switch-track: #cbd5e1;
-  --zh-switch-track-options: #cbd5e1;
+  --zh-switch-track: #7b8799;
+  --zh-switch-track-options: #7b8799;
   --zh-switch-active: #3b82f6;
   --zh-switch-active-options: #2563eb;
   --zh-control-thumb: #ffffff;
@@ -68,14 +70,14 @@ html[data-theme="light"] {
   --zh-foreground-soft: #475569;
   --zh-heading: #0f172a;
   --zh-body: #1e293b;
-  --zh-muted: #64748b;
-  --zh-muted-options: #64748b;
-  --zh-muted-subtle: #94a3b8;
-  --zh-placeholder: #94a3b8;
+  --zh-muted: #556274;
+  --zh-muted-options: #556274;
+  --zh-muted-subtle: #5f6b7d;
+  --zh-placeholder: #5f6b7d;
   --zh-sentence-base: #333333;
   --zh-sentence-foreground: #0f172a;
   --zh-sentence-secondary: #334155;
-  --zh-sentence-muted: #64748b;
+  --zh-sentence-muted: #556274;
   --zh-key-foreground: #0f172a;
   --zh-guide-label: #475569;
   --zh-etymology-title: #1e293b;
@@ -83,39 +85,39 @@ html[data-theme="light"] {
   --zh-tooltip-foreground: #f8fafc;
   --zh-report-loading-title: #b91c1c;
   --zh-report-loading-text: #475569;
-  --zh-report-close-foreground: #64748b;
+  --zh-report-close-foreground: #556274;
   --zh-report-submit-foreground: #ffffff;
   --zh-success-title: #166534;
   --zh-success-icon-color: #15803d;
-  --zh-success-bright: #22c55e;
-  --zh-copy-feedback-color: #16a34a;
-  --zh-danger-strong: #dc2626;
-  --zh-rose: #f43f5e;
-  --zh-primary-hover-text: #2563eb;
-  --zh-primary-bright: #3b82f6;
-  --zh-link-hover: #3b82f6;
-  --zh-info: #38bdf8;
-  --zh-warning-flat: #f59e0b;
+  --zh-success-bright: #15803d;
+  --zh-copy-feedback-color: #166534;
+  --zh-danger-strong: #b91c1c;
+  --zh-rose: #be123c;
+  --zh-primary-hover-text: #1d4ed8;
+  --zh-primary-bright: #1d4ed8;
+  --zh-link-hover: #2563eb;
+  --zh-info: #0284c7;
+  --zh-warning-flat: #b45309;
 
   /* Borders */
   --zh-border: #e2e8f0;
   --zh-border-soft: rgba(226, 232, 240, 0.8);
   --zh-border-solid: #e2e8f0;
-  --zh-border-hover: #94a3b8;
+  --zh-border-hover: #7b8799;
   --zh-border-subtle: rgba(15, 23, 42, 0.1);
   --zh-divider: rgba(0, 0, 0, 0.08);
   --zh-divider-dashed: rgba(148, 163, 184, 0.28);
   --zh-key-border: rgba(15, 23, 42, 0.18);
-  --zh-input-border: #cbd5e1;
+  --zh-input-border: #7b8799;
   --zh-sentence-border: #e5e7eb;
   --zh-sentence-header-border: #e5e7eb;
   --zh-sentence-box-border: #e2e8f0;
   --zh-decomp-header-border: rgba(226, 232, 240, 0.8);
-  --zh-checkbox-border: #94a3b8;
-  --zh-report-input-border: #cbd5e1;
-  --zh-report-button-border: #cbd5e1;
-  --zh-report-submit-background: #38bdf8;
-  --zh-report-submit-hover: #0284c7;
+  --zh-checkbox-border: #7b8799;
+  --zh-report-input-border: #7b8799;
+  --zh-report-button-border: #7b8799;
+  --zh-report-submit-background: #0369a1;
+  --zh-report-submit-hover: #075985;
   --zh-danger-border: #fecaca;
   --zh-retry-border: #bfdbfe;
   --zh-retry-border-hover: #93c5fd;
@@ -123,7 +125,7 @@ html[data-theme="light"] {
   --zh-warning-border: rgba(245, 158, 11, 0.2);
   --zh-qr-border: rgba(245, 158, 11, 0.2);
   --zh-tip-border: rgba(37, 99, 235, 0.15);
-  --zh-tree-line: #cbd5e1;
+  --zh-tree-line: #7b8799;
   --zh-stroke-outline: #dddddd;
 
   /* Core accents */
@@ -131,11 +133,11 @@ html[data-theme="light"] {
   --zh-primary-foreground: #ffffff;
   --zh-pinyin: #be123c;
   --zh-success: #15803d;
-  --zh-success-solid: #15803d;
-  --zh-success-button-background: #16a34a;
-  --zh-warning: #f59e0b;
-  --zh-danger: #ef4444;
-  --zh-status-success: #10b981;
+  --zh-success-solid: #166534;
+  --zh-success-button-background: #15803d;
+  --zh-warning: #b45309;
+  --zh-danger: #b91c1c;
+  --zh-status-success: #047857;
   --zh-toast-error-background: #b91c1c;
 
   /* Scrollbars, highlights, artwork */
@@ -188,12 +190,13 @@ html[data-theme="light"] {
   --zh-spinner-shadow: 0 -18px 0 0 rgba(220, 38, 38, 1), 13px -13px 0 0 rgba(220, 38, 38, 0.8), 18px 0 0 0 rgba(220, 38, 38, 0.6), 13px 13px 0 0 rgba(220, 38, 38, 0.4), 0 18px 0 0 rgba(220, 38, 38, 0.2), -13px 13px 0 0 rgba(220, 38, 38, 0.1), -18px 0 0 0 rgba(220, 38, 38, 0.1), -13px -13px 0 0 rgba(220, 38, 38, 0.1);
 
   /* HSK badge (single shared style) */
-  --zh-hsk-foreground: #2563eb;
+  --zh-hsk-foreground: #1d4ed8;
   --zh-hsk-background: rgba(59, 130, 246, 0.1);
 }
 
 html[data-theme="dark"],
-.zh-theme-dark {
+.zh-theme-dark,
+[data-theme-kind="dark"] {
   /* Core surfaces */
   --zh-canvas: #1a1d1e;
   --zh-surface: #242728;
@@ -213,14 +216,14 @@ html[data-theme="dark"],
   --zh-key-background: rgba(255, 255, 255, 0.2);
   --zh-audio-controls-background: #1b1b1d;
   --zh-lang-toggle-background: #111111;
-  --zh-lang-toggle-active-background: #3b82f6;
+  --zh-lang-toggle-active-background: #2563eb;
   --zh-lang-toggle-active-foreground: #ffffff;
-  --zh-toggle-off-background: #4b5563;
+  --zh-toggle-off-background: #6b7889;
   --zh-toggle-on-background: #3b82f6;
-  --zh-switch-track: #334155;
-  --zh-switch-track-options: rgba(255, 255, 255, 0.15);
-  --zh-switch-active: #38bdf8;
-  --zh-switch-active-options: rgba(255, 255, 255, 0.15);
+  --zh-switch-track: #6b7889;
+  --zh-switch-track-options: #6b7889;
+  --zh-switch-active: #3b82f6;
+  --zh-switch-active-options: #3b82f6;
   --zh-control-thumb: #ffffff;
   --zh-checkbox-background: #ffffff;
   --zh-report-input-background: #0f172a;
@@ -255,9 +258,9 @@ html[data-theme="dark"],
   --zh-foreground-soft: #cbd5e1;
   --zh-heading: #e0e0e0;
   --zh-body: #b0b0b0;
-  --zh-muted: #94a3b8;
+  --zh-muted: #9eaaba;
   --zh-muted-options: #8b949e;
-  --zh-muted-subtle: #64748b;
+  --zh-muted-subtle: #8a95a5;
   --zh-placeholder: #94a3b8;
   --zh-sentence-base: #f1f5f9;
   --zh-sentence-foreground: #f4f4f5;
@@ -270,17 +273,17 @@ html[data-theme="dark"],
   --zh-tooltip-foreground: #0f172a;
   --zh-report-loading-title: #f87171;
   --zh-report-loading-text: #a1a1aa;
-  --zh-report-close-foreground: #64748b;
-  --zh-report-submit-foreground: #cbd5e1;
+  --zh-report-close-foreground: #94a3b8;
+  --zh-report-submit-foreground: #ffffff;
   --zh-success-title: #4ade80;
   --zh-success-icon-color: #4ade80;
   --zh-success-bright: #4ade80;
-  --zh-copy-feedback-color: #4ade80;
+  --zh-copy-feedback-color: #86efac;
   --zh-danger-strong: #f87171;
-  --zh-rose: #fb7185;
+  --zh-rose: #fda4af;
   --zh-primary-hover-text: #60a5fa;
-  --zh-primary-bright: #60a5fa;
-  --zh-link-hover: #3b82f6;
+  --zh-primary-bright: #93c5fd;
+  --zh-link-hover: #60a5fa;
   --zh-info: #38bdf8;
   --zh-warning-flat: #f59e0b;
 
@@ -293,16 +296,16 @@ html[data-theme="dark"],
   --zh-divider: rgba(255, 255, 255, 0.08);
   --zh-divider-dashed: rgba(255, 255, 255, 0.1);
   --zh-key-border: rgba(0, 0, 0, 0.3);
-  --zh-input-border: rgba(255, 255, 255, 0.15);
+  --zh-input-border: #6b7889;
   --zh-sentence-border: rgba(255, 255, 255, 0.12);
   --zh-sentence-header-border: #334155;
   --zh-sentence-box-border: rgba(255, 255, 255, 0.12);
   --zh-decomp-header-border: rgba(51, 65, 85, 0.8);
-  --zh-checkbox-border: #94a3b8;
-  --zh-report-input-border: #334155;
-  --zh-report-button-border: #475569;
-  --zh-report-submit-background: #0284c7;
-  --zh-report-submit-hover: #0369a1;
+  --zh-checkbox-border: #6b7889;
+  --zh-report-input-border: #6b7889;
+  --zh-report-button-border: #6b7889;
+  --zh-report-submit-background: #0369a1;
+  --zh-report-submit-hover: #075985;
   --zh-danger-border: rgba(248, 113, 113, 0.3);
   --zh-retry-border: rgba(96, 165, 250, 0.35);
   --zh-retry-border-hover: rgba(147, 197, 253, 0.55);
@@ -310,20 +313,20 @@ html[data-theme="dark"],
   --zh-warning-border: rgba(245, 158, 11, 0.15);
   --zh-qr-border: rgba(245, 158, 11, 0.2);
   --zh-tip-border: rgba(56, 189, 248, 0.2);
-  --zh-tree-line: #475569;
+  --zh-tree-line: #6b7889;
   --zh-stroke-outline: #dddddd;
 
   /* Core accents */
-  --zh-primary: #3b82f6;
-  --zh-primary-foreground: #ffffff;
+  --zh-primary: #60a5fa;
+  --zh-primary-foreground: #0f172a;
   --zh-pinyin: #fb7185;
   --zh-success: #22c55e;
-  --zh-success-solid: #15803d;
-  --zh-success-button-background: #16a34a;
+  --zh-success-solid: #16a34a;
+  --zh-success-button-background: #22c55e;
   --zh-warning: #fbbf24;
-  --zh-danger: #ef4444;
+  --zh-danger: #f87171;
   --zh-status-success: #10b981;
-  --zh-toast-error-background: #b91c1c;
+  --zh-toast-error-background: #f87171;
 
   /* Scrollbars, highlights, artwork */
   --zh-scrollbar-thumb: rgba(255, 255, 255, 0.08);
@@ -342,7 +345,7 @@ html[data-theme="dark"],
   --zh-decomp-accent: #38bdf8;
   --zh-decomp-accent-hover: #7dd3fc;
   --zh-decomp-action-foreground: #0f172a;
-  --zh-decomp-action-focus: #2563eb;
+  --zh-decomp-action-focus: #60a5fa;
 
   /* Shadows */
   --zh-popup-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 6px 12px -4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);

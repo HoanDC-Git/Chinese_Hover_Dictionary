@@ -12,7 +12,7 @@
 *   **Bôi đen dịch câu:** hiện nút dịch khi bôi đen chữ Hán; popup ngắn hiển thị Hán tự, pinyin, bản dịch VI/EN và nút phát âm. Văn bản dài mở modal riêng. Ngôn ngữ còn lại chỉ được dịch khi bạn bấm chuyển VI/EN (không tải trước cả hai).
 *   **Chiết tự & nét viết:** click vào Hán tự trong popup để mở bảng chiết tự (bộ thủ, thành phần, nghĩa, gợi ý) kèm hoạt ảnh viết nét bằng Hanzi Writer.
 *   **Báo lỗi từ vựng:** nút báo lỗi trong popup mở hộp thoại có focus trap, hỗ trợ bàn phím (Esc để đóng), có trạng thái đang gửi/thành công theo theme và cỡ chữ.
-*   **Giao diện & cỡ chữ:** theme Sáng/Tối ảnh hưởng đồng bộ popup tra từ, chiết tự, câu, báo lỗi, hướng dẫn, icon dịch và cả trang Cài đặt. Ba cỡ chữ Nhỏ/Trung bình/Lớn áp dụng cho popup, chiết tự, dịch câu, báo lỗi, hướng dẫn và bảng nét. Font Hán tự: hệ thống, Khải Thư tích hợp (FandolKai WOFF2) hoặc Tống Thể.
+*   **Giao diện & cỡ chữ:** sáu giao diện Sáng, Tối, Catppuccin Mocha, Dracula, Gruvbox Dark và Tokyo Night đồng bộ popup tra từ, chiết tự, câu, báo lỗi, hướng dẫn, icon dịch và cả trang Cài đặt; màu chữ và điều khiển đạt tối thiểu WCAG 2.2 AA. Ba cỡ chữ Nhỏ/Trung bình/Lớn áp dụng cho popup, chiết tự, dịch câu, báo lỗi, hướng dẫn và bảng nét. Font Hán tự: hệ thống, Khải Thư tích hợp (FandolKai WOFF2) hoặc Tống Thể.
 *   **Cài đặt:** chọn theme/font/cỡ chữ, giọng phát âm, tốc độ phát âm, tốc độ nét, chế độ dữ liệu, đổi phím tắt (chặn trùng phím và báo rõ), hướng dẫn phím tắt cập nhật theo cấu hình thực tế và khôi phục mặc định hai bước (không dùng hộp thoại chặn).
 
 ## Cách sử dụng
@@ -83,7 +83,7 @@ extension/
 
 ## Yêu cầu bắt buộc (REQUIREMENTS.md)
 
-Các quy tắc cốt lõi về khoảng cách popup 4px, vị trí ngang charRight - 8 / charLeft - popupWidth + 8 (không canh giữa), màu nền tối #1b1b1d / rgba(27,27,29,0.96) với viền rgba(255,255,255,0.12), ưu tiên IndexedDB và cấu trúc dữ liệu chiết tự được ghi trong REQUIREMENTS.md. Vui lòng đọc trước khi đóng góp thay đổi.
+Các quy tắc cốt lõi về khoảng cách popup 4px, vị trí ngang charRight - 8 / charLeft - popupWidth + 8 (không canh giữa), hệ thống token màu dùng chung và ngưỡng tương phản WCAG 2.2 AA (nền tối giữ #1b1b1d / rgba(27,27,29,0.96) với viền rgba(255,255,255,0.12)), ưu tiên IndexedDB và cấu trúc dữ liệu chiết tự được ghi trong REQUIREMENTS.md. Vui lòng đọc trước khi đóng góp thay đổi.
 
 ## Giấy phép font
 
