@@ -102,55 +102,49 @@ h1 {
 /* ---------- Workspace grid ---------- */
 
 .page-main {
+  --options-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
 }
 
 .settings-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
-  grid-template-areas:
-    "appearance guide"
-    "appearance nudge"
-    "behavior quick"
-    "audio audio";
-  align-items: stretch;
+  grid-template-columns: var(--options-columns);
+  align-items: start;
   gap: 24px;
 }
 
-/* The two column wrappers are only needed for the single-column order. */
 .settings-column {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   min-width: 0;
 }
 
-.panel-appearance {
-  grid-area: appearance;
-}
-
-.panel-guide {
-  grid-area: guide;
-}
-
-.panel-nudge {
-  grid-area: nudge;
-}
-
-.panel-audio {
-  grid-area: audio;
-}
-
 .panel-audio .select-input {
-  width: 320px;
+  width: 100%;
 }
 
-.panel-behavior {
-  grid-area: behavior;
+.audio-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 16px;
 }
 
-.panel-quick {
-  grid-area: quick;
+.audio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.audio-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .panel {
@@ -374,8 +368,8 @@ h1 {
 .tts-rate-control {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 340px;
+  gap: 12px;
+  width: 100%;
   max-width: 100%;
   padding: 12px 14px;
   background: var(--zh-background);
@@ -384,10 +378,9 @@ h1 {
 }
 
 .rate-readout {
-  text-align: center;
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1;
   color: var(--zh-heading);
   font-variant-numeric: tabular-nums;
 }
@@ -447,12 +440,12 @@ h1 {
 
 .rate-preset {
   display: inline-flex;
-  flex: 1 1 42px;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1px;
-  min-width: 42px;
+  min-width: 38px;
   min-height: 40px;
   padding: 4px 2px;
   border: 1px solid var(--zh-border);
@@ -572,7 +565,8 @@ input:checked + .slider::before {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin: 22px 0 12px;
 }
 
@@ -616,8 +610,8 @@ input:checked + .slider::before {
 
 .theme-picker-container {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .theme-card {
@@ -781,8 +775,8 @@ input:checked + .slider::before {
 .guide-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 16px 0 0;
+  gap: 12px;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -853,8 +847,9 @@ kbd {
     ". up ."
     "left down right";
   gap: 10px;
+  width: 100%;
   max-width: 300px;
-  margin: 18px auto 2px;
+  margin: 16px auto 0;
 }
 
 .dpad-up {
@@ -909,21 +904,39 @@ kbd {
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  align-content: start;
+  flex: 1;
 }
 
 .quick-grid .key-row {
-  padding: 10px 12px;
+  padding: 10px 8px;
   background: var(--zh-canvas);
   border: 1px solid var(--zh-border);
   border-radius: 10px;
-  gap: 8px;
+  gap: 4px;
 }
 
 .quick-grid .quick-copy {
   grid-column: 1 / -1;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.quick-grid .key-row:not(.quick-copy) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  text-align: center;
+}
+
+.quick-grid .key-row:not(.quick-copy) .key-info {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1px;
 }
 
 .quick-grid .key-info {
@@ -931,7 +944,7 @@ kbd {
 }
 
 .quick-grid .key-desc {
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .quick-grid .key-input {
@@ -958,8 +971,8 @@ kbd {
 
 .support-container {
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
-  gap: 20px;
+  grid-template-columns: var(--options-columns);
+  gap: 24px;
 }
 
 .support-card {
@@ -1249,30 +1262,15 @@ kbd {
 
 /* ---------- Responsive ---------- */
 
-@media (min-width: 1021px) {
-  .panel-guide {
-    align-self: start;
-  }
-
-  .panel-nudge {
-    align-self: end;
-  }
-}
-
 @media (max-width: 1120px) {
   body {
     padding: 28px 24px;
-  }
-
-  .settings-layout {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   }
 }
 
 @media (max-width: 1020px) {
   .settings-layout {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
 
@@ -1304,12 +1302,21 @@ kbd {
     order: 6;
   }
 
-  .settings-column > .panel {
-    width: 100%;
+  .audio-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 20px;
+    align-items: start;
   }
 }
 
 @media (max-width: 760px) {
+  .audio-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   .support-container {
     grid-template-columns: 1fr;
   }
@@ -1356,9 +1363,16 @@ kbd {
     gap: 20px;
   }
 
-  .settings-layout,
-  .settings-column {
+  .settings-layout {
     gap: 16px;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-grid .quick-copy {
+    grid-column: 1 / -1;
   }
 
   .panel {
@@ -1398,12 +1412,8 @@ kbd {
     max-width: 280px;
   }
 
-  .quick-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .quick-grid .quick-copy {
-    grid-column: auto;
+  .support-container {
+    gap: 16px;
   }
 
   .support-card {
