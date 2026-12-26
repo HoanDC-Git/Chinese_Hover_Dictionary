@@ -7,11 +7,11 @@ window.VZ.config = (function() {
     theme: "light",
     fontSize: "medium",
     toggleActiveModifier: "alt",
-    strokeModifier: "ctrl",
+    strokeModifier: "alt",
     enableNudge: true,
     enableQuickActions: true,
     enableSelectionTranslate: true,
-    strokeSpeed: "0.5",
+    strokeSpeed: "1",
     showDecompStroke: true,
     keys: {
       up: "w",
@@ -23,7 +23,7 @@ window.VZ.config = (function() {
       speak2: "2",
       speak3: "3",
       speak4: "4",
-      toggleActive: "x"
+      toggleActive: "q"
     }
   };
 

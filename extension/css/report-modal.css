@@ -3,7 +3,7 @@
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0, 0, 0, 0.5);
-  z-index: 2147483646;
+  z-index: 2147483647;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -53,15 +53,21 @@
 .zh-report-overlay.zh-theme-dark .zh-report-modal {
   background: #1b1b1d;
   color: #f8fafc;
-  border: 1px solid #333333;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
 }
 
 .zh-report-header { padding: 16px 20px; font-weight: 600; font-size: 16px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; color: #0f172a; }
 .zh-report-overlay.zh-theme-dark .zh-report-header { border-bottom-color: #334155; color: #f8fafc; }
 
-.zh-report-close-btn { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: #64748b; padding: 0 4px; }
+.zh-report-close-btn { background: none; border: none; font-size: 20px; line-height: 1; cursor: pointer; color: #64748b; padding: 2px 6px; border-radius: 4px; }
 .zh-report-close-btn:hover { color: #f43f5e; }
+.zh-report-close-btn:focus-visible,
+.zh-report-btn:focus-visible,
+.zh-report-success-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
 
 .zh-report-body { padding: clamp(14px, 4vw, 20px); font-size: 14px; color: #334155; flex: 1; min-height: 0; overflow-y: auto; }
 .zh-report-overlay.zh-theme-dark .zh-report-body { color: #cbd5e1; }
@@ -72,13 +78,14 @@
 .zh-report-options input[type="checkbox"] {
   appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0;
   background-color: #ffffff !important; border: 1px solid #94a3b8; border-radius: 3px;
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
 }
 .zh-report-options input[type="checkbox"]:checked { background-color: #38bdf8 !important; border-color: #38bdf8; }
 .zh-report-options input[type="checkbox"]:checked::after {
   content: ""; width: 4px; height: 8px; border: solid white; border-width: 0 2px 2px 0;
   transform: rotate(45deg); margin-top: -2px;
 }
+.zh-report-options input[type="checkbox"]:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
 
 .zh-report-textarea-container { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 .zh-report-textarea-container.expanded { grid-template-rows: 1fr; }
@@ -90,7 +97,7 @@
 .zh-report-footer { padding: 16px 20px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 12px; background: #f8fafc; }
 .zh-report-overlay.zh-theme-dark .zh-report-footer { border-top-color: #334155; background: #0f172a; }
 
-.zh-report-btn { padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; }
+.zh-report-btn { padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; font-family: inherit; }
 .zh-report-btn:hover { background: #f1f5f9; }
 .zh-report-overlay.zh-theme-dark .zh-report-btn { background: #1e293b; border-color: #475569; color: #cbd5e1; }
 .zh-report-overlay.zh-theme-dark .zh-report-btn:hover { background: #334155; }
@@ -104,6 +111,100 @@
 .zh-report-status { margin-top: 16px; font-size: 13px; font-weight: 500; }
 .zh-status-success { color: #10b981; }
 .zh-status-error { color: #ef4444; }
+
+/* Loading and success views (theme-aware) */
+.zh-report-loading-view,
+.zh-report-success-view {
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.zh-report-loading-view {
+  justify-content: center;
+  padding: 24px;
+  background: #fdfaf6;
+}
+.zh-report-spinner { margin-bottom: 24px; }
+.zh-report-loading-title { margin: 0 0 12px 0; font-size: 24px; font-weight: 700; color: #b91c1c; }
+.zh-report-loading-text { margin: 0; font-size: 16px; color: #475569; }
+.zh-report-overlay.zh-theme-dark .zh-report-loading-view { background: #1b1b1d; }
+.zh-report-overlay.zh-theme-dark .zh-report-loading-title { color: #f87171; }
+.zh-report-overlay.zh-theme-dark .zh-report-loading-text { color: #a1a1aa; }
+
+.zh-report-success-view {
+  justify-content: space-between;
+  padding: 10px 30px;
+  background: radial-gradient(circle at 50% 28%, #dcfce7 0, #f0fdf4 42%, #f8fafc 100%);
+}
+.zh-report-success-top {
+  margin-top: clamp(32px, 12vh, 110px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.zh-report-success-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #dcfce7;
+  color: #15803d;
+}
+.zh-report-success-title { margin: 0 0 6px 0; font-size: 24px; font-weight: 700; color: #166534; }
+.zh-report-success-text { margin: 0; font-size: 15px; line-height: 1.5; color: #334155; font-weight: 500; }
+.zh-report-success-bottom { width: 100%; margin-bottom: 20px; display: flex; justify-content: center; }
+.zh-report-success-btn {
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid #15803d;
+  padding: 12px 12px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  width: 60%;
+  min-width: 200px;
+  transition: background 0.2s;
+}
+.zh-report-success-btn:hover { background: #15803d; }
+
+.zh-report-overlay.zh-theme-dark .zh-report-success-view {
+  background: radial-gradient(circle at 50% 28%, rgba(34, 197, 94, 0.12) 0, #1b1b1d 55%);
+}
+.zh-report-overlay.zh-theme-dark .zh-report-success-icon {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+.zh-report-overlay.zh-theme-dark .zh-report-success-title { color: #4ade80; }
+.zh-report-overlay.zh-theme-dark .zh-report-success-text { color: #cbd5e1; }
+
+/* Font size tiers apply to the report dialog as well */
+.zh-report-overlay.zh-size-small .zh-report-header { font-size: 15px; }
+.zh-report-overlay.zh-size-small .zh-report-body { font-size: 13px; }
+.zh-report-overlay.zh-size-small .zh-report-textarea { font-size: 12px; }
+.zh-report-overlay.zh-size-small .zh-report-btn { font-size: 13px; }
+.zh-report-overlay.zh-size-small .zh-report-loading-title,
+.zh-report-overlay.zh-size-small .zh-report-success-title { font-size: 21px; }
+.zh-report-overlay.zh-size-small .zh-report-loading-text,
+.zh-report-overlay.zh-size-small .zh-report-success-text { font-size: 14px; }
+
+.zh-report-overlay.zh-size-large .zh-report-header { font-size: 18px; }
+.zh-report-overlay.zh-size-large .zh-report-body { font-size: 16px; }
+.zh-report-overlay.zh-size-large .zh-report-textarea { font-size: 15px; }
+.zh-report-overlay.zh-size-large .zh-report-btn { font-size: 15px; }
+.zh-report-overlay.zh-size-large .zh-report-loading-title,
+.zh-report-overlay.zh-size-large .zh-report-success-title { font-size: 27px; }
+.zh-report-overlay.zh-size-large .zh-report-loading-text,
+.zh-report-overlay.zh-size-large .zh-report-success-text { font-size: 17px; }
 
 @media (max-width: 600px) {
   .zh-report-modal,

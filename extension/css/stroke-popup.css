@@ -1,15 +1,17 @@
 /* Stroke Order Popup Container */
 .zh-stroke-popup {
+  --zh-stroke-target: 120px;
   position: absolute;
-  z-index: 2147483647;
+  z-index: 2147483646;
   background: rgba(255, 255, 255, 0.98);
   border: 1px solid rgba(226, 232, 240, 0.8);
   border-radius: 12px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 
               0 8px 10px -6px rgba(0, 0, 0, 0.1);
   padding: 10px;
-  width: 140px;
-  height: 140px;
+  box-sizing: border-box;
+  width: calc(var(--zh-stroke-target) + 42px);
+  height: calc(var(--zh-stroke-target) + 42px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -26,8 +28,8 @@
 }
 
 .zh-stroke-target {
-  width: 120px;
-  height: 120px;
+  width: var(--zh-stroke-target);
+  height: var(--zh-stroke-target);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -63,9 +65,12 @@
   font-weight: 600;
 }
 
+.zh-stroke-popup.zh-size-small { --zh-stroke-target: 100px; }
+.zh-stroke-popup.zh-size-large { --zh-stroke-target: 144px; }
+
 .zh-stroke-popup.zh-theme-dark {
   background: #1b1b1d;
-  border-color: #333333;
+  border-color: rgba(255, 255, 255, 0.12);
   color: #f1f5f9;
   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5) !important;
 }

@@ -10,6 +10,8 @@ window.VZ.ui.stroke = (function() {
   let strokeHoverTimer = null;
   let strokeStateTimer = null;
   let strokeShowSeq = 0;
+  let lastChar = "";
+  let lastAnchor = null;
 
   function setStrokeState(state, char = "") {
     if (!strokePopupElement) return;
@@ -44,9 +46,11 @@ window.VZ.ui.stroke = (function() {
 
 // Create and show stroke order popup
 function show(char, anchorEl) {
+  lastChar = char;
+  lastAnchor = anchorEl;
   if (!strokePopupElement) {
     strokePopupElement = document.createElement("div");
-    strokePopupElement.className = `zh-stroke-popup zh-theme-${getCfg().theme}`;
+    strokePopupElement.className = `zh-stroke-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     strokePopupElement.innerHTML = `
       <div class="zh-stroke-target" id="zh-stroke-target"></div>
       <div class="zh-stroke-state" id="zh-stroke-state" hidden></div>
@@ -66,7 +70,7 @@ function show(char, anchorEl) {
     });
   }
 
-  strokePopupElement.className = `zh-stroke-popup zh-theme-${getCfg().theme}`;
+  strokePopupElement.className = `zh-stroke-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
 
   if (strokeStateTimer) {
     clearTimeout(strokeStateTimer);
@@ -95,27 +99,45 @@ function show(char, anchorEl) {
   strokeTarget.innerHTML = "";
 
   const rect = anchorEl.getBoundingClientRect();
-  let top = rect.bottom + window.scrollY + 8;
-  let left = rect.left + window.scrollX - 60 + rect.width / 2;
+  const popupWidth = strokePopupElement.offsetWidth || 140;
+  const popupHeight = strokePopupElement.offsetHeight || 140;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const edge = 10;
+  const gap = 8;
+  let vLeft;
+  let vTop;
+
+  const hoverPopup = anchorEl.closest ? anchorEl.closest(".zh-hover-popup") : null;
+  if (hoverPopup) {
+    // The stroke preview is opened from a character inside the hover popup,
+    // so placing it under the character would cover the popup itself. Put it
+    // beside the hover popup instead, falling back to above/below when the
+    // viewport is too narrow.
+    const pr = hoverPopup.getBoundingClientRect();
+    vTop = Math.min(Math.max(rect.top - 12, pr.top), vh - popupHeight - edge);
+    if (pr.right + gap + popupWidth <= vw - edge) {
+      vLeft = pr.right + gap;
+    } else if (pr.left - gap - popupWidth >= edge) {
+      vLeft = pr.left - gap - popupWidth;
+    } else if (pr.top - gap - popupHeight >= edge) {
+      vLeft = pr.left;
+      vTop = pr.top - gap - popupHeight;
+    } else {
+      vLeft = pr.left;
+      vTop = pr.bottom + gap;
+    }
+  } else {
+    vLeft = rect.left - 60 + rect.width / 2;
+    vTop = rect.bottom + gap;
+  }
 
   // Keep stroke popup within viewport (use the rendered size so CSS
   // breakpoints or user zoom can change it without breaking positioning).
-  const popupWidth = strokePopupElement.offsetWidth || 140;
-  const popupHeight = strokePopupElement.offsetHeight || 140;
-  if (left + popupWidth > window.innerWidth + window.scrollX) {
-    left = window.innerWidth + window.scrollX - popupWidth - 10;
-  }
-  if (left < window.scrollX + 10) {
-    left = window.scrollX + 10;
-  }
-
-  // Check bottom overflow
-  if (top + popupHeight > window.innerHeight + window.scrollY) {
-    top = rect.top + window.scrollY - popupHeight - 8;
-  }
-  if (top < window.scrollY + 10) {
-    top = window.scrollY + 10;
-  }
+  vLeft = Math.min(Math.max(vLeft, edge), Math.max(edge, vw - popupWidth - edge));
+  vTop = Math.min(Math.max(vTop, edge), Math.max(edge, vh - popupHeight - edge));
+  const left = vLeft + window.scrollX;
+  const top = vTop + window.scrollY;
 
   strokePopupElement.style.top = `${top}px`;
   strokePopupElement.style.left = `${left}px`;
@@ -123,12 +145,15 @@ function show(char, anchorEl) {
 
   const strokeColor = getCfg().theme === "dark" ? "#38bdf8" : "#000000";
   const outlineColor = "#DDDDDD";
+  const targetSize = getCfg().fontSize === "small" ? 100 : getCfg().fontSize === "large" ? 144 : 120;
+  strokeTarget.style.width = `${targetSize}px`;
+  strokeTarget.style.height = `${targetSize}px`;
 
   try {
     strokeStateTimer = setTimeout(failStroke, 8000);
     hanziWriterInstance = HanziWriter.create(strokeTarget, char, {
-      width: 120,
-      height: 120,
+      width: targetSize,
+      height: targetSize,
       padding: 5,
       strokeColor: strokeColor,
       radicalColor: strokeColor,
@@ -171,6 +196,26 @@ function hide() {
     hanziWriterInstance.cancelAnimation();
   }
 }
+
+  // Re-render size/theme and reposition while visible when settings change.
+  if (window.VZ.config && typeof window.VZ.config.subscribe === "function") {
+    window.VZ.config.subscribe((cfg, changedKeys) => {
+      if (!changedKeys.includes("appearance")) return;
+      if (!strokePopupElement) return;
+      if (
+        strokePopupElement.classList.contains("zh-visible") &&
+        lastChar &&
+        lastAnchor &&
+        document.contains(lastAnchor)
+      ) {
+        show(lastChar, lastAnchor);
+        return;
+      }
+      const visible = strokePopupElement.classList.contains("zh-visible");
+      strokePopupElement.className = "zh-stroke-popup zh-theme-" + cfg.theme + " zh-size-" + cfg.fontSize;
+      if (visible) strokePopupElement.classList.add("zh-visible");
+    });
+  }
 
   return {
     show,

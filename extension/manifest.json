@@ -7,17 +7,25 @@
     "gecko": {
       "id": "chinese-hover-dictionary@extension.local",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   },
-  "permissions": ["storage", "declarativeNetRequest", "offscreen"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "commands": {
     "open_options": {
       "suggested_key": {
         "default": "Alt+W",
-        "mac": "MacCtrl+W"
+        "mac": "Alt+W"
       },
       "description": "Mở trang Cài đặt"
     }
@@ -41,11 +49,19 @@
   },
   "background": {
     "service_worker": "background.js",
-    "scripts": ["offscreen.js", "background.js"]
+    "scripts": [
+      "offscreen.js",
+      "background.js"
+    ]
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
       "js": [
         "lib/hanzi-writer.min.js",
         "modules/config/state.js",
@@ -78,12 +94,13 @@
       "resources": [
         "data/dictionary.json",
         "data/decompostion/*.json",
-        "fonts/*.otf",
         "fonts/*.woff2",
         "icons/*.png",
         "icons/*.svg"
       ],
-      "matches": ["<all_urls>"]
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ]
 }

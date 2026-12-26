@@ -1,33 +1,92 @@
 # VietZhong - Từ điển tiếng Trung (Hover Dictionary)
 
-**VietZhong** là một tiện ích mở rộng (Extension) dành cho trình duyệt Chrome, Edge và Firefox, giúp bạn tra cứu từ vựng tiếng Trung (giản thể & phồn thể) một cách nhanh chóng và tiện lợi nhất. Chỉ cần di chuột qua bất kỳ ký tự tiếng Trung nào trên trang web, một popup hiện đại sẽ lập tức hiển thị Pinyin, Hán Việt, và nghĩa chi tiết (Việt/Anh).
+**VietZhong** là tiện ích mở rộng cho Chrome, Edge và Firefox giúp tra cứu từ vựng tiếng Trung (giản thể & phồn thể) ngay trên trang web: di chuột qua chữ Hán để xem pinyin, từ loại, cấp độ HSK và nghĩa Việt/Anh; bôi đen để dịch câu; click chữ Hán để xem chiết tự và hoạt ảnh nét viết.
 
 ## Tính năng nổi bật
 
-*   **Tra cứu bằng cách di chuột (Hover-to-Translate):** Không cần bôi đen hay click, chỉ cần di chuột qua chữ Hán. Popup từ điển sẽ xuất hiện mượt mà ngay bên cạnh chữ đó.
-*   **Dữ liệu phong phú:** Cung cấp Pinyin chuẩn, cấp độ HSK, và nghĩa chi tiết bằng cả tiếng Việt và tiếng Anh.
-*   **Phát âm giọng thực (Edge TTS):** Nghe phát âm chuẩn giọng người bản xứ thông qua hệ thống Text-to-Speech chất lượng cao của Microsoft Edge, bao gồm cả khả năng điều chỉnh tốc độ nói.
-*   **Hiệu suất siêu tốc:** Sử dụng công nghệ **IndexedDB** giúp tải và truy xuất hàng chục ngàn từ vựng ngoại tuyến gần như tức thì mà không tiêu tốn tài nguyên bộ nhớ (RAM).
-*   **Giao diện cao cấp (Glassmorphism):** Thiết kế popup hiện đại với hiệu ứng kính mờ (backdrop-filter), tự động tương thích hoàn hảo với giao diện Sáng/Tối (Light/Dark mode) của hệ thống.
-*   **Vùng đệm thông minh:** Popup được thiết kế kèm vùng đệm ẩn giúp bạn dễ dàng di chuột từ chữ cái vào bên trong popup để tương tác (nghe phát âm) mà popup không bị biến mất.
+*   **Tra cứu khi di chuột:** nhận diện đúng ký tự dưới con trỏ (kể cả nửa phải của chữ), tra cụm từ dài tới 22 ký tự, tự chuyển phồn thể sang giản thể. Popup hiển thị pinyin, từ loại, HSK (đã gộp 8/9 thành **HSK 7-9**), nghĩa tiếng Việt và tiếng Anh.
+*   **Hoạt động trong iframe và Shadow DOM:** content script chạy trong mọi frame và có fallback hit-test chữ trong shadow root; nhận phím tắt đúng kể cả khi đang gõ trong input nằm trong shadow DOM.
+*   **Vị trí popup ổn định:** giữ khoảng cách 4px, ưu tiên bên phải/bên trái theo quy tắc cố định trong REQUIREMENTS.md; ở cửa sổ nhỏ, popup tự chọn phía còn chỗ và giới hạn chiều cao thay vì che ký tự đang tra. Phím WASD nhích popup nhưng không để trôi khỏi màn hình.
+*   **Thao tác nhanh:** C sao chép từ, 1 2 3 4 phát âm các thẻ tương ứng, W A S D di chuyển popup, Alt + Q bật/tắt tiện ích (đổi được trong Cài đặt).
+*   **Phát âm:** giọng Microsoft Edge TTS chất lượng cao (có điều chỉnh tốc độ đọc), fallback giọng trình duyệt trên Firefox.
+*   **Bôi đen dịch câu:** hiện nút dịch khi bôi đen chữ Hán; popup ngắn hiển thị Hán tự, pinyin, bản dịch VI/EN và nút phát âm. Văn bản dài mở modal riêng. Ngôn ngữ còn lại chỉ được dịch khi bạn bấm chuyển VI/EN (không tải trước cả hai).
+*   **Chiết tự & nét viết:** click vào Hán tự trong popup để mở bảng chiết tự (bộ thủ, thành phần, nghĩa, gợi ý) kèm hoạt ảnh viết nét bằng Hanzi Writer.
+*   **Báo lỗi từ vựng:** nút báo lỗi trong popup mở hộp thoại có focus trap, hỗ trợ bàn phím (Esc để đóng), có trạng thái đang gửi/thành công theo theme và cỡ chữ.
+*   **Giao diện & cỡ chữ:** theme Sáng/Tối ảnh hưởng đồng bộ popup tra từ, chiết tự, câu, báo lỗi, hướng dẫn, icon dịch và cả trang Cài đặt. Ba cỡ chữ Nhỏ/Trung bình/Lớn áp dụng cho popup, chiết tự, dịch câu, báo lỗi, hướng dẫn và bảng nét. Font Hán tự: hệ thống, Khải Thư tích hợp (FandolKai WOFF2) hoặc Tống Thể.
+*   **Cài đặt:** chọn theme/font/cỡ chữ, tốc độ nét, chế độ dữ liệu, đổi phím tắt (chặn trùng phím và báo rõ), hướng dẫn phím tắt cập nhật theo cấu hình thực tế, khôi phục mặc định hai bước (không dùng hộp thoại chặn) và giữ nguyên lịch sử/yêu thích.
+*   **Tra từ điển trong Cài đặt:** tìm theo chữ Hán hoặc pinyin (không dấu), xem nghĩa, đánh dấu yêu thích, xem lại lịch sử từ đã tra gần đây (tối đa 50 mục) và danh sách yêu thích.
 
 ## Cách sử dụng
 
-1. Sau khi cài đặt, bạn sẽ thấy biểu tượng chữ **译** (Dịch) xuất hiện ở thanh công cụ góc trên bên phải của trình duyệt.
-2. Truy cập vào bất kỳ trang web nào có văn bản tiếng Trung (ví dụ: Weibo, Baidu, các trang đọc truyện chữ...).
-3. Nhấp vào biểu tượng tiện ích để bật (chuyển sang màu đỏ) hoặc tắt (chuyển sang màu xám).
-4. Di chuột qua một chữ Hán trên trang web và tận hưởng trải nghiệm!
+1. Cài tiện ích (xem phần Cài đặt để phát triển bên dưới) rồi ghim biểu tượng VietZhong lên thanh công cụ.
+2. Nhấp biểu tượng để bật/tắt nhanh (đỏ = bật, xám = tắt) hoặc dùng Alt + Q (macOS: Option + Q).
+3. Truy cập trang web có chữ Hán, di chuột qua từ để tra; bấm C để sao chép, 1–4 để phát âm, WASD để nhích popup.
+4. Bôi đen một câu để hiện nút dịch; click chữ Hán trong popup để xem chiết tự/nét viết.
+5. Mở Cài đặt (chuột phải biểu tượng → Tùy chọn, hoặc Alt + W) để chỉnh giao diện, phím tắt, tra từ điển và xem lịch sử/yêu thích.
 
-## Cấu trúc thư mục mã nguồn
+## Quyền riêng tư & dịch vụ trực tuyến
 
-*   `extension/`: Thư mục chính chứa mã nguồn của tiện ích.
-    *   `manifest.json`: Tệp cấu hình bắt buộc cho mọi trình duyệt.
-    *   `background/`: Script chạy ngầm, quản lý vòng đời, cập nhật dữ liệu vào IndexedDB và xử lý âm thanh Edge TTS.
-    *   `content/`: Script chạy trực tiếp trên trang web, bắt sự kiện di chuột và bôi đen chữ Hán.
-    *   `modules/`: Các module tái sử dụng, chia nhỏ logic để dễ quản lý.
-    *   `css/`: Định dạng giao diện popup (Light/Dark theme, hiệu ứng mờ).
-    *   `icons/`: Các biểu tượng trạng thái bật/tắt của tiện ích.
+Tiện ích hoạt động cục bộ cho phần tra từ, nhưng một số tính năng có gửi dữ liệu ra dịch vụ bên ngoài:
 
-## Yêu cầu đối với lập trình viên (REQUIREMENTS.md)
+| Tính năng | Dịch vụ / địa chỉ | Dữ liệu gửi đi |
+| --- | --- | --- |
+| Dịch câu khi bôi đen | Google Translate không chính thức (translate.googleapis.com, clients5.google.com) | Văn bản được bôi đen (chỉ ngôn ngữ chính; ngôn ngữ kia gửi khi bạn bấm VI/EN) |
+| Phát âm | Microsoft Edge TTS (speech.platform.bing.com) hoặc giọng sẵn có của trình duyệt | Từ/câu cần đọc |
+| Hoạt ảnh nét viết | jsDelivr (cdn.jsdelivr.net/npm/hanzi-writer-data) | Mã ký tự cần tải dữ liệu nét |
+| Báo lỗi từ vựng & góp ý | Formspree (formspree.io) | Nội dung báo cáo/góp ý bạn nhập |
+| Lịch sử tra từ, từ yêu thích, cài đặt | chrome.storage.local trên máy | Không gửi đi đâu |
 
-Các thông số về trải nghiệm người dùng cốt lõi (tọa độ popup, logic chọn vị trí tránh che khuất, màu sắc...) được quy định nghiêm ngặt trong file `REQUIREMENTS.md`. Nếu muốn đóng góp vào dự án, vui lòng tham khảo file này trước khi thay đổi các giá trị mặc định.
+Các endpoint dịch của Google là dịch vụ không chính thức, có thể thay đổi hoặc ngừng hoạt động. Không có dữ liệu nào được gửi đi nếu bạn không dùng tính năng tương ứng. Tiện ích không thu thập thông tin cá nhân, không có analytics.
+
+## Lưu trữ & hiệu năng
+
+*   **Chế độ Nhanh (mặc định):** từ điển được nạp vào **IndexedDB** và truy vấn theo khóa, không giữ toàn bộ 87.000+ mục trong RAM thường trực. Trong lần khởi tạo IndexedDB đầu tiên, một bản seed trong bộ nhớ được dùng tạm để popup vẫn tra được ngay.
+*   **Chế độ Siêu nhanh:** nạp toàn bộ JSON từ điển vào RAM để tra cứu tức thì, đổi lại tốn thêm bộ nhớ (khoảng vài chục MB sau khi parse). Chế độ này phù hợp máy khỏe hoặc khi cần tra liên tục.
+*   Font Khải Thư đã được chuyển sang WOFF2 (~4.3MB thay vì ~7.5MB OTF) và chỉ tải khi cần hiển thị Hán tự.
+
+## Cấu trúc thư mục
+
+```
+extension/
+├── manifest.json               # Manifest V3 (content script chạy mọi frame, lệnh Alt+W)
+├── background.js               # Service worker: IndexedDB, tra từ, lịch sử, tìm kiếm, TTS
+├── content.js                  # Bắt sự kiện chuột/bàn phím, định vị popup, highlight
+├── offscreen.html / offscreen.js  # Phát audio Edge TTS (Chrome)
+├── options.html / options.css  # Trang Cài đặt (theme đồng bộ, xem trước, tra từ điển)
+├── options/
+│   ├── api.js                  # Giá trị mặc định dùng chung
+│   ├── theme-init.js           # Áp theme trước khi vẽ trang
+│   ├── main.js                 # Nạp cài đặt vào form
+│   ├── ui-bind.js              # Sự kiện, phím tắt, khôi phục mặc định, toast
+│   └── dict-search.js          # Tìm từ điển, lịch sử, yêu thích
+├── modules/
+│   ├── config/state.js         # Cấu hình runtime + subscribe thay đổi
+│   ├── utils/                  # dom-utils (hit-test, offset ký tự), text-utils (Han/HSK)
+│   ├── services/               # dictionary, translator (Google), tts
+│   └── ui/                     # hover-popup, report, sentence, stroke, guide, decomposition
+├── css/                        # common, hover-popup, stroke-popup, sentence-popup, report-modal, guide-panel, decomposition
+├── data/
+│   ├── dictionary.json         # ~87k mục từ (HSK 8/9 đã gộp thành 7-9)
+│   ├── t2s.json                # Ánh xạ phồn thể → giản thể
+│   └── decompostion/           # details.json, radicals.json, specials.json
+├── fonts/                      # FandolKai + 2 subset Hán tự mở rộng (WOFF2)
+├── icons/                      # Icon bật/tắt, icon UI, QR ủng hộ
+└── lib/hanzi-writer.min.js     # Thư viện hoạt ảnh nét viết
+```
+
+## Cài đặt để phát triển / kiểm thử
+
+1. Mở chrome://extensions (hoặc edge://extensions), bật **Developer mode**.
+2. Chọn **Load unpacked** và trỏ tới thư mục extension/.
+3. Thay đổi mã nguồn xong bấm **Reload** trên thẻ tiện ích và tải lại trang web đang thử.
+4. Có thể nạp thử bằng Chromium headless với --load-extension=.../extension.
+
+Đóng gói ZIP chỉ thực hiện khi có yêu cầu; script tham khảo nằm ở scripts/build.js, đầu ra đặt trong versions/.
+
+## Yêu cầu bắt buộc (REQUIREMENTS.md)
+
+Các quy tắc cốt lõi về khoảng cách popup 4px, vị trí ngang charRight - 8 / charLeft - popupWidth + 8 (không canh giữa), màu nền tối #1b1b1d / rgba(27,27,29,0.96) với viền rgba(255,255,255,0.12), ưu tiên IndexedDB và cấu trúc dữ liệu chiết tự được ghi trong REQUIREMENTS.md. Vui lòng đọc trước khi đóng góp thay đổi.
+
+## Giấy phép font
+
+Font FandolKai và các subset VZ Hanzi Ext/VZ Hanzi Rare đi kèm giấy phép trong extension/fonts/LICENSE-VZHanzi.txt. Hanzi Writer dùng dữ liệu nét từ dự án mã nguồn mở Hanzi Writer.

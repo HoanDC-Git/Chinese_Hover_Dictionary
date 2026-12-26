@@ -11,6 +11,15 @@ async function loadSettings() {
   ];
   const data = await chrome.storage.local.get(allKeys);
 
+  const themeValue = data.theme || DEFAULT_SETTINGS.theme;
+  const optionsTheme = themeValue === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = optionsTheme;
+  try {
+    localStorage.setItem("vz-options-theme", optionsTheme);
+  } catch (err) {
+    /* ignore */
+  }
+
   // Set enableNudge switch state
   const nudgeCheckbox = document.getElementById("enableNudge");
   if (nudgeCheckbox) {
@@ -34,7 +43,8 @@ async function loadSettings() {
   if (toggleActiveModInput) {
     const modValue =
       data["toggleActiveModifier"] || DEFAULT_SETTINGS.toggleActiveModifier;
-    toggleActiveModInput.value = modValue === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : "...";
+    toggleActiveModInput.value =
+      modValue === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : "KHÔNG";
   }
 
   // Set regular keys
@@ -59,8 +69,9 @@ async function loadSettings() {
   });
 
   // Handle Theme Mockup Selection
-  const themeValue = data.theme || DEFAULT_SETTINGS.theme;
-  const activeThemeCard = document.getElementById(`theme-${themeValue}`);
+  const activeThemeCard = document.getElementById(
+    `theme-${optionsTheme === "dark" ? "dark" : "light"}`,
+  );
   if (activeThemeCard) {
     document.querySelectorAll(".theme-card").forEach((c) => {
       c.classList.remove("selected");
@@ -69,6 +80,9 @@ async function loadSettings() {
     activeThemeCard.classList.add("selected");
     activeThemeCard.setAttribute("aria-pressed", "true");
   }
+
+  // Show the real shortcut keys in the quick guide.
+  if (typeof updateGuideKeys === "function") updateGuideKeys(data);
 
   // Call update once to sync preview with loaded font/size
   if (typeof updateMockups === "function") updateMockups();
@@ -81,4 +95,3 @@ document.addEventListener("DOMContentLoaded", () => {
   loadSettings();
   bindEvents();
 });
-

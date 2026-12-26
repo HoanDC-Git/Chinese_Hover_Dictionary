@@ -9,19 +9,20 @@ window.VZ = window.VZ || {};
   let targetX = 0;
   let targetY = 0;
   let lastEvent = null;
+  let lastEventPath = [];
   let throttleTimer = null;
 
   
   // Inject bundled fonts dynamically so the URLs also work on browsers
   // where relative URLs inside content-script CSS resolve to the page origin.
-  const fandolUrl = chrome.runtime.getURL("fonts/FandolKai-Regular.otf");
+  const fandolUrl = chrome.runtime.getURL("fonts/FandolKai-Regular.woff2");
   const hanziExtUrl = chrome.runtime.getURL("fonts/VZHanziExt-Regular.woff2");
   const hanziRareUrl = chrome.runtime.getURL("fonts/VZHanziRare-Regular.woff2");
   const fontStyle = document.createElement("style");
   fontStyle.textContent = `
     @font-face {
       font-family: "FandolKaiLocal";
-      src: url("${fandolUrl}") format("opentype");
+      src: url("${fandolUrl}") format("woff2");
       font-display: swap;
     }
     /* Fallback faces for rare CJK characters. FandolKai only covers the
@@ -54,7 +55,10 @@ document.addEventListener("mousemove", (e) => {
     VZ.ui.hoverPopup.popupElement && VZ.ui.hoverPopup.popupElement.classList.contains("zh-visible");
   if (!getCfg().active && !isPopupVisible) return;
 
-  lastEvent = e; // Save mouse event to access composedPath() later
+  lastEvent = e; // Save mouse event for buttons state
+  // composedPath() is only available during dispatch, so capture it now for
+  // the throttled Shadow DOM text hit-test later.
+  lastEventPath = typeof e.composedPath === "function" ? e.composedPath() : [];
   mouseX = e.clientX;
   mouseY = e.clientY;
   targetX = e.pageX;
@@ -114,19 +118,34 @@ window.addEventListener("keydown", (e) => {
       [getCfg().keys.up, getCfg().keys.left, getCfg().keys.down, getCfg().keys.right].includes(key)
     ) {
       e.preventDefault();
-      const currentLeft = parseFloat(VZ.ui.hoverPopup.popupElement.style.left) || 0;
-      const currentTop = parseFloat(VZ.ui.hoverPopup.popupElement.style.top) || 0;
+      const popupEl = VZ.ui.hoverPopup.popupElement;
+      const rect = popupEl.getBoundingClientRect();
+      const currentLeft = parseFloat(popupEl.style.left) || rect.left || 0;
+      const currentTop = parseFloat(popupEl.style.top) || rect.top || 0;
       const offset = 15; // Nudge displacement in pixels
 
+      let nextLeft = currentLeft;
+      let nextTop = currentTop;
       if (key === getCfg().keys.up) {
-        VZ.ui.hoverPopup.popupElement.style.top = `${currentTop - offset}px`;
+        nextTop = currentTop - offset;
       } else if (key === getCfg().keys.down) {
-        VZ.ui.hoverPopup.popupElement.style.top = `${currentTop + offset}px`;
+        nextTop = currentTop + offset;
       } else if (key === getCfg().keys.left) {
-        VZ.ui.hoverPopup.popupElement.style.left = `${currentLeft - offset}px`;
+        nextLeft = currentLeft - offset;
       } else if (key === getCfg().keys.right) {
-        VZ.ui.hoverPopup.popupElement.style.left = `${currentLeft + offset}px`;
+        nextLeft = currentLeft + offset;
       }
+
+      // Keep the nudged popup inside the viewport so it cannot be lost offscreen.
+      const minLeft = 10;
+      const minTop = 10;
+      const maxLeft = Math.max(minLeft, window.innerWidth - rect.width - 10);
+      const maxTop = Math.max(minTop, window.innerHeight - rect.height - 10);
+      nextLeft = Math.min(Math.max(nextLeft, minLeft), maxLeft);
+      nextTop = Math.min(Math.max(nextTop, minTop), maxTop);
+
+      popupEl.style.left = `${nextLeft}px`;
+      popupEl.style.top = `${nextTop}px`;
     }
     // 3. Custom Copy Key
     else if (getCfg().enableQuickActions && key === getCfg().keys.copy) {
@@ -167,12 +186,20 @@ function onMouseMoveThrottled() {
   const selection = window.getSelection();
   const isTextSelected = selection && selection.toString().trim().length > 0;
   const isDragging = lastEvent && lastEvent.buttons > 0;
+  const isSelectionInHoverPopup = VZ.ui.hoverPopup.isSelectionInside(selection);
   const isSentenceModalOpen = document.querySelector(".zh-report-overlay.zh-visible") !== null;
   // Only an open/visible panel blocks hover. A panel that is fading out (or
   // was just closed) should not suppress the hover popup for its 300ms exit.
   const isDecompPanelOpen =
     document.querySelector(".zh-decomposition-panel.show") !== null;
   
+  // Selecting text inside the hover card is for reading/copying: keep the
+  // card open and skip page lookup/highlighting while that selection exists.
+  if (isSelectionInHoverPopup) {
+    VZ.ui.hoverPopup.clearHideTimer();
+    return;
+  }
+
   // Hover, popup của hover và highlight sẽ không hoạt động khi đang bôi đen (kéo chuột), có text được chọn, cửa sổ modal đang mở, hoặc panel chiết tự đang mở
   if (isDragging || isTextSelected || isSentenceModalOpen || isDecompPanelOpen) {
     VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
@@ -234,22 +261,16 @@ function onMouseMoveThrottled() {
     return;
   }
 
-  // Get character range under mouse coordinates (piercing Shadow DOM)
-  let range = null;
-  const shadowRoots =
-    lastEvent && lastEvent.composedPath
-      ? lastEvent.composedPath().filter((node) => node instanceof ShadowRoot)
-      : [];
+  // Resolve the text node and character under the pointer (piercing Shadow DOM)
+  let textNode = null;
+  let caretOffset = 0;
 
   if (document.caretPositionFromPoint) {
     try {
-      const pos = document.caretPositionFromPoint(mouseX, mouseY, {
-        shadowRoots,
-      });
-      if (pos) {
-        range = document.createRange();
-        range.setStart(pos.offsetNode, pos.offset);
-        range.setEnd(pos.offsetNode, pos.offset);
+      const pos = document.caretPositionFromPoint(mouseX, mouseY);
+      if (pos && pos.offsetNode && pos.offsetNode.nodeType === Node.TEXT_NODE) {
+        textNode = pos.offsetNode;
+        caretOffset = pos.offset;
       }
     } catch (err) {
       console.debug(
@@ -260,111 +281,150 @@ function onMouseMoveThrottled() {
   }
 
   // Fallback to legacy caretRangeFromPoint if standard API is unavailable or failed
-  if (!range && document.caretRangeFromPoint) {
-    range = document.caretRangeFromPoint(mouseX, mouseY);
-  }
-
-  if (range && range.startContainer.nodeType === Node.TEXT_NODE) {
-    const textNode = range.startContainer;
-    const offset = range.startOffset;
-
-    // Check if the cursor is actually hovering on or very close to this character
-    const testRange = document.createRange();
-    let isPhysicallyClose = false;
+  if (!textNode && document.caretRangeFromPoint) {
     try {
-      const textLen = textNode.textContent.length;
-      const safeOffset = Math.min(offset, textLen - 1);
-      if (safeOffset >= 0) {
-        testRange.setStart(textNode, safeOffset);
-        testRange.setEnd(textNode, safeOffset + 1);
-        const rects = testRange.getClientRects();
-        for (const rect of rects) {
-          // Check vertical alignment (on the same line) and horizontal proximity (within 50px of character)
-          if (
-            mouseY >= rect.top - 5 &&
-            mouseY <= rect.bottom + 5 &&
-            mouseX >= rect.left - 50 &&
-            mouseX <= rect.right + 50
-          ) {
-            isPhysicallyClose = true;
-            break;
-          }
-        }
+      const range = document.caretRangeFromPoint(mouseX, mouseY);
+      if (range && range.startContainer.nodeType === Node.TEXT_NODE) {
+        textNode = range.startContainer;
+        caretOffset = range.startOffset;
       }
     } catch (err) {
-      isPhysicallyClose = false;
+      console.debug("caretRangeFromPoint failed:", err);
     }
+  }
 
-    if (!isPhysicallyClose) {
-      VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
-      return;
+  // Shadow DOM fallback: caretPositionFromPoint does not reliably reach into
+  // shadow trees, so hit-test the concrete element from the captured event
+  // path (and the shadow-piercing element under the pointer).
+  if (!textNode) {
+    const candidates = [];
+    if (lastEventPath && lastEventPath.length) {
+      candidates.push(...lastEventPath);
     }
+    if (elementUnderMouse) candidates.push(elementUnderMouse);
+    for (const node of candidates) {
+      if (node instanceof Element && node.getRootNode() instanceof ShadowRoot) {
+        const hit = VZ.utils.dom.hitTestTextInElement(node, mouseX, mouseY);
+        if (hit) {
+          textNode = hit.node;
+          caretOffset = hit.offset;
+          break;
+        }
+      }
+    }
+  }
 
-    // Get up to 5 characters from the cursor position to the right (handling node crossing and line breaks)
-    const { substring, charMap } = VZ.utils.dom.getChineseTextAndMap(textNode, offset);
+  if (textNode) {
+    // caretPositionFromPoint snaps to the nearest caret boundary; map it back
+    // to the glyph actually under the pointer so the right half of a
+    // character doesn't look up the next character.
+    const offset = VZ.utils.dom.resolveCharOffsetAtPoint(
+      textNode,
+      caretOffset,
+      mouseX,
+      mouseY,
+    );
 
-    // Check if the first character is a Chinese character
-    if (substring && /^[\u3007\u4e00-\u9fa5]/.test(substring)) {
-      // Query the background service worker for dictionary lookup
-      chrome.runtime.sendMessage(
-        { action: "lookup", text: substring },
-        (response) => {
-          // Double check getCfg().active hasn't changed since the lookup message was sent
-          if (!getCfg().active) {
-            VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
-            return;
-          }
-
-          if (
-            chrome.runtime.lastError ||
-            !response ||
-            !response.matches ||
-            response.matches.length === 0
-          ) {
-            VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
-            return;
-          }
-
-          // Clear hide timer since we found a valid Chinese character
-          VZ.ui.hoverPopup.clearHideTimer();
-
-          const matches = response.matches;
-          const definitions = response.definitions;
-          const longestMatch = matches[0];
-
-          // NEW OPTIMIZATION: Prevent flickering by not re-rendering if it's the exact same result
-          const isPopupVisible = VZ.ui.hoverPopup.popupElement && VZ.ui.hoverPopup.popupElement.classList.contains("zh-visible");
-          const originalMatch = response.originalMatches ? (response.originalMatches[response.matches[0]] || response.matches[0]) : response.matches[0];
-          
-          if (VZ.ui.hoverPopup.currentLongestMatch !== originalMatch || !isPopupVisible) {
-            const { matches, definitions, originalMatches } = response;
-            VZ.ui.hoverPopup.currentLongestMatch = originalMatch; // Save for shortcuts
-            
-            // Render and position popup only if content changed or popup was hidden
-            VZ.ui.hoverPopup.createUIElements();
-            VZ.ui.hoverPopup.renderPopup(matches, definitions, originalMatches);
-          }
-          
-          VZ.ui.hoverPopup.highlightTextRange(charMap, originalMatch.length);
-          const charRange = document.createRange();
-          try {
-            charRange.setStart(textNode, offset);
-            charRange.setEnd(textNode, offset + 1);
-            VZ.ui.hoverPopup.hoveredCharRects = Array.from(charRange.getClientRects());
-            if (VZ.ui.hoverPopup.hoveredCharRects.length > 0) {
-              const r = VZ.ui.hoverPopup.hoveredCharRects[0];
-              VZ.ui.hoverPopup.hoveredCharCenterX = r.left + r.width / 2 + window.scrollX;
-              VZ.ui.hoverPopup.hoveredCharCenterY = r.top + r.height / 2 + window.scrollY;
+    if (offset !== null) {
+      // Check if the cursor is actually hovering on or very close to this character
+      const testRange = document.createRange();
+      let isPhysicallyClose = false;
+      try {
+        const textLen = textNode.textContent.length;
+        if (offset >= 0 && offset < textLen) {
+          testRange.setStart(textNode, offset);
+          testRange.setEnd(textNode, Math.min(offset + 1, textLen));
+          const rects = testRange.getClientRects();
+          for (const rect of rects) {
+            // Check vertical alignment (on the same line) and horizontal proximity (within 50px of character)
+            if (
+              mouseY >= rect.top - 5 &&
+              mouseY <= rect.bottom + 5 &&
+              mouseX >= rect.left - 50 &&
+              mouseX <= rect.right + 50
+            ) {
+              isPhysicallyClose = true;
+              break;
             }
-          } catch (err) {
-            VZ.ui.hoverPopup.hoveredCharRects = [];
-            VZ.ui.hoverPopup.hoveredCharCenterX = 0;
-            VZ.ui.hoverPopup.hoveredCharCenterY = 0;
           }
-          VZ.ui.hoverPopup.updatePopupPosition(mouseX, mouseY);
-        },
-      );
-      return;
+        }
+      } catch (err) {
+        isPhysicallyClose = false;
+      }
+
+      if (!isPhysicallyClose) {
+        VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
+        return;
+      }
+
+      // Get up to MAX_LOOKUP_LENGTH characters from the pointer position
+      // (handling node crossing and line breaks)
+      const { substring, charMap } = VZ.utils.dom.getChineseTextAndMap(textNode, offset);
+      const firstCodePoint = substring ? Array.from(substring)[0] : "";
+
+      // Check if the first character is a Han character
+      if (substring && VZ.utils.text.isHan(firstCodePoint)) {
+        // Query the background service worker for dictionary lookup
+        chrome.runtime.sendMessage(
+          { action: "lookup", text: substring },
+          (response) => {
+            // Double check getCfg().active hasn't changed since the lookup message was sent
+            if (!getCfg().active) {
+              VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
+              return;
+            }
+
+            if (
+              chrome.runtime.lastError ||
+              !response ||
+              !response.matches ||
+              response.matches.length === 0
+            ) {
+              VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
+              return;
+            }
+
+            // Clear hide timer since we found a valid Chinese character
+            VZ.ui.hoverPopup.clearHideTimer();
+
+            const matches = response.matches;
+            const definitions = response.definitions;
+            const longestMatch = matches[0];
+
+            // NEW OPTIMIZATION: Prevent flickering by not re-rendering if it's the exact same result
+            const isPopupVisible = VZ.ui.hoverPopup.popupElement && VZ.ui.hoverPopup.popupElement.classList.contains("zh-visible");
+            const originalMatch = response.originalMatches ? (response.originalMatches[response.matches[0]] || response.matches[0]) : response.matches[0];
+            
+            if (VZ.ui.hoverPopup.currentLongestMatch !== originalMatch || !isPopupVisible) {
+              const { matches, definitions, originalMatches } = response;
+              VZ.ui.hoverPopup.currentLongestMatch = originalMatch; // Save for shortcuts
+              
+              // Render and position popup only if content changed or popup was hidden
+              VZ.ui.hoverPopup.createUIElements();
+              VZ.ui.hoverPopup.renderPopup(matches, definitions, originalMatches);
+            }
+            
+            VZ.ui.hoverPopup.highlightTextRange(charMap, originalMatch.length);
+            const charRange = document.createRange();
+            try {
+              charRange.setStart(textNode, offset);
+              charRange.setEnd(textNode, Math.min(offset + 1, textNode.textContent.length));
+              VZ.ui.hoverPopup.hoveredCharRects = Array.from(charRange.getClientRects());
+              if (VZ.ui.hoverPopup.hoveredCharRects.length > 0) {
+                const r = VZ.ui.hoverPopup.hoveredCharRects[0];
+                VZ.ui.hoverPopup.hoveredCharCenterX = r.left + r.width / 2 + window.scrollX;
+                VZ.ui.hoverPopup.hoveredCharCenterY = r.top + r.height / 2 + window.scrollY;
+              }
+            } catch (err) {
+              VZ.ui.hoverPopup.hoveredCharRects = [];
+              VZ.ui.hoverPopup.hoveredCharCenterX = 0;
+              VZ.ui.hoverPopup.hoveredCharCenterY = 0;
+            }
+            VZ.ui.hoverPopup.updatePopupPosition(mouseX, mouseY);
+          },
+        );
+        return;
+      }
     }
   }
 
@@ -383,9 +443,18 @@ function getElementUnderMousePiercingShadow(x, y) {
   return el;
 }
 
+// Helper to get the focused element, piercing open Shadow DOM roots
+function getDeepActiveElement() {
+  let el = document.activeElement;
+  while (el && el.shadowRoot && el.shadowRoot.activeElement) {
+    el = el.shadowRoot.activeElement;
+  }
+  return el;
+}
+
 // Helper to detect if user is typing in a text input field
 function isTypingInInput() {
-  const activeEl = document.activeElement;
+  const activeEl = getDeepActiveElement();
   if (!activeEl) return false;
   const tagName = activeEl.tagName;
   return (
@@ -405,12 +474,25 @@ document.addEventListener("mouseup", (e) => {
 });
 document.addEventListener("selectionchange", () => {
   const selection = window.getSelection();
-  
-  // 1. Hide normal dictionary popup immediately when user starts dragging/selecting
+  const popupEl = VZ.ui.hoverPopup.popupElement;
+  const popupVisible = !!(popupEl && popupEl.classList.contains("zh-visible"));
+  const selectionInHoverPopup = VZ.ui.hoverPopup.isSelectionInside(selection);
+
+  // 1. Keep the card open for selections inside it; hide it immediately for
+  // page selections as before.
   if (selection && !selection.isCollapsed) {
-    if (VZ.ui.hoverPopup.popupElement && VZ.ui.hoverPopup.popupElement.classList.contains("zh-visible")) {
-      VZ.ui.hoverPopup.popupElement.classList.remove("zh-visible");
+    if (selectionInHoverPopup) {
       VZ.ui.hoverPopup.clearHideTimer();
+    } else if (popupVisible) {
+      popupEl.classList.remove("zh-visible");
+      VZ.ui.hoverPopup.clearHideTimer();
+    }
+  } else if (popupVisible) {
+    // Selection collapsed (clicked elsewhere): close via the normal hover
+    // hide delay unless the pointer is still inside the card.
+    const elementUnderMouse = document.elementFromPoint(mouseX, mouseY);
+    if (!popupEl.contains(elementUnderMouse)) {
+      VZ.ui.hoverPopup.startHideTimer(mouseX, mouseY);
     }
   }
 
@@ -481,6 +563,9 @@ document.addEventListener("click", (e) => {
     }
     if (changedKeys.includes('appearance')) {
       window.VZ.ui.hoverPopup.updatePopupClasses();
+      if (window.VZ.ui.guide && typeof window.VZ.ui.guide.renderContent === 'function') {
+        window.VZ.ui.guide.renderContent();
+      }
     }
   });
 

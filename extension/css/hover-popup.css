@@ -2,7 +2,7 @@
 .zh-hover-popup {
   all: initial;
   position: fixed !important;
-  z-index: 2147483647;
+  z-index: 2147483646;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px) saturate(180%);
@@ -16,6 +16,8 @@
   max-height: min(320px, calc(100vh - 20px));
   max-height: min(320px, calc(100dvh - 20px));
   overflow-y: auto;
+  -webkit-user-select: text;
+  user-select: text;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -76,16 +78,12 @@
 .zh-hover-header { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; }
 .zh-hover-header-top { box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; width: 100%; }
 .zh-hover-header-bottom { box-sizing: border-box; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%; }
+.zh-hover-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; flex-shrink: 0; }
+.zh-hover-def + .zh-hover-def { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(148, 163, 184, 0.28); }
 
 .zh-hover-word { cursor: pointer; font-size: 28px; font-weight: 700; color: #0f172a; line-height: 1.2; font-family: var(--zh-hanzi-font, "FandolKaiLocal", "VZ Hanzi Ext", "VZ Hanzi Rare", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif); }
-.zh-hover-pinyin { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-size: 16px; font-weight: 600; color: #f43f5e; letter-spacing: 0.2px; }
+.zh-hover-pinyin { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-size: 16px; font-weight: 600; color: #be123c; letter-spacing: 0.2px; }
 
-/* Pinyin Colors */
-.zh-pinyin-s0 { color: #f43f5e !important; }
-.zh-pinyin-s1 { color: #3b82f6 !important; }
-.zh-pinyin-s2 { color: #10b981 !important; }
-.zh-pinyin-s3 { color: #f59e0b !important; }
-.zh-pinyin-s4 { color: #8b5cf6 !important; }
 
 /* POS and HSK */
 .zh-hover-pos { font-size: 16px; font-weight: 700; text-transform: lowercase; background: rgba(241, 245, 249, 0.95); color: #475569; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.3px; line-height: 1.4; }
@@ -96,14 +94,14 @@
 .zh-hsk-4 { background: #fee2e2 !important; color: #b91c1c !important; }
 .zh-hsk-5 { background: #f3e8ff !important; color: #6b21a8 !important; }
 .zh-hsk-6 { background: #fae8ff !important; color: #86198f !important; }
-.zh-hsk-7-9, .zh-hsk-hsk7-9, .zh-hsk-79, .zh-hsk-hsk79 { background: #e0e7ff !important; color: #4338ca !important; }
+.zh-hsk-7-9, .zh-hsk-8, .zh-hsk-9, .zh-hsk-hsk7-9, .zh-hsk-hsk8, .zh-hsk-hsk9, .zh-hsk-79, .zh-hsk-hsk79 { background: #e0e7ff !important; color: #4338ca !important; }
 .zh-hsk-hsk1 { background: #e0f2fe !important; color: #0369a1 !important; }
 .zh-hsk-hsk2 { background: #dcfce7 !important; color: #15803d !important; }
 .zh-hsk-hsk3 { background: #fef9c3 !important; color: #a16207 !important; }
 .zh-hsk-hsk4 { background: #fee2e2 !important; color: #b91c1c !important; }
 .zh-hsk-hsk5 { background: #f3e8ff !important; color: #6b21a8 !important; }
 .zh-hsk-hsk6 { background: #fae8ff !important; color: #86198f !important; }
-.zh-hsk-hsk7-9, .zh-hsk-hsk79 { background: #e0e7ff !important; color: #4338ca !important; }
+.zh-hsk-hsk7-9, .zh-hsk-hsk8, .zh-hsk-hsk9, .zh-hsk-hsk79 { background: #e0e7ff !important; color: #4338ca !important; }
 
 /* Speaker */
 .zh-hover-speaker { background: transparent; border: none; padding: 0 8px; cursor: pointer; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 4px; color: #64748b; transition: all 0.2s ease; height: 28px; margin-left: 4px; box-sizing: border-box; }
@@ -128,6 +126,7 @@
 .zh-theme-dark .zh-hover-item { border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
 .zh-theme-dark .zh-hover-item:last-child { border-bottom: none !important; }
 .zh-theme-dark .zh-hover-word { color: #f8fafc !important; }
+.zh-theme-dark .zh-hover-def + .zh-hover-def { border-top-color: rgba(255, 255, 255, 0.1) !important; }
 .zh-theme-dark .zh-hover-pinyin { color: #fb7185 !important; }
 .zh-theme-dark .zh-hover-pos { background: rgba(255, 255, 255, 0.1) !important; color: #cbd5e1 !important; }
 .zh-theme-dark .zh-hover-speaker { color: #94a3b8 !important; background: transparent !important; }
@@ -144,4 +143,4 @@
 .zh-theme-dark .zh-hsk-4, .zh-theme-dark .zh-hsk-hsk4 { background: rgba(185, 28, 28, 0.25) !important; color: #f87171 !important; }
 .zh-theme-dark .zh-hsk-5, .zh-theme-dark .zh-hsk-hsk5 { background: rgba(107, 33, 168, 0.25) !important; color: #c084fc !important; }
 .zh-theme-dark .zh-hsk-6, .zh-theme-dark .zh-hsk-hsk6 { background: rgba(134, 25, 143, 0.25) !important; color: #e879f9 !important; }
-.zh-theme-dark .zh-hsk-7-9, .zh-theme-dark .zh-hsk-hsk7-9, .zh-theme-dark .zh-hsk-79, .zh-theme-dark .zh-hsk-hsk79 { background: rgba(67, 56, 202, 0.25) !important; color: #818cf8 !important; }
+.zh-theme-dark .zh-hsk-7-9, .zh-theme-dark .zh-hsk-8, .zh-theme-dark .zh-hsk-9, .zh-theme-dark .zh-hsk-hsk7-9, .zh-theme-dark .zh-hsk-hsk8, .zh-theme-dark .zh-hsk-hsk9, .zh-theme-dark .zh-hsk-79, .zh-theme-dark .zh-hsk-hsk79 { background: rgba(67, 56, 202, 0.25) !important; color: #818cf8 !important; }

@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cài đặt từ điển chữ Hán</title>
+    <script src="options/theme-init.js"></script>
     <link rel="stylesheet" href="options.css" />
     <script src="options/api.js"></script>
     <script src="options/ui-bind.js"></script>
+    <script src="options/dict-search.js"></script>
     <script src="options/main.js"></script>
   </head>
   <body>
@@ -72,7 +74,8 @@
                   <div class="key-info">
                     <div class="key-label">Kích thước chữ</div>
                     <div class="key-desc">
-                      Điều chỉnh cỡ chữ của các thành phần
+                      Cỡ chữ cho popup tra từ, chiết tự, dịch câu, báo lỗi và
+                      hướng dẫn
                     </div>
                   </div>
                   <div class="key-input-container">
@@ -105,7 +108,7 @@
                 >
                   <div class="theme-mockup light-mockup size-medium">
                     <div class="mockup-header-container">
-                      <div class="mockup-header kaiti">越南</div>
+                      <div class="mockup-header system">越南</div>
                       <div class="mockup-speaker">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path
@@ -115,10 +118,7 @@
                         <span>(1)</span>
                       </div>
                     </div>
-                    <div class="mockup-pinyin">
-                      <span style="color: #f43f5e">Yuè</span
-                      ><span style="color: #3b82f6">nán</span>
-                    </div>
+                    <div class="mockup-pinyin">yuè nán</div>
                     <div class="mockup-meaning">
                       <span class="mockup-pos">vi</span>
                       <span class="mockup-text">Việt Nam</span>
@@ -141,7 +141,7 @@
                 >
                   <div class="theme-mockup dark-mockup size-medium">
                     <div class="mockup-header-container">
-                      <div class="mockup-header kaiti">越南</div>
+                      <div class="mockup-header system">越南</div>
                       <div class="mockup-speaker">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path
@@ -151,10 +151,7 @@
                         <span>(1)</span>
                       </div>
                     </div>
-                    <div class="mockup-pinyin">
-                      <span style="color: #f43f5e">Yuè</span
-                      ><span style="color: #3b82f6">nán</span>
-                    </div>
+                    <div class="mockup-pinyin">yuè nán</div>
                     <div class="mockup-meaning">
                       <span class="mockup-pos">vi</span>
                       <span class="mockup-text">Việt Nam</span>
@@ -211,8 +208,9 @@
                 </div>
                 <div class="key-input-container">
                   <select id="strokeSpeed" class="select-input">
-                    <option value="0.5">Bình thường (x1.0)</option>
-                    <option value="1">Nhanh (x1.5)</option>
+                    <option value="0.5">Chậm (x0.5)</option>
+                    <option value="1">Bình thường (x1.0)</option>
+                    <option value="1.5">Nhanh (x1.5)</option>
                   </select>
                 </div>
               </div>
@@ -268,16 +266,22 @@
                 <li>
                   <strong>Sao chép &amp; phát âm</strong>
                   <p>
-                    Nhấn <kbd>C</kbd> để sao chép chữ; nhấn <kbd>1</kbd>
-                    <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> để nghe các thẻ
+                    Nhấn <kbd data-guide-key="keyCopy">C</kbd> để sao chép chữ;
+                    nhấn <kbd data-guide-key="keySpeak1">1</kbd>
+                    <kbd data-guide-key="keySpeak2">2</kbd>
+                    <kbd data-guide-key="keySpeak3">3</kbd>
+                    <kbd data-guide-key="keySpeak4">4</kbd> để nghe các thẻ
                     tương ứng.
                   </p>
                 </li>
                 <li>
                   <strong>Di chuyển popup</strong>
                   <p>
-                    Dùng <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> để
-                    nhích popup theo ý muốn.
+                    Dùng <kbd data-guide-key="keyUp">W</kbd>
+                    <kbd data-guide-key="keyLeft">A</kbd>
+                    <kbd data-guide-key="keyDown">S</kbd>
+                    <kbd data-guide-key="keyRight">D</kbd> để nhích popup theo
+                    ý muốn.
                   </p>
                 </li>
                 <li>
@@ -441,6 +445,67 @@
           </div>
         </div>
 
+        <section class="panel dict-panel" aria-labelledby="dict-title">
+          <div class="panel-heading dict-heading">
+            <div>
+              <h2 class="panel-title" id="dict-title">Tra từ điển</h2>
+              <p class="panel-desc">
+                Tìm theo chữ Hán hoặc pinyin (không cần dấu). Từ đã tra gần đây
+                và từ yêu thích được lưu cục bộ trên máy.
+              </p>
+            </div>
+          </div>
+
+          <div class="dict-search-bar">
+            <input
+              id="dictSearchInput"
+              type="search"
+              class="dict-search-input"
+              placeholder="Nhập chữ Hán hoặc pinyin, ví dụ 学习 / xuexi"
+              aria-label="Tìm trong từ điển"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="dictSearchClear" type="button" class="dict-clear-btn" hidden>
+              Xóa
+            </button>
+          </div>
+
+          <div class="dict-tabs" role="tablist" aria-label="Tra từ điển">
+            <button
+              type="button"
+              class="dict-tab selected"
+              role="tab"
+              aria-selected="true"
+              data-dict-tab="results"
+            >
+              Kết quả
+            </button>
+            <button
+              type="button"
+              class="dict-tab"
+              role="tab"
+              aria-selected="false"
+              data-dict-tab="history"
+            >
+              Lịch sử
+            </button>
+            <button
+              type="button"
+              class="dict-tab"
+              role="tab"
+              aria-selected="false"
+              data-dict-tab="favorites"
+            >
+              Yêu thích
+            </button>
+          </div>
+
+          <div id="dictResults" class="dict-results" role="tabpanel" aria-live="polite">
+            <p class="dict-empty">Nhập chữ Hán hoặc pinyin để bắt đầu tra cứu.</p>
+          </div>
+        </section>
+
         <section class="support-section" aria-labelledby="support-title">
           <div class="support-heading">
             <div>
@@ -501,6 +566,47 @@
               </div>
             </div>
           </div>
+        </section>
+        <section class="panel privacy-panel" aria-labelledby="privacy-title">
+          <div class="panel-heading">
+            <div>
+              <h2 class="panel-title" id="privacy-title">
+                Quyền riêng tư &amp; dịch vụ trực tuyến
+              </h2>
+              <p class="panel-desc">
+                Minh bạch những gì được lưu trên máy và khi nào dữ liệu rời
+                trình duyệt.
+              </p>
+            </div>
+          </div>
+          <ul class="privacy-list">
+            <li>
+              <strong>Lưu trên máy:</strong> cài đặt, lịch sử tra từ gần đây
+              (tối đa 50 mục) và danh sách từ yêu thích chỉ nằm trong
+              <code>chrome.storage.local</code>, không gửi đi đâu.
+            </li>
+            <li>
+              <strong>Dịch câu:</strong> khi bôi đen để dịch, nội dung được gửi
+              tới các endpoint Google Translate không chính thức
+              (<code>translate.googleapis.com</code>,
+              <code>clients5.google.com</code>). Ngôn ngữ còn lại chỉ được dịch
+              khi bạn bấm chuyển VI/EN.
+            </li>
+            <li>
+              <strong>Phát âm:</strong> giọng đọc dùng Microsoft Edge TTS
+              (<code>speech.platform.bing.com</code>) hoặc giọng sẵn có của
+              trình duyệt.
+            </li>
+            <li>
+              <strong>Nét viết:</strong> dữ liệu Hanzi Writer được tải từ
+              <code>cdn.jsdelivr.net</code> khi xem hoạt ảnh nét.
+            </li>
+            <li>
+              <strong>Báo lỗi &amp; góp ý:</strong> nội dung báo lỗi hoặc phản
+              hồi được gửi qua Formspree (<code>formspree.io</code>) tới tác
+              giả.
+            </li>
+          </ul>
         </section>
       </main>
 

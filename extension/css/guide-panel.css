@@ -9,16 +9,16 @@
   max-height: calc(100vh - 120px);
   max-height: calc(100dvh - 120px);
   overflow-y: auto;
-  background: rgba(36, 39, 40, 0.96); /* Dark premium slate */
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #334155;
+  border: 1px solid rgba(226, 232, 240, 0.8);
   border-radius: 12px;
   padding: 18px 20px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 
               0 10px 10px -5px rgba(0, 0, 0, 0.2);
-  z-index: 2147483647;
+  z-index: 2147483646;
   opacity: 0;
   transform: translateX(-20px);
   transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
@@ -36,8 +36,8 @@
   font-size: 18px;
   font-weight: 700;
   margin: 0 0 12px 0;
-  color: #22c55e;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #15803d;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
   padding-bottom: 8px;
 }
 
@@ -47,7 +47,7 @@
   gap: 12px;
   font-size: 16px;
   line-height: 1.5;
-  color: #cbd5e1;
+  color: #475569;
 }
 
 .zh-guide-shortcut {
@@ -64,11 +64,11 @@
 .zh-guide-key {
   font-size: 13px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.2);
+  background: #f1f5f9;
   padding: 3px 7px;
   border-radius: 4px;
-  color: #ffffff;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+  color: #0f172a;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.18);
   line-height: 1.3;
 }
 
@@ -80,15 +80,41 @@
   line-height: 1.4;
 }
 
-/* Note: guide panel is always dark themed by design, but we can add overrides if parent has zh-theme-dark */
-.zh-theme-dark .zh-guide-shortcut span:last-child {
-  color: #94a3b8;
+.zh-guide-hint {
+  border-top-color: rgba(15, 23, 42, 0.1);
+  color: #64748b;
 }
 
-.zh-theme-dark .zh-guide-hint {
+/* Dark theme follows the selected extension theme */
+.zh-guide-panel.zh-theme-dark {
+  background: rgba(27, 27, 29, 0.96);
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.zh-guide-panel.zh-theme-dark .zh-guide-title {
+  color: #22c55e;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+.zh-guide-panel.zh-theme-dark .zh-guide-section { color: #cbd5e1; }
+.zh-guide-panel.zh-theme-dark .zh-guide-key {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-bottom-color: rgba(0, 0, 0, 0.3);
+}
+.zh-guide-panel.zh-theme-dark .zh-guide-hint {
   border-top-color: rgba(255, 255, 255, 0.1);
   color: #94a3b8;
 }
+.zh-guide-panel.zh-theme-dark .zh-guide-shortcut span:last-child { color: #94a3b8; }
+
+.zh-guide-panel.zh-size-small { width: min(286px, calc(100vw - 40px)); padding: 15px 17px; }
+.zh-guide-panel.zh-size-small .zh-guide-title { font-size: 16px; }
+.zh-guide-panel.zh-size-small .zh-guide-section { font-size: 14px; gap: 10px; }
+.zh-guide-panel.zh-size-small .zh-guide-key { font-size: 12px; }
+.zh-guide-panel.zh-size-large { width: min(350px, calc(100vw - 40px)); padding: 20px 22px; }
+.zh-guide-panel.zh-size-large .zh-guide-title { font-size: 20px; }
+.zh-guide-panel.zh-size-large .zh-guide-section { font-size: 18px; gap: 14px; }
+.zh-guide-panel.zh-size-large .zh-guide-key { font-size: 15px; }
 
 @media (max-width: 600px), (max-height: 600px) {
   .zh-guide-panel {

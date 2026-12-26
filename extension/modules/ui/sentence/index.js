@@ -27,7 +27,8 @@ function createSelectionIcon() {
   if (selectionIcon) return;
 
   selectionIcon = document.createElement("div");
-  selectionIcon.className = "zh-selection-icon zh-theme-" + (true ? getCfg().theme : 'light');
+  const iconCfg = getCfg();
+  selectionIcon.className = `zh-selection-icon zh-theme-${iconCfg.theme} zh-size-${iconCfg.fontSize}`;
   selectionIcon.title = "Dịch đoạn văn này";
   selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" style="pointer-events: none;">`;
   document.body.appendChild(selectionIcon);
@@ -54,7 +55,7 @@ function createSentencePopup() {
 function createSentenceModal() {
   if (sentenceModalOverlay) return;
   sentenceModalOverlay = document.createElement("div");
-  sentenceModalOverlay.className = "zh-report-overlay zh-theme-" + (true ? getCfg().theme : 'light');
+  sentenceModalOverlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
   sentenceModalOverlay.innerHTML = `
     <div class="zh-report-modal zh-sentence-report-modal" style="display: flex; flex-direction: column;">
       <div class="zh-report-header">
@@ -87,7 +88,7 @@ function handleMouseUpSelection(e) {
   if (typeof getCfg().active === 'undefined' || !getCfg().active || typeof getCfg().enableSelectionTranslate === 'undefined' || !getCfg().enableSelectionTranslate) return;
   
   // If clicked inside popup, ignore
-  if (e.target.closest(".zh-sentence-popup") || e.target.closest(".zh-selection-icon") || e.target.closest(".zh-report-overlay")) return;
+  if (e.target.closest(".zh-sentence-popup") || e.target.closest(".zh-selection-icon") || e.target.closest(".zh-report-overlay") || e.target.closest(".zh-hover-popup")) return;
 
   // Always hide stroke popup when clicking outside
   if (typeof VZ.ui.stroke.hide === "function") VZ.ui.stroke.hide();
@@ -96,7 +97,7 @@ function handleMouseUpSelection(e) {
   const text = selection.toString().trim();
 
   // If text is valid Chinese (at least 1 Chinese character) and reasonable length
-  if (text.length > 0 && /[\u3007\u4e00-\u9fa5]/.test(text) && text.length <= 1000) {
+  if (text.length > 0 && Array.from(text).some((ch) => VZ.utils.text.isHan(ch)) && text.length <= 1000) {
     currentSelection = text;
     currentRange = selection.getRangeAt(0);
     
@@ -177,13 +178,13 @@ async function openSentencePopup() {
   if (isLongText) {
     createSentenceModal();
     if (sentencePopup) sentencePopup.classList.remove("zh-visible");
-    sentenceModalOverlay.className = "zh-report-overlay zh-theme-" + (true ? getCfg().theme : 'light');
+    sentenceModalOverlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     const contentDiv = sentenceModalOverlay.querySelector("#zh-sentence-modal-content");
     contentDiv.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
     sentenceModalOverlay.classList.add("zh-visible");
   } else {
     createSentencePopup();
-    sentencePopup.className = "zh-sentence-popup zh-theme-" + (true ? getCfg().theme : 'light');
+    sentencePopup.className = `zh-sentence-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     sentencePopup.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
     const rect = selectionRange.getBoundingClientRect();
     let leftPos = rect.left + window.scrollX;
@@ -197,9 +198,8 @@ async function openSentencePopup() {
   
   try {
     const primaryLang = sentenceTargetLang;
-    const backupLang = primaryLang === 'vi' ? 'en' : 'vi';
     
-    // Reset cache
+    // Reset cache; the other language is fetched lazily only when requested.
     cachedTranslations = { vi: null, en: null, pinyin: null };
     
     const primaryResult = await VZ.services.translator.translateSentence(selectionText, primaryLang);
@@ -207,52 +207,29 @@ async function openSentencePopup() {
 
     cachedTranslations[primaryLang] = primaryResult.translation;
     cachedTranslations.pinyin = primaryResult.pinyin;
-    const { pinyin } = primaryResult;
+    const pinyin = primaryResult.pinyin;
     
-    setTimeout(async () => {
-      if (requestId !== translationRequestId) return;
-
-      try {
-        const backupResult = await VZ.services.translator.translateSentence(selectionText, backupLang);
-        if (requestId !== translationRequestId) return;
-
-        cachedTranslations[backupLang] = backupResult.translation;
-        
-        if (sentenceTargetLang === backupLang) {
-          const container = isLongText ? sentenceModalOverlay : sentencePopup;
-          const transText = container.querySelector('#zh-trans-text');
-          const transCopy = container.querySelector('#zh-trans-copy');
-          if (transText && transCopy) {
-             transText.innerText = backupResult.translation;
-             transCopy.setAttribute('data-copy', backupResult.translation);
-          }
-        }
-      } catch (err) {
-        console.error("Backup translation failed:", err);
-      }
-    }, 800);
-    
-    const charSpans = selectionText.split('').map(char => {
-      if (/[\u3007\u4e00-\u9fa5]/.test(char)) {
+    const charSpans = Array.from(selectionText).map(char => {
+      if (VZ.utils.text.isHan(char)) {
         return `<span class="${isLongText ? '' : 'zh-sentence-char'}" style="${isLongText ? '' : 'cursor: pointer;'}">${char}</span>`;
       }
       return `<span>${char}</span>`;
     }).join('');
     
     const copyIconUrl = chrome.runtime.getURL('icons/copy.svg');
-    const isDark = true && getCfg().theme === 'dark';
-    const boxBg = isDark ? '#242728' : '#f8fafc';
-    const boxBorder = isDark ? '#333333' : '#e2e8f0';
+    const isDark = getCfg().theme === 'dark';
+    const boxBg = isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc';
+    const boxBorder = isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0';
     const titleColor = isDark ? '#a1a1aa' : '#64748b';
     const textColor = isDark ? '#f4f4f5' : '#0f172a';
     const textMuted = isDark ? '#d4d4d8' : '#334155';
-    
+
     const copyBtnStyle = `background: none; border: none; cursor: pointer; padding: 4px; opacity: 1; transition: transform 0.2s; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-left: 4px;`;
-    const headerStyle = `display: flex; justify-content: flex-start; align-items: center; margin-bottom: 6px; font-size: 13px; color: ${titleColor}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; padding: 0 4px; gap: 12px; min-height: 28px;`;
+    const headerStyle = `display: flex; justify-content: flex-start; align-items: center; margin-bottom: 6px; color: ${titleColor}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; padding: 0 4px; gap: 12px; min-height: 28px;`;
     const boxWrapperStyle = `margin-bottom: 10px; display: flex; flex-direction: column;`;
     const boxContentStyle = `border: 1px solid ${boxBorder}; border-radius: 8px; padding: 8px; background: ${boxBg}; box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);`;
     const boxScrollStyle = isLongText ? `flex: 1; min-height: 0; overflow-y: auto;` : `max-height: 180px; overflow-y: auto;`;
-    
+
     const actualFont = typeof getCfg().fontFamily !== 'undefined' ? getCfg().fontFamily : 'system';
     const fontStyles = {
       "system": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'VZ Hanzi Ext', 'VZ Hanzi Rare', Arial, sans-serif",
@@ -265,10 +242,10 @@ async function openSentencePopup() {
       const isPinyinVisible = isLongText ? sentenceShowPinyin : true;
       return `
       <div class="zh-box-wrapper" id="zh-box-hanzi" style="${boxWrapperStyle} ${isLongText ? 'flex: 1; min-height: 0;' : ''}">
-        <div style="${headerStyle}">
+        <div class="zh-box-header" style="${headerStyle}">
           <span>Hán tự</span>
           <div class="zh-audio-slot${isLongText ? ' zh-audio-slot-long' : ''}">
-            <button class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; font-size: 12px; transition: all 0.2s ease;">
+            <button class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" style="display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; transition: all 0.2s ease;">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg> Phát âm
             </button>
             ${isLongText ? `
@@ -291,8 +268,8 @@ async function openSentencePopup() {
             ` : ''}
           </div>
           <button class="zh-copy-btn" data-copy="${selectionText.replace(/"/g, '&quot;')}" style="${copyBtnStyle} margin-left: auto;">
-            <span class="zh-copy-text" style="font-size: 13px; margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
-            <span class="zh-copy-feedback" style="display: none; font-size: 13px; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
+            <span class="zh-copy-text" style="margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
+            <span class="zh-copy-feedback" style="display: none; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
             <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
           </button>
         </div>
@@ -302,7 +279,7 @@ async function openSentencePopup() {
       </div>
       
       <div class="zh-box-wrapper" id="zh-box-pinyin" style="${boxWrapperStyle} transition: flex 0.3s cubic-bezier(0.4, 0, 0.2, 1) ${isPinyinVisible ? '0s' : '0.3s'}, min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) ${isPinyinVisible ? '0s' : '0.3s'}; ${isLongText && isPinyinVisible ? 'flex: 1 1 0%; min-height: 0px;' : 'flex: 0 0 44px; min-height: 44px;'}">
-        <div style="${headerStyle}">
+        <div class="zh-box-header" style="${headerStyle}">
           <span>Pinyin</span>
           ${isLongText ? `
           <div id="zhPinyinToggle" style="width: 36px; height: 20px; background: ${isPinyinVisible ? '#3b82f6' : (isDark ? '#4b5563' : '#cbd5e1')}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);">
@@ -310,8 +287,8 @@ async function openSentencePopup() {
           </div>
           ` : ''}
           <button class="zh-copy-btn" data-copy="${pinyin ? pinyin.replace(/"/g, '&quot;') : ''}" style="${copyBtnStyle} margin-left: auto;">
-            <span class="zh-copy-text" style="font-size: 13px; margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
-            <span class="zh-copy-feedback" style="display: none; font-size: 13px; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
+            <span class="zh-copy-text" style="margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
+            <span class="zh-copy-feedback" style="display: none; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
             <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
           </button>
         </div>
@@ -322,15 +299,15 @@ async function openSentencePopup() {
       </div>
       
       <div class="zh-box-wrapper" id="zh-box-trans" style="${boxWrapperStyle} ${isLongText ? 'flex: 1; min-height: 0;' : ''} margin-bottom: 0;">
-        <div style="${headerStyle}">
+        <div class="zh-box-header" style="${headerStyle}">
           <span>Dịch nghĩa</span>
           <div class="zh-lang-toggle" style="display: flex; background: ${isDark ? '#111' : '#e2e8f0'}; border-radius: 4px; padding: 2px; cursor: pointer; margin-left: 12px;">
-            <span class="zh-lang-btn" data-lang="vi" style="padding: 2px 8px; border-radius: 2px; font-size: 11px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}">VI</span>
-            <span class="zh-lang-btn" data-lang="en" style="padding: 2px 8px; border-radius: 2px; font-size: 11px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}">EN</span>
+            <span class="zh-lang-btn" data-lang="vi" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}">VI</span>
+            <span class="zh-lang-btn" data-lang="en" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}">EN</span>
           </div>
           <button class="zh-copy-btn" id="zh-trans-copy" data-copy="${(cachedTranslations[sentenceTargetLang] || 'Đang dịch...').replace(/"/g, '&quot;')}" style="${copyBtnStyle} margin-left: auto;">
-            <span class="zh-copy-text" style="font-size: 13px; margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
-            <span class="zh-copy-feedback" style="display: none; font-size: 13px; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
+            <span class="zh-copy-text" style="margin-right: 4px; color: ${titleColor}; font-weight: 500; text-transform: none; letter-spacing: 0;">Sao chép</span>
+            <span class="zh-copy-feedback" style="display: none; margin-right: 4px; color: ${isDark ? '#4ade80' : '#16a34a'}; font-weight: 500; text-transform: none; letter-spacing: 0;">Đã sao chép!</span>
             <img src="${copyIconUrl}" width="16" height="16" style="${isDark ? 'filter: invert(1) brightness(2);' : ''}">
           </button>
         </div>
@@ -484,8 +461,8 @@ async function openSentencePopup() {
         const transCopy = container.querySelector('#zh-trans-copy');
         
         if (viBtn && enBtn && transText && transCopy) {
-          viBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; font-size: 11px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}`;
-          enBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; font-size: 11px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}`;
+          viBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}`;
+          enBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: ${isDark ? '#3b82f6' : '#fff'}; color: ${isDark ? '#fff' : '#0f172a'}; box-shadow: 0 1px 2px rgba(0,0,0,0.1);` : `color: ${titleColor};`}`;
           
           const trans = cachedTranslations[sentenceTargetLang] || 'Đang dịch...';
           transText.innerText = trans;
@@ -496,11 +473,40 @@ async function openSentencePopup() {
       container.querySelectorAll('.zh-lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const lang = btn.getAttribute('data-lang');
-          if (sentenceTargetLang !== lang) {
-            sentenceTargetLang = lang;
-            chrome.storage.local.set({ sentenceTargetLang });
+          if (sentenceTargetLang === lang) return;
+
+          sentenceTargetLang = lang;
+          chrome.storage.local.set({ sentenceTargetLang });
+
+          if (cachedTranslations[lang] != null) {
             updateTransUI();
+            return;
           }
+
+          // Fetch the alternate language on demand instead of firing both
+          // VI and EN translations for every selection up front.
+          updateTransUI(); // shows "Đang dịch..."
+          const currentRequestId = requestId;
+          VZ.services.translator.translateSentence(selectionText, lang)
+            .then((result) => {
+              if (currentRequestId !== requestId || sentenceTargetLang !== lang) return;
+              cachedTranslations[lang] = result.translation;
+              const textEl = container.querySelector('#zh-trans-text');
+              const copyEl = container.querySelector('#zh-trans-copy');
+              if (textEl) textEl.innerText = result.translation;
+              if (copyEl) copyEl.setAttribute('data-copy', result.translation);
+            })
+            .catch((err) => {
+              console.error("Translation failed for language:", lang, err);
+              if (currentRequestId !== requestId || sentenceTargetLang !== lang) return;
+              const message = "Không thể dịch. Vui lòng thử lại.";
+              cachedTranslations[lang] = message;
+              const textEl = container.querySelector('#zh-trans-text');
+              const copyEl = container.querySelector('#zh-trans-copy');
+              if (textEl) textEl.innerText = message;
+              if (copyEl) copyEl.setAttribute('data-copy', message);
+              updateTransUI();
+            });
         });
       });
       
@@ -631,6 +637,23 @@ async function openSentencePopup() {
     showTranslationError(isLongText);
   }
 }
+
+  window.VZ.config.subscribe((cfg, changedKeys) => {
+    if (!changedKeys.includes("appearance")) return;
+    if (selectionIcon) {
+      const visible = selectionIcon.classList.contains("zh-visible");
+      selectionIcon.className = `zh-selection-icon zh-theme-${cfg.theme} zh-size-${cfg.fontSize}`;
+      if (visible) selectionIcon.classList.add("zh-visible");
+    }
+    if (sentencePopup && sentencePopup.classList.contains("zh-visible")) {
+      sentencePopup.classList.remove("zh-theme-light", "zh-theme-dark");
+      sentencePopup.classList.add(`zh-theme-${cfg.theme}`, `zh-size-${cfg.fontSize}`);
+    }
+    if (sentenceModalOverlay && sentenceModalOverlay.classList.contains("zh-visible")) {
+      sentenceModalOverlay.classList.remove("zh-theme-light", "zh-theme-dark");
+      sentenceModalOverlay.classList.add(`zh-theme-${cfg.theme}`, `zh-size-${cfg.fontSize}`);
+    }
+  });
 
   return {
     handleMouseUpSelection,

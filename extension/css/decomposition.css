@@ -25,7 +25,7 @@
   backdrop-filter: blur(12px);
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
   border-left: 1px solid rgba(226, 232, 240, 0.8);
-  z-index: 2147483647;
+  z-index: 2147483646;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: none;
   flex-direction: column;
@@ -679,7 +679,7 @@
 }
 .zh-theme-dark .zh-decomp-stroke-container {
   background: #1b1b1d;
-  border-color: #333333;
+  border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5) !important;
 }
 

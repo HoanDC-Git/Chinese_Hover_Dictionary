@@ -31,9 +31,10 @@ function createUIElements() {
       }
     });
 
-    // Start hide timer when mouse leaves popup
+    // Start hide timer when mouse leaves popup, unless the user is selecting
+    // text inside it (the card must stay open for copy/selection).
     popupElement.addEventListener("mouseleave", () => {
-      if (!hideTimer) {
+      if (!hideTimer && !isSelectionInsidePopup()) {
         hideTimer = setTimeout(hidePopup, 150); // 150ms delay
       }
     });
@@ -50,7 +51,10 @@ function createUIElements() {
       const reportBtn = e.target.closest(".zh-hover-report-btn");
       if (reportBtn) {
         const word = reportBtn.getAttribute("data-word");
-        if (word) showReportModal(word);
+        if (word) {
+          hidePopup();
+          showReportModal(word);
+        }
         return;
       }
     });
@@ -101,43 +105,79 @@ function updatePopupClasses() {
 
 // Render lookup matches inside popup
 function renderPopup(matches, definitions, originalMatches = {}) {
+  const cfg = getCfg();
+  const speakKeys = [cfg.keys.speak1, cfg.keys.speak2, cfg.keys.speak3, cfg.keys.speak4];
   let html = "";
-  let matchIndex = 0;
+  let wordIndex = 0;
 
   for (const word of matches) {
     const wordDefs = definitions[word];
-    if (!wordDefs) continue;
+    if (!wordDefs || !wordDefs.length) continue;
 
     const displayWord = originalMatches[word] || word;
+    const displayChars = Array.from(displayWord);
+    const simpChars = Array.from(word);
+    const speakKeyHint = wordIndex < speakKeys.length && speakKeys[wordIndex]
+      ? String(speakKeys[wordIndex]).toUpperCase()
+      : "";
 
+    let defsHtml = "";
+    let lastPinyin = null;
     for (const def of wordDefs) {
-      const [pinyin, pos, meaning_vi, meaning_en, hsk_level] = def;
-      const formattedPinyin = VZ.utils.text.formatPinyin(pinyin);
-
-      // Determine HSK level class
-      const hskClass = hsk_level
-        ? `zh-hsk-${hsk_level.toLowerCase().replace(/\s+/g, "")}`
+      const [pinyin, pos, meaning_vi, meaning_en, rawHsk] = def;
+      const formattedPinyin = VZ.utils.text.formatPinyin(pinyin || "");
+      const hskLevel = VZ.utils.text.normalizeHskLevel(rawHsk);
+      const hskClass = hskLevel
+        ? `zh-hsk-${hskLevel.toLowerCase().replace(/\s+/g, "")}`
         : "";
 
-      let speakKeyHint = "";
-      if (matchIndex === 0) speakKeyHint = getCfg().keys.speak1.toUpperCase();
-      else if (matchIndex === 1) speakKeyHint = getCfg().keys.speak2.toUpperCase();
-      else if (matchIndex === 2) speakKeyHint = getCfg().keys.speak3.toUpperCase();
-      else if (matchIndex === 3) speakKeyHint = getCfg().keys.speak4.toUpperCase();
+      const showPinyin = formattedPinyin !== lastPinyin;
+      lastPinyin = formattedPinyin;
 
-      html += `
-        <div class="zh-hover-item">
-          <div class="zh-hover-header">
-            <div class="zh-hover-header-top">
-              <span class="zh-hover-word">${displayWord
-                .split("")
-                .map(
-                  (char, i) =>
-                    `<span class="zh-char${char === "仓" ? " zh-broken-char" : ""}" data-char="${char}" data-sim-char="${word[i] || char}">${char}</span>`,
-                )
-                .join("")}</span>
+      defsHtml += `
+        <div class="zh-hover-def zh-hover-meanings">
+          <div class="zh-hover-header-bottom">
+            ${showPinyin ? `<span class="zh-hover-pinyin">${formattedPinyin}</span>` : ""}
+            ${pos ? `<span class="zh-hover-pos">${pos}</span>` : ""}
+            ${hskLevel ? `<span class="zh-hover-hsk ${hskClass}">HSK ${hskLevel}</span>` : ""}
+          </div>
+          ${
+            meaning_vi
+              ? `
+            <div class="zh-hover-meaning-row">
+              <span class="zh-hover-lang-label">vi</span>
+              <span class="zh-hover-meaning-text">${meaning_vi}</span>
+            </div>
+          `
+              : ""
+          }
+          ${
+            meaning_en
+              ? `
+            <div class="zh-hover-meaning-row">
+              <span class="zh-hover-lang-label">en</span>
+              <span class="zh-hover-meaning-text">${meaning_en}</span>
+            </div>
+          `
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="zh-hover-item">
+        <div class="zh-hover-header">
+          <div class="zh-hover-header-top">
+            <span class="zh-hover-word">${displayChars
+              .map(
+                (char, i) =>
+                  `<span class="zh-char${char === "仓" ? " zh-broken-char" : ""}" data-char="${char}" data-sim-char="${simpChars[i] || char}">${char}</span>`,
+              )
+              .join("")}</span>
+            <div class="zh-hover-actions">
               ${
-                getCfg().enableQuickActions
+                cfg.enableQuickActions
                   ? `
               <button class="zh-hover-speaker" data-word="${displayWord}" title="Phát âm${speakKeyHint ? ` (Phím tắt: ${speakKeyHint})` : ""}">
                 <svg viewBox="0 0 24 24"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
@@ -146,42 +186,16 @@ function renderPopup(matches, definitions, originalMatches = {}) {
               `
                   : ""
               }
+              <button class="zh-hover-report-btn" data-word="${word}" title="Báo lỗi từ này">
+                <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"/></svg>
+              </button>
             </div>
-            <div class="zh-hover-header-bottom">
-              <span class="zh-hover-pinyin">${formattedPinyin}</span>
-              ${pos ? `<span class="zh-hover-pos">${pos}</span>` : ""}
-              ${hsk_level ? `<span class="zh-hover-hsk ${hskClass}">HSK ${hsk_level}</span>` : ""}
-            </div>
-          </div>
-          <div class="zh-hover-meanings" style="position: relative; padding-right: 28px;">
-            <button class="zh-hover-report-btn" style="position: absolute; top: 0; right: 0; margin: 0;" data-word="${word}" title="Báo lỗi từ này">
-              <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"/></svg>
-            </button>
-            ${
-              meaning_vi
-                ? `
-              <div class="zh-hover-meaning-row">
-                <span class="zh-hover-lang-label">vi</span>
-                <span class="zh-hover-meaning-text">${meaning_vi}</span>
-              </div>
-            `
-                : ""
-            }
-            ${
-              meaning_en
-                ? `
-              <div class="zh-hover-meaning-row">
-                <span class="zh-hover-lang-label">en</span>
-                <span class="zh-hover-meaning-text">${meaning_en}</span>
-              </div>
-            `
-                : ""
-            }
           </div>
         </div>
-      `;
-    }
-    matchIndex++;
+        ${defsHtml}
+      </div>
+    `;
+    wordIndex++;
   }
 
   popupElement.innerHTML = html;
@@ -305,11 +319,37 @@ function showToast(text) {
   }, 1500);
 }
 
+// True while the user has a non-collapsed selection wholly inside the card.
+// Page selections are intentionally excluded so they still close the card.
+function isSelectionInsidePopup(selection = window.getSelection()) {
+  if (
+    !popupElement ||
+    !popupElement.classList.contains("zh-visible") ||
+    !selection ||
+    selection.isCollapsed ||
+    selection.rangeCount === 0
+  ) {
+    return false;
+  }
+  const { anchorNode, focusNode } = selection;
+  return !!(
+    anchorNode &&
+    focusNode &&
+    popupElement.contains(anchorNode) &&
+    popupElement.contains(focusNode)
+  );
+}
+
 // Helper to start the delay timer to hide the popup
 function startHideTimer(x, y) {
+  if (isSelectionInsidePopup()) {
+    clearHideTimer();
+    return;
+  }
   if (!hideTimer) {
     hideTimer = setTimeout(() => {
       hideTimer = null;
+      if (isSelectionInsidePopup()) return;
       // Double check if mouse didn't enter the popup during the delay
       const elementUnderMouse = document.elementFromPoint(x, y);
       if (popupElement && popupElement.contains(elementUnderMouse)) {
@@ -324,16 +364,22 @@ function startHideTimer(x, y) {
 function updatePopupPosition(targetX, targetY) {
   if (!popupElement) return;
 
+  // Clear any height constraint left over from a previous small-viewport placement.
+  // The size classes in common.css set max-height with !important, so the
+  // dynamic cap must be applied with priority too.
+  popupElement.style.removeProperty("max-height");
+  popupElement.style.removeProperty("max-width");
+
   // Temporarily show popup to compute width/height
   popupElement.style.visibility = "hidden";
   popupElement.style.display = "flex";
   popupElement.classList.add("zh-visible");
 
-  const popupWidth = popupElement.offsetWidth || 300;
-  const popupHeight = popupElement.offsetHeight || 150;
-
-  popupElement.style.display = "";
-  popupElement.style.visibility = "";
+  const measure = () => ({
+    width: popupElement.offsetWidth || 300,
+    height: popupElement.offsetHeight || 150
+  });
+  let { width: popupWidth, height: popupHeight } = measure();
 
   let left, top;
 
@@ -346,13 +392,41 @@ function updatePopupPosition(targetX, targetY) {
     const charRight = rect.right;
 
     const offset = 4; // Giữ nguyên khoảng cách cũ là 4px
+    // Match the 10px viewport clamp below so the available height never gets
+    // clipped back and the 4px gap to the character is preserved exactly.
+    const verticalEdge = 10;
 
     // Check if popup fits below character bottom in the viewport
     const viewportBottom = window.innerHeight;
-    const fitBelow = charBottom + offset + popupHeight <= viewportBottom - 10;
+    const availableBelow = Math.max(0, viewportBottom - charBottom - offset - verticalEdge);
+    const availableAbove = Math.max(0, charTop - offset - verticalEdge);
+    let placement = "";
     let tailClass = "";
 
-    if (fitBelow) {
+    if (popupHeight <= availableBelow) {
+      placement = "below";
+    } else if (popupHeight <= availableAbove) {
+      placement = "above";
+    } else {
+      // Neither side fits fully (small viewport / tall popup). Shrink the
+      // popup on the roomier side instead of clamping it on top of the
+      // hovered character, so the character stays visible and readable.
+      const placeBelow = availableBelow >= availableAbove;
+      const available = placeBelow ? availableBelow : availableAbove;
+      if (available >= 80) {
+        popupElement.style.setProperty(
+          "max-height",
+          `${Math.floor(available)}px`,
+          "important",
+        );
+        popupHeight = measure().height;
+        placement = placeBelow ? "below" : "above";
+      } else {
+        placement = placeBelow ? "below" : "above";
+      }
+    }
+
+    if (placement === "below") {
       // Normal: Top edge of popup is slightly below bottom edge of character
       top = charBottom + offset;
       tailClass = "zh-tail-top-";
@@ -396,31 +470,23 @@ function updatePopupPosition(targetX, targetY) {
 
   // Prevent popup from extending beyond viewport left/right edges
   const minLeft = 10;
-  const maxLeft = window.innerWidth - popupWidth - 10;
+  const maxLeft = Math.max(minLeft, window.innerWidth - popupWidth - 10);
 
   if (left < minLeft) left = minLeft;
   if (left > maxLeft) left = maxLeft;
 
   // Prevent popup from extending beyond viewport top/bottom edges
   const minTop = 10;
-  const maxTop = window.innerHeight - popupHeight - 10;
+  const maxTop = Math.max(minTop, window.innerHeight - popupHeight - 10);
 
   if (top < minTop) top = minTop;
   if (top > maxTop) top = maxTop;
 
+  popupElement.style.display = "";
+  popupElement.style.visibility = "";
   popupElement.style.left = `${left}px`;
   popupElement.style.top = `${top}px`;
   popupElement.classList.add("zh-visible");
-
-  // Remove focus from input elements to remove typing caret when popup appears
-  if (
-    document.activeElement &&
-    (document.activeElement.tagName === "INPUT" ||
-      document.activeElement.tagName === "TEXTAREA" ||
-      document.activeElement.isContentEditable)
-  ) {
-    document.activeElement.blur();
-  }
 }
 
   function clearHideTimer() {
@@ -440,6 +506,7 @@ function updatePopupPosition(targetX, targetY) {
     showToast,
     startHideTimer,
     clearHideTimer,
+    isSelectionInside: isSelectionInsidePopup,
     updatePopupPosition,
     get popupElement() { return popupElement; },
     get currentLongestMatch() { return currentLongestMatch; },

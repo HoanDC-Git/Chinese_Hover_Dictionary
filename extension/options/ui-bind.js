@@ -1,14 +1,37 @@
 // Show status toast notification
 let toastTimer = null;
-function showToast() {
+function showToast(message, isError = false) {
   const toast = document.getElementById("toast");
-  if (toast) {
-    toast.classList.add("visible");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("visible");
-    }, 1500);
-  }
+  if (!toast) return;
+  toast.textContent = message || "Đã lưu cài đặt!";
+  toast.classList.toggle("toast-error", !!isError);
+  toast.classList.add("visible");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("visible");
+  }, isError ? 3000 : 1600);
+}
+
+const KEY_LABELS = {
+  keyUp: "Di chuyển lên",
+  keyDown: "Di chuyển xuống",
+  keyLeft: "Di chuyển sang trái",
+  keyRight: "Di chuyển sang phải",
+  keyCopy: "Sao chép chữ Hán",
+  keySpeak1: "Thẻ 1",
+  keySpeak2: "Thẻ 2",
+  keySpeak3: "Thẻ 3",
+  keySpeak4: "Thẻ 4",
+  keyToggleActive: "Bật / tắt tiện ích",
+};
+
+function updateGuideKeys(data) {
+  document.querySelectorAll("[data-guide-key]").forEach((kbd) => {
+    const keyName = kbd.getAttribute("data-guide-key");
+    const value =
+      (data && data[keyName]) || DEFAULT_SETTINGS[keyName] || "";
+    if (value) kbd.textContent = formatKeyDisplay(value);
+  });
 }
 
 // Format the modifier key display text
@@ -146,11 +169,30 @@ function bindEvents() {
         ["arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key);
 
       if (isValidKey) {
+        const stored = await chrome.storage.local.get(keys);
+        const current = { ...DEFAULT_SETTINGS };
+        keys.forEach((keyName) => {
+          if (stored[keyName]) current[keyName] = stored[keyName];
+        });
+
+        const conflict = keys.find(
+          (other) => other !== k && current[other] === key,
+        );
+        if (conflict) {
+          showToast(
+            `Phím ${formatKeyDisplay(key)} đã được dùng cho "${KEY_LABELS[conflict] || conflict}". Hãy chọn phím khác.`,
+            true,
+          );
+          input.blur();
+          return;
+        }
+
         const update = {};
         update[k] = key;
         await chrome.storage.local.set(update);
 
         input.value = formatKeyDisplay(key);
+        updateGuideKeys({ ...current, [k]: key });
         input.blur();
         showToast();
       }
@@ -190,13 +232,14 @@ function bindEvents() {
       // If still "...", user blurred without pressing Alt, so treat it as single key mode
       if (toggleActiveModInput.value === "...") {
         await chrome.storage.local.set({ toggleActiveModifier: "none" });
-        toggleActiveModInput.value = "...";
+        toggleActiveModInput.value = "KHÔNG";
         showToast();
       } else {
         const data = await chrome.storage.local.get("toggleActiveModifier");
         const value =
           data["toggleActiveModifier"] || DEFAULT_SETTINGS.toggleActiveModifier;
-        toggleActiveModInput.value = value === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : "...";
+        toggleActiveModInput.value =
+          value === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : "KHÔNG";
       }
     });
   }
@@ -214,20 +257,36 @@ function bindEvents() {
     }
   });
 
-  // Bind Restore Defaults button event
+  // Bind Restore Defaults button event (two-step, no blocking confirm dialog)
   const btnRestore = document.getElementById("btnRestore");
   if (btnRestore) {
+    const restoreOriginalHtml = btnRestore.innerHTML;
+    let restoreArmed = false;
+    let restoreTimer = null;
+
+    const resetRestoreButton = () => {
+      restoreArmed = false;
+      if (restoreTimer) clearTimeout(restoreTimer);
+      restoreTimer = null;
+      btnRestore.classList.remove("confirming");
+      btnRestore.innerHTML = restoreOriginalHtml;
+    };
+
     btnRestore.addEventListener("click", async () => {
-      if (
-        confirm(
-          "Bạn có chắc chắn muốn khôi phục tất cả cài đặt về mặc định không?",
-        )
-      ) {
-        await chrome.storage.local.clear();
-        await chrome.storage.local.set(DEFAULT_SETTINGS);
-        await loadSettings();
-        showToast();
+      if (!restoreArmed) {
+        restoreArmed = true;
+        btnRestore.classList.add("confirming");
+        btnRestore.textContent = "Nhấn lần nữa để khôi phục cài đặt";
+        restoreTimer = setTimeout(resetRestoreButton, 4000);
+        return;
       }
+
+      resetRestoreButton();
+      // Reset real setting keys, keep local lookup history and favorites.
+      await chrome.storage.local.set(DEFAULT_SETTINGS);
+      await chrome.storage.local.remove(["keySpeak", "keyStroke"]);
+      await loadSettings();
+      showToast("Đã khôi phục cài đặt mặc định");
     });
   }
 
@@ -292,7 +351,14 @@ function bindEvents() {
     card.classList.add("selected");
     card.setAttribute("aria-pressed", "true");
     const selectedTheme = card.getAttribute("data-theme");
-    chrome.storage.local.set({ theme: selectedTheme }, showToast);
+    const normalizedTheme = selectedTheme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = normalizedTheme;
+    try {
+      localStorage.setItem("vz-options-theme", normalizedTheme);
+    } catch (err) {
+      /* ignore */
+    }
+    chrome.storage.local.set({ theme: normalizedTheme }, () => showToast());
   };
 
   themeCards.forEach((card) => {

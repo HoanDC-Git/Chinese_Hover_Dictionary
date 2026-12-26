@@ -19,8 +19,12 @@ const DEFAULT_SETTINGS = {
   fontSize: "medium",
   theme: "light",
   toggleActiveModifier: "alt",
-  strokeSpeed: "0.5",
+  strokeModifier: "alt",
+  strokeSpeed: "1",
   memoryMode: "db",
+  showDecompStroke: true,
+  showPinyinInSentence: false,
+  sentenceTargetLang: "vi",
 };
 
 const keys = [

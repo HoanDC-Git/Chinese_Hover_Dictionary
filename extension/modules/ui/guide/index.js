@@ -10,9 +10,17 @@ window.VZ.ui.guide = (function() {
   function show() { showGuidePanel(); }
   function hide() { hideGuidePanel(); }
   function renderContent() { renderGuidePanelContent(); }
+function syncGuideClasses() {
+  if (!guideElement) return;
+  const visible = guideElement.classList.contains("zh-visible");
+  guideElement.className = `zh-guide-panel zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+  if (visible) guideElement.classList.add("zh-visible");
+}
+
 // Render the guide panel content dynamically using the current getCfg().active key bindings
 function renderGuidePanelContent() {
   if (!guideElement) return;
+  syncGuideClasses();
 
   const upKey = getCfg().keys.up.toUpperCase();
   const downKey = getCfg().keys.down.toUpperCase();
@@ -23,10 +31,11 @@ function renderGuidePanelContent() {
   const speak2 = getCfg().keys.speak2.toUpperCase();
   const speak3 = getCfg().keys.speak3.toUpperCase();
   const speak4 = getCfg().keys.speak4.toUpperCase();
+  const isMac = navigator.userAgent.toLowerCase().includes("mac");
   const toggleActiveKey = getCfg().keys.toggleActive.toUpperCase();
   const toggleActiveText =
     getCfg().toggleActiveModifier === "alt"
-      ? `ALT + ${toggleActiveKey}`
+      ? `${isMac ? "OPTION ⌥" : "ALT"} + ${toggleActiveKey}`
       : toggleActiveKey;
 
   let nudgeHtml = "";
@@ -65,7 +74,6 @@ function renderGuidePanelContent() {
       </div>
     `;
   }
-  const isMac = navigator.userAgent.toLowerCase().includes("mac");
   const optionsKeyText = isMac ? "Option ⌥ + W" : "Alt + W";
 
   guideElement.innerHTML = `
@@ -99,7 +107,7 @@ function renderGuidePanelContent() {
 function createGuidePanel() {
   if (!guideElement) {
     guideElement = document.createElement("div");
-    guideElement.className = "zh-guide-panel";
+    guideElement.className = `zh-guide-panel zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     document.body.appendChild(guideElement);
 
     // Keep guide open on hover

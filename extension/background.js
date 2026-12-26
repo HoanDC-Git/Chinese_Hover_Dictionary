@@ -99,7 +99,7 @@ function findDictionaryMatches(dict, text, originalText) {
   const results = {};
   const originalMatches = {};
 
-  for (let len = text.length; len >= 1; len--) {
+  for (let len = Math.min(text.length, 22); len >= 1; len--) {
     const candidate = text.substring(0, len);
     if (dict[candidate]) {
       matches.push(candidate);
@@ -548,14 +548,21 @@ const INSTALL_DEFAULTS = {
   keyLeft: "a",
   keyRight: "d",
   keyCopy: "c",
-  keySpeak: "v",
-  keyStroke: "z",
+  keySpeak1: "1",
+  keySpeak2: "2",
+  keySpeak3: "3",
+  keySpeak4: "4",
   keyToggleActive: "q",
   fontFamily: "system",
   fontSize: "medium",
   theme: "light",
   strokeModifier: "alt",
-  toggleActiveModifier: "alt"
+  strokeSpeed: "1",
+  toggleActiveModifier: "alt",
+  memoryMode: "db",
+  showDecompStroke: true,
+  showPinyinInSentence: false,
+  sentenceTargetLang: "vi"
 };
 
 // Initialize state on installation and add any newly introduced defaults on
@@ -569,6 +576,8 @@ chrome.runtime.onInstalled.addListener(async () => {
   if (Object.keys(missing).length > 0) {
     await chrome.storage.local.set(missing);
   }
+  // Remove legacy unused keys from older installations.
+  await chrome.storage.local.remove(["keySpeak", "keyStroke"]);
 
   const { active } = await chrome.storage.local.get("active");
   updateUI(active !== false);
@@ -596,6 +605,11 @@ chrome.storage.onChanged.addListener((changes) => {
     } else if (mode === "ram") {
       loadDictionary();
     }
+  }
+  if (changes.searchHistory) {
+    historyCache = Array.isArray(changes.searchHistory.newValue)
+      ? changes.searchHistory.newValue
+      : [];
   }
 });
 
@@ -662,6 +676,204 @@ async function sendMessageToOffscreen(message) {
     }
   }
   throw new Error("Failed to communicate with offscreen document after multiple attempts.");
+}
+
+// ---------- Lookup history, dictionary search and word details ----------
+let historyCache = null;
+let historyLastWord = "";
+
+async function recordHistory(word) {
+  if (!word || typeof word !== "string") return;
+  if (word === historyLastWord) return;
+  historyLastWord = word;
+  try {
+    if (!historyCache) {
+      const data = await chrome.storage.local.get("searchHistory");
+      historyCache = Array.isArray(data.searchHistory) ? data.searchHistory : [];
+    }
+    historyCache = [word, ...historyCache.filter((w) => w !== word)].slice(0, 50);
+    await chrome.storage.local.set({ searchHistory: historyCache });
+  } catch (err) {
+    console.warn("Could not save lookup history:", err);
+  }
+}
+
+function stripPinyinForSearch(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[üǖǘǚǜ]/g, "v")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[1-5]/g, "")
+    .replace(/[^a-z]/g, "");
+}
+
+function searchDictObject(dict, simpQuery, isPinyinQuery, limit) {
+  const results = [];
+  if (!dict) return results;
+
+  if (!isPinyinQuery) {
+    if (dict[simpQuery]) {
+      results.push({ word: simpQuery, defs: dict[simpQuery] });
+    }
+    for (const key of Object.keys(dict)) {
+      if (results.length >= limit) break;
+      if (key !== simpQuery && key.startsWith(simpQuery)) {
+        results.push({ word: key, defs: dict[key] });
+      }
+    }
+    return results;
+  }
+
+  const norm = stripPinyinForSearch(simpQuery);
+  if (!norm) return results;
+  const exact = [];
+  const prefix = [];
+  const contains = [];
+  for (const key of Object.keys(dict)) {
+    const defs = dict[key];
+    if (!defs) continue;
+    let rank = 0;
+    for (const d of defs) {
+      const py = stripPinyinForSearch(d && d[0]);
+      if (!py) continue;
+      if (py === norm) { rank = 1; break; }
+      if (py.startsWith(norm)) rank = rank === 1 ? 1 : 2;
+      else if (py.includes(norm) && rank === 0) rank = 3;
+    }
+    if (rank === 1) exact.push({ word: key, defs });
+    else if (rank === 2) prefix.push({ word: key, defs });
+    else if (rank === 3) contains.push({ word: key, defs });
+  }
+  return exact.concat(prefix, contains).slice(0, limit);
+}
+
+async function searchDictionaryInDb(simpQuery, isPinyinQuery, limit) {
+  await initWordDB();
+  const db = await openDB();
+  const results = [];
+
+  if (!isPinyinQuery) {
+    const exact = await getFromDB(simpQuery);
+    if (exact) results.push({ word: simpQuery, defs: exact });
+    if (results.length >= limit) return results;
+
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const range = IDBKeyRange.bound(simpQuery, simpQuery + "￿");
+        const req = store.openCursor(range);
+        req.onsuccess = () => {
+          const cursor = req.result;
+          if (!cursor || results.length >= limit) {
+            resolve();
+            return;
+          }
+          if (cursor.key !== simpQuery) {
+            results.push({ word: cursor.key, defs: cursor.value.defs });
+          }
+          cursor.continue();
+        };
+        req.onerror = () => resolve();
+      } catch (err) {
+        resolve();
+      }
+    });
+    return results;
+  }
+
+  const norm = stripPinyinForSearch(simpQuery);
+  if (!norm) return results;
+  const exact = [];
+  const prefix = [];
+  const contains = [];
+  await new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.openCursor();
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (!cursor) {
+          resolve();
+          return;
+        }
+        const key = cursor.key;
+        const defs = cursor.value.defs;
+        if (defs) {
+          let rank = 0;
+          for (const d of defs) {
+            const py = stripPinyinForSearch(d && d[0]);
+            if (!py) continue;
+            if (py === norm) { rank = 1; break; }
+            if (py.startsWith(norm)) rank = rank === 1 ? 1 : 2;
+            else if (py.includes(norm) && rank === 0) rank = 3;
+          }
+          if (rank === 1) exact.push({ word: key, defs });
+          else if (rank === 2) prefix.push({ word: key, defs });
+          else if (rank === 3) contains.push({ word: key, defs });
+        }
+        cursor.continue();
+      };
+      req.onerror = () => resolve();
+    } catch (err) {
+      resolve();
+    }
+  });
+  return exact.concat(prefix, contains).slice(0, limit);
+}
+
+async function searchDictionaryEntries(rawQuery, limit = 30) {
+  const query = String(rawQuery || "").trim();
+  if (!query) return [];
+  const isHanQuery = /\p{Script=Han}/u.test(query);
+  const t2s = isHanQuery ? await loadT2S() : {};
+  const simpQuery = isHanQuery ? convertToSimplified(query, t2s) : query;
+
+  const data = await chrome.storage.local.get("memoryMode");
+  const mode = data.memoryMode || "db";
+
+  if (mode === "ram" || !wordDbReady) {
+    const dict = mode === "ram" ? await loadDictionary() : (wordSeedDict || await ensureWordSeed());
+    return searchDictObject(dict, simpQuery, !isHanQuery, limit);
+  }
+
+  try {
+    return await searchDictionaryInDb(simpQuery, !isHanQuery, limit);
+  } catch (err) {
+    console.warn("Dictionary search via IndexedDB failed, falling back to seed:", err);
+    const dict = wordSeedDict || await ensureWordSeed();
+    return searchDictObject(dict, simpQuery, !isHanQuery, limit);
+  }
+}
+
+async function getWordDefinitions(words) {
+  const unique = Array.from(new Set((words || []).filter((w) => typeof w === "string")));
+  const map = {};
+  if (!unique.length) return map;
+
+  const data = await chrome.storage.local.get("memoryMode");
+  const mode = data.memoryMode || "db";
+
+  if (mode === "db" && wordDbReady) {
+    try {
+      await initWordDB();
+      const rows = await Promise.all(unique.map(async (word) => [word, await getFromDB(word)]));
+      for (const [word, defs] of rows) {
+        if (defs) map[word] = defs;
+      }
+      return map;
+    } catch (err) {
+      console.warn("getWordDefinitions DB lookup failed:", err);
+    }
+  }
+
+  const dict = mode === "ram" ? await loadDictionary() : (wordSeedDict || await ensureWordSeed());
+  for (const word of unique) {
+    if (dict[word]) map[word] = dict[word];
+  }
+  return map;
 }
 
 // Handle messages from content script
@@ -755,7 +967,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       try {
         if (mode === "ram") {
           const dict = await loadDictionary();
-          sendResponse(findDictionaryMatches(dict, text, originalText));
+          const result = findDictionaryMatches(dict, text, originalText);
+          if (result.matches && result.matches.length) recordHistory(result.matches[0]);
+          sendResponse(result);
           return;
         }
 
@@ -772,13 +986,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
           if (!wordDbReady) {
             const seedDict = wordSeedDict || (await ensureWordSeed());
-            sendResponse(findDictionaryMatches(seedDict, text, originalText));
+            const result = findDictionaryMatches(seedDict, text, originalText);
+            if (result.matches && result.matches.length) recordHistory(result.matches[0]);
+            sendResponse(result);
             return;
           }
         }
 
         const candidateLookups = [];
-        for (let len = text.length; len >= 1; len--) {
+        for (let len = Math.min(text.length, 22); len >= 1; len--) {
           candidateLookups.push({
             simp: text.substring(0, len),
             trad: originalText.substring(0, len)
@@ -795,6 +1011,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             originalMatches[c.simp] = c.trad;
           }
         });
+        if (matches.length) recordHistory(matches[0]);
         sendResponse({ matches, definitions: results, originalMatches });
       } catch (err) {
         console.error("Lookup failed:", err);
@@ -851,6 +1068,33 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ ok: false, error: err && err.message ? err.message : String(err) });
       }
     })();
+    return true;
+  }
+
+  if (message.action === "searchDictionary") {
+    searchDictionaryEntries(message.query, message.limit || 30)
+      .then((results) => sendResponse({ ok: true, results }))
+      .catch((err) => {
+        console.error("Dictionary search failed:", err);
+        sendResponse({ ok: false, results: [], error: err && err.message ? err.message : String(err) });
+      });
+    return true;
+  }
+
+  if (message.action === "getWordDetails") {
+    getWordDefinitions(message.words || [])
+      .then((words) => sendResponse({ ok: true, words }))
+      .catch((err) => {
+        console.error("getWordDetails failed:", err);
+        sendResponse({ ok: false, words: {} });
+      });
+    return true;
+  }
+
+  if (message.action === "recordHistory") {
+    recordHistory(message.word)
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
     return true;
   }
 
