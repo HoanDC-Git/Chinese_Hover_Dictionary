@@ -50,7 +50,8 @@
 #zh-report-form-view { display: flex; flex-direction: column; height: 100%; }
 
 /* Dark Theme overrides for Modal */
-.zh-report-overlay.zh-theme-dark .zh-report-modal {
+.zh-report-overlay.zh-theme-dark .zh-report-modal,
+.zh-report-overlay[data-theme-kind="dark"] .zh-report-modal {
   color: var(--zh-foreground-strong);
   border: 1px solid var(--zh-border-soft);
 }

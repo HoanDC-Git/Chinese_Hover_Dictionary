@@ -1,6 +1,8 @@
 window.VZ = window.VZ || {};
 
 window.VZ.config = (function() {
+  const themeHelper = () => window.VZ.theme;
+
   let settings = {
     active: false,
     fontFamily: "system",
@@ -51,7 +53,11 @@ window.VZ.config = (function() {
       
       if (data.fontFamily) settings.fontFamily = data.fontFamily;
       if (data.fontSize) settings.fontSize = data.fontSize;
-      if (data.theme) settings.theme = data.theme;
+      if (data.theme) {
+        settings.theme = themeHelper()
+          ? themeHelper().normalizeThemeId(data.theme)
+          : data.theme;
+      }
       if (data.toggleActiveModifier) settings.toggleActiveModifier = data.toggleActiveModifier;
       if (data.strokeModifier) settings.strokeModifier = data.strokeModifier;
       if (data.strokeSpeed) settings.strokeSpeed = data.strokeSpeed;
@@ -82,7 +88,12 @@ window.VZ.config = (function() {
       
       if (changes.fontFamily) { settings.fontFamily = changes.fontFamily.newValue; changedKeys.push('appearance'); }
       if (changes.fontSize) { settings.fontSize = changes.fontSize.newValue; changedKeys.push('appearance'); }
-      if (changes.theme) { settings.theme = changes.theme.newValue; changedKeys.push('appearance'); }
+      if (changes.theme) {
+        settings.theme = themeHelper()
+          ? themeHelper().normalizeThemeId(changes.theme.newValue)
+          : changes.theme.newValue;
+        changedKeys.push('appearance');
+      }
       if (changes.showDecompStroke) { settings.showDecompStroke = changes.showDecompStroke.newValue; changedKeys.push('appearance'); }
       
       if (changes.toggleActiveModifier) { settings.toggleActiveModifier = changes.toggleActiveModifier.newValue; changedKeys.push('modifiers'); }

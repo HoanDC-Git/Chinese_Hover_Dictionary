@@ -8,6 +8,11 @@ window.VZ.ui.hoverPopup = (function() {
   let activeHighlights = [];
   
   const getCfg = () => window.VZ.config.get();
+  const applyTheme = (el, cfg = getCfg()) => {
+    if (el && window.VZ.theme) {
+      window.VZ.theme.applyToElement(el, cfg.theme);
+    }
+  };
   const showReportModal = (w) => window.VZ.ui.report?.show(w);
   const showStrokePopup = (c, e) => window.VZ.ui.stroke?.show(c, e);
   const hideStrokePopup = () => window.VZ.ui.stroke?.hide();
@@ -21,6 +26,7 @@ function createUIElements() {
   if (!popupElement) {
     popupElement = document.createElement("div");
     popupElement.className = `zh-hover-popup zh-theme-${getCfg().theme} zh-font-${getCfg().fontFamily} zh-size-${getCfg().fontSize}`;
+    applyTheme(popupElement);
     document.body.appendChild(popupElement);
 
     // Keep popup open when mouse is over it
@@ -94,13 +100,17 @@ function createUIElements() {
 
 // Update popup classes when settings change
 function updatePopupClasses() {
+  const cfg = getCfg();
   if (popupElement) {
     const isVisible = popupElement.classList.contains("zh-visible");
-    popupElement.className = `zh-hover-popup zh-theme-${getCfg().theme} zh-font-${getCfg().fontFamily} zh-size-${getCfg().fontSize}`;
+    popupElement.className = `zh-hover-popup zh-theme-${cfg.theme} zh-font-${cfg.fontFamily} zh-size-${cfg.fontSize}`;
     if (isVisible) {
       popupElement.classList.add("zh-visible");
     }
+    applyTheme(popupElement, cfg);
   }
+  activeHighlights.forEach((el) => applyTheme(el, cfg));
+  if (toastElement) applyTheme(toastElement, cfg);
 }
 
 // Render lookup matches inside popup
@@ -281,6 +291,7 @@ function highlightTextRange(charMap, length) {
     for (const rect of mergedRects) {
       const el = document.createElement("div");
       el.className = "zh-highlight-overlay";
+      applyTheme(el);
       // Using position: fixed, so we use viewport coordinates directly
       el.style.left = `${rect.left}px`;
       el.style.top = `${rect.top}px`;
@@ -308,6 +319,7 @@ function showToast(text) {
     toastElement.className = "zh-copied-toast";
     document.body.appendChild(toastElement);
   }
+  applyTheme(toastElement);
   toastElement.innerText = text;
   toastElement.classList.add("zh-visible");
 

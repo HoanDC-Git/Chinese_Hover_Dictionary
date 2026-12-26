@@ -67,6 +67,7 @@
 .zh-stroke-popup.zh-size-small { --zh-stroke-target: 100px; }
 .zh-stroke-popup.zh-size-large { --zh-stroke-target: 144px; }
 
-.zh-stroke-popup.zh-theme-dark {
+.zh-stroke-popup.zh-theme-dark,
+.zh-stroke-popup[data-theme-kind="dark"] {
   color: var(--zh-foreground);
 }

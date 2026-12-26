@@ -4,9 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cài đặt từ điển chữ Hán</title>
-    <script src="options/theme-init.js"></script>
     <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/hover-popup.css" />
     <link rel="stylesheet" href="options.css" />
+    <script src="shared/theme-engine.js"></script>
+    <script src="options/theme-init.js"></script>
     <script src="options/api.js"></script>
     <script src="options/ui-bind.js"></script>
     <script src="options/main.js"></script>
@@ -50,7 +53,7 @@
                 <div>
                   <h2 class="panel-title">Giao diện &amp; hiển thị</h2>
                   <p class="panel-desc">
-                    Chọn font, cỡ chữ và xem trước giao diện ngay bên dưới.
+                    Chọn font, cỡ chữ, giao diện và xem trước ngay bên dưới.
                   </p>
                 </div>
               </div>
@@ -90,79 +93,187 @@
 
               <div class="preview-heading">
                 <span class="preview-title">Giao diện mẫu</span>
-                <span class="preview-hint">Click để chọn</span>
+                <span class="preview-hint" id="themePreviewHint"
+                  >Đang xem: Sáng</span
+                >
+              </div>
+
+              <div class="theme-preview-stage">
+                <div
+                  class="zh-hover-popup zh-preview-popup zh-theme-light zh-font-system zh-size-medium zh-visible"
+                  id="themePreview"
+                  aria-hidden="true"
+                >
+                  <div class="zh-hover-item">
+                    <div class="zh-hover-header">
+                      <div class="zh-hover-header-top">
+                        <span class="zh-hover-word">学习</span>
+                        <div class="zh-hover-actions">
+                          <button
+                            class="zh-hover-speaker"
+                            type="button"
+                            tabindex="-1"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <path
+                                d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
+                              />
+                            </svg>
+                            <span class="zh-hover-speaker-key">(1)</span>
+                          </button>
+                          <button
+                            class="zh-hover-report-btn"
+                            type="button"
+                            tabindex="-1"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="18px"
+                              viewBox="0 -960 960 960"
+                              width="18px"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="zh-hover-header-bottom">
+                        <span class="zh-hover-pinyin">xué xí</span>
+                        <span class="zh-hover-pos">verb</span>
+                        <span class="zh-hover-hsk zh-hsk-1">HSK 1</span>
+                      </div>
+                    </div>
+                    <div class="zh-hover-def zh-hover-meanings">
+                      <div class="zh-hover-meaning-row">
+                        <span class="zh-hover-lang-label">vi</span>
+                        <span class="zh-hover-meaning-text">Học tập</span>
+                      </div>
+                      <div class="zh-hover-meaning-row">
+                        <span class="zh-hover-lang-label">en</span>
+                        <span class="zh-hover-meaning-text"
+                          >To study; to learn</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-heading preview-heading-inner">
+                <span class="preview-title">Bộ giao diện</span>
+                <button
+                  type="button"
+                  id="btnResetTheme"
+                  class="btn-reset-theme"
+                >
+                  Đặt lại giao diện mặc định
+                </button>
               </div>
 
               <div
                 class="theme-picker-container"
+                id="themePicker"
                 role="group"
-                aria-label="Chọn giao diện sáng hoặc tối"
-              >
-                <div
-                  class="theme-card"
-                  data-theme="light"
-                  id="theme-light"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
-                >
-                  <div class="theme-mockup light-mockup zh-theme-light size-medium">
-                    <div class="mockup-header-container">
-                      <div class="mockup-header system">越南</div>
-                      <div class="mockup-speaker">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path
-                            d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
-                          />
-                        </svg>
-                        <span>(1)</span>
-                      </div>
-                    </div>
-                    <div class="mockup-pinyin">yuè nán</div>
-                    <div class="mockup-meaning">
-                      <span class="mockup-pos">vi</span>
-                      <span class="mockup-text">Việt Nam</span>
-                    </div>
-                    <div class="mockup-meaning">
-                      <span class="mockup-pos">en</span>
-                      <span class="mockup-text">Vietnam</span>
-                    </div>
-                  </div>
-                  <div class="theme-label">Sáng</div>
+                aria-label="Chọn giao diện"
+              ></div>
+
+              <div class="theme-contrast-panel" id="themeContrastPanel">
+                <div class="theme-color-strip">
+                  <span class="theme-color-item">
+                    <span
+                      class="theme-color-swatch"
+                      id="themeSwatchPrimary"
+                    ></span>
+                    <span class="theme-color-name">Chủ đạo</span>
+                    <code id="themeColorPrimary"></code>
+                  </span>
+                  <span class="theme-color-item">
+                    <span
+                      class="theme-color-swatch"
+                      id="themeSwatchForeground"
+                    ></span>
+                    <span class="theme-color-name">Chữ</span>
+                    <code id="themeColorForeground"></code>
+                  </span>
+                  <span class="theme-color-item">
+                    <span
+                      class="theme-color-swatch"
+                      id="themeSwatchBackground"
+                    ></span>
+                    <span class="theme-color-name">Nền</span>
+                    <code id="themeColorBackground"></code>
+                  </span>
+                </div>
+
+                <div class="contrast-heading">
+                  <span class="contrast-title"
+                    >Độ tương phản của giao diện đang chọn (WCAG 2.2)</span
+                  >
+                  <span class="contrast-hint">Tự động cập nhật theo theme</span>
                 </div>
 
                 <div
-                  class="theme-card"
-                  data-theme="dark"
-                  id="theme-dark"
-                  role="button"
-                  tabindex="0"
-                  aria-pressed="false"
+                  class="contrast-list"
+                  id="contrastReport"
+                  aria-live="polite"
                 >
-                  <div class="theme-mockup dark-mockup zh-theme-dark size-medium">
-                    <div class="mockup-header-container">
-                      <div class="mockup-header system">越南</div>
-                      <div class="mockup-speaker">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path
-                            d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
-                          />
-                        </svg>
-                        <span>(1)</span>
-                      </div>
+                  <div class="contrast-row" data-check="normal">
+                    <div class="contrast-row-head">
+                      <span class="contrast-label">Chữ thường</span>
+                      <span class="contrast-threshold"
+                        >AA ≥ 4,5:1 · AAA ≥ 7:1</span
+                      >
                     </div>
-                    <div class="mockup-pinyin">yuè nán</div>
-                    <div class="mockup-meaning">
-                      <span class="mockup-pos">vi</span>
-                      <span class="mockup-text">Việt Nam</span>
+                    <div class="contrast-row-body">
+                      <span class="contrast-ratio">—</span>
+                      <span class="contrast-badge">—</span>
                     </div>
-                    <div class="mockup-meaning">
-                      <span class="mockup-pos">en</span>
-                      <span class="mockup-text">Vietnam</span>
+                    <div class="contrast-suggestion" hidden>
+                      <span class="contrast-suggestion-text"></span>
                     </div>
                   </div>
-                  <div class="theme-label">Tối</div>
+                  <div class="contrast-row" data-check="large">
+                    <div class="contrast-row-head">
+                      <span class="contrast-label">Chữ lớn</span>
+                      <span class="contrast-threshold"
+                        >AA ≥ 3:1 · AAA ≥ 4,5:1</span
+                      >
+                    </div>
+                    <div class="contrast-row-body">
+                      <span class="contrast-ratio">—</span>
+                      <span class="contrast-badge">—</span>
+                    </div>
+                    <div class="contrast-suggestion" hidden>
+                      <span class="contrast-suggestion-text"></span>
+                    </div>
+                  </div>
+                  <div class="contrast-row" data-check="ui">
+                    <div class="contrast-row-head">
+                      <span class="contrast-label"
+                        >Nút, công tắc &amp; biểu tượng</span
+                      >
+                      <span class="contrast-threshold">AA ≥ 3:1</span>
+                    </div>
+                    <div class="contrast-row-body">
+                      <span class="contrast-ratio">—</span>
+                      <span class="contrast-badge">—</span>
+                    </div>
+                    <div class="contrast-suggestion" hidden>
+                      <span class="contrast-suggestion-text"></span>
+                    </div>
+                  </div>
                 </div>
+
+                <div
+                  class="contrast-warning"
+                  id="contrastWarning"
+                  role="status"
+                  hidden
+                ></div>
               </div>
             </section>
 

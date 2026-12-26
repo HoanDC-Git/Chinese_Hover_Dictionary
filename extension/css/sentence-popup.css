@@ -24,7 +24,8 @@
 .zh-selection-icon.zh-size-small img { width: 20px; height: 20px; }
 .zh-selection-icon.zh-size-large { width: 42px; height: 42px; }
 .zh-selection-icon.zh-size-large img { width: 28px; height: 28px; }
-.zh-selection-icon.zh-theme-dark {
+.zh-selection-icon.zh-theme-dark,
+.zh-selection-icon[data-theme-kind="dark"] {
   border: 1px solid var(--zh-border-soft);
 }
 

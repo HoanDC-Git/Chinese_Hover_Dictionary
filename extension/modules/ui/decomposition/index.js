@@ -3,6 +3,11 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.decompPopup = (function () {
   const getCfg = () => window.VZ.config.get();
+  const applyTheme = (el, cfg = getCfg()) => {
+    if (el && window.VZ.theme) {
+      window.VZ.theme.applyToElement(el, cfg.theme);
+    }
+  };
 
   // Removed internal IIFE
   let panelEl = null;
@@ -474,6 +479,7 @@ window.VZ.ui.decompPopup = (function () {
       ? sizeClass.replace("zh-size-", "zh-decomp-size-")
       : "zh-decomp-size-medium";
     panelEl.className = `zh-decomposition-panel ${themeClass || ""} ${fontClass || ""} ${decompSizeClass}`;
+    applyTheme(panelEl);
 
     panelEl.style.display = "flex";
     updatePanelWidthClasses();
@@ -721,6 +727,20 @@ window.VZ.ui.decompPopup = (function () {
   window.VZ.config.subscribe((newCfg, changedKeys) => {
     if (changedKeys.includes("appearance")) {
       if (panelEl) {
+        Array.from(panelEl.classList).forEach((cls) => {
+          if (
+            cls.startsWith("zh-theme-") ||
+            cls.startsWith("zh-decomp-size-")
+          ) {
+            panelEl.classList.remove(cls);
+          }
+        });
+        panelEl.classList.add(
+          `zh-theme-${newCfg.theme}`,
+          `zh-decomp-size-${newCfg.fontSize}`,
+        );
+        applyTheme(panelEl, newCfg);
+
         const toggleBtn = panelEl.querySelector("#zhDecompStrokeToggle");
         const container = panelEl.querySelector("#zhDecompStrokeContainer");
         if (toggleBtn && container) {

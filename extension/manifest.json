@@ -64,6 +64,7 @@
       "match_origin_as_fallback": true,
       "js": [
         "lib/hanzi-writer.min.js",
+        "shared/theme-engine.js",
         "modules/config/state.js",
         "modules/utils/dom-utils.js",
         "modules/utils/text-utils.js",

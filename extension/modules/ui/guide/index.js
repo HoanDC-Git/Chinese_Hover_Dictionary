@@ -3,6 +3,11 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.guide = (function() {
   const getCfg = () => window.VZ.config.get();
+  const applyTheme = (el, cfg = getCfg()) => {
+    if (el && window.VZ.theme) {
+      window.VZ.theme.applyToElement(el, cfg.theme);
+    }
+  };
 
   let guideElement = null;
   let guideHideTimer = null;
@@ -12,9 +17,11 @@ window.VZ.ui.guide = (function() {
   function renderContent() { renderGuidePanelContent(); }
 function syncGuideClasses() {
   if (!guideElement) return;
+  const cfg = getCfg();
   const visible = guideElement.classList.contains("zh-visible");
-  guideElement.className = `zh-guide-panel zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+  guideElement.className = `zh-guide-panel zh-theme-${cfg.theme} zh-size-${cfg.fontSize}`;
   if (visible) guideElement.classList.add("zh-visible");
+  applyTheme(guideElement, cfg);
 }
 
 // Render the guide panel content dynamically using the current getCfg().active key bindings
@@ -108,6 +115,7 @@ function createGuidePanel() {
   if (!guideElement) {
     guideElement = document.createElement("div");
     guideElement.className = `zh-guide-panel zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+    applyTheme(guideElement);
     document.body.appendChild(guideElement);
 
     // Keep guide open on hover

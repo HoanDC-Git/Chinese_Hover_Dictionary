@@ -3,6 +3,11 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.report = (function() {
   const getCfg = () => window.VZ.config.get();
+  const applyTheme = (el, cfg = getCfg()) => {
+    if (el && window.VZ.theme) {
+      window.VZ.theme.applyToElement(el, cfg.theme);
+    }
+  };
 
   let modalOverlay = null;
   let reportWord = "";
@@ -35,6 +40,7 @@ window.VZ.ui.report = (function() {
     const overlay = document.createElement("div");
     overlay.id = "zh-report-overlay";
     overlay.className = "zh-report-overlay zh-theme-" + getCfg().theme + " zh-size-" + getCfg().fontSize;
+    applyTheme(overlay);
     overlay.innerHTML = `
       <div class="zh-report-modal" role="dialog" aria-modal="true" aria-labelledby="zh-report-title">
         <div id="zh-report-form-view">
@@ -249,6 +255,7 @@ window.VZ.ui.report = (function() {
     if (window.VZ?.ui?.stroke?.hide) window.VZ.ui.stroke.hide();
 
     overlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+    applyTheme(overlay);
     document.getElementById("zh-report-word-display").textContent = word;
 
     // Reset form
@@ -305,6 +312,16 @@ window.VZ.ui.report = (function() {
       try { el.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
     }
   }
+
+  window.VZ.config.subscribe((cfg, changedKeys) => {
+    if (!changedKeys.includes("appearance")) return;
+    const overlay = modalOverlay || document.getElementById("zh-report-overlay");
+    if (!overlay) return;
+    const visible = overlay.classList.contains("zh-visible");
+    overlay.className = `zh-report-overlay zh-theme-${cfg.theme} zh-size-${cfg.fontSize}`;
+    if (visible) overlay.classList.add("zh-visible");
+    applyTheme(overlay, cfg);
+  });
 
   return {
     show

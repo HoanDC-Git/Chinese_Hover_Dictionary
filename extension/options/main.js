@@ -12,13 +12,11 @@ async function loadSettings() {
   ];
   const data = await chrome.storage.local.get(allKeys);
 
-  const themeValue = data.theme || DEFAULT_SETTINGS.theme;
-  const optionsTheme = themeValue === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = optionsTheme;
-  try {
-    localStorage.setItem("vz-options-theme", optionsTheme);
-  } catch (err) {
-    /* ignore */
+  const themeValue = window.VZ.theme.normalizeThemeId(
+    data.theme || DEFAULT_SETTINGS.theme,
+  );
+  if (typeof applyThemeSettings === "function") {
+    applyThemeSettings(themeValue, { persistLocalStorage: true });
   }
 
   // Set enableNudge switch state
@@ -74,19 +72,6 @@ async function loadSettings() {
   if (rateInput) {
     rateInput.value = String(normalizeTtsRate(data.ttsRate));
     if (typeof updateTtsRateLabel === "function") updateTtsRateLabel();
-  }
-
-  // Handle Theme Mockup Selection
-  const activeThemeCard = document.getElementById(
-    `theme-${optionsTheme === "dark" ? "dark" : "light"}`,
-  );
-  if (activeThemeCard) {
-    document.querySelectorAll(".theme-card").forEach((c) => {
-      c.classList.remove("selected");
-      c.setAttribute("aria-pressed", "false");
-    });
-    activeThemeCard.classList.add("selected");
-    activeThemeCard.setAttribute("aria-pressed", "true");
   }
 
   // Show the real shortcut keys in the quick guide.

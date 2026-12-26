@@ -4,9 +4,22 @@
   var theme = "light";
   try {
     var stored = localStorage.getItem("vz-options-theme");
-    if (stored === "dark" || stored === "light") theme = stored;
+    if (
+      stored &&
+      window.VZ &&
+      window.VZ.theme &&
+      window.VZ.theme.isThemeId(stored)
+    ) {
+      theme = stored;
+    }
   } catch (err) {
     /* ignore */
   }
-  document.documentElement.dataset.theme = theme;
+
+  if (window.VZ && window.VZ.theme) {
+    window.VZ.theme.applyToDocument(theme);
+  } else {
+    document.documentElement.dataset.theme =
+      theme === "dark" ? "dark" : "light";
+  }
 })();

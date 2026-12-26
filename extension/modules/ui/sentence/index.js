@@ -3,6 +3,22 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.sentence = (function() {
   const getCfg = () => window.VZ.config.get();
+  const applyTheme = (el, cfg = getCfg()) => {
+    if (el && window.VZ.theme) {
+      window.VZ.theme.applyToElement(el, cfg.theme);
+    }
+  };
+  const isDarkTheme = (cfg) =>
+    window.VZ.theme
+      ? window.VZ.theme.isDark(cfg.theme)
+      : cfg.theme === "dark";
+  const syncPopupElement = (el, baseClass, cfg) => {
+    if (!el) return;
+    const visible = el.classList.contains("zh-visible");
+    el.className = `${baseClass} zh-theme-${cfg.theme} zh-size-${cfg.fontSize}`;
+    if (visible) el.classList.add("zh-visible");
+    applyTheme(el, cfg);
+  };
 
   let selectionIcon = null;
   let sentencePopup = null;
@@ -29,6 +45,7 @@ function createSelectionIcon() {
   selectionIcon = document.createElement("div");
   const iconCfg = getCfg();
   selectionIcon.className = `zh-selection-icon zh-theme-${iconCfg.theme} zh-size-${iconCfg.fontSize}`;
+  applyTheme(selectionIcon, iconCfg);
   selectionIcon.title = "Dịch đoạn văn này";
   selectionIcon.innerHTML = `<img src="${chrome.runtime.getURL('icons/icon48.png')}" width="24" height="24" style="pointer-events: none;">`;
   document.body.appendChild(selectionIcon);
@@ -56,11 +73,12 @@ function createSentenceModal() {
   if (sentenceModalOverlay) return;
   sentenceModalOverlay = document.createElement("div");
   sentenceModalOverlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+  applyTheme(sentenceModalOverlay);
   sentenceModalOverlay.innerHTML = `
     <div class="zh-report-modal zh-sentence-report-modal" style="display: flex; flex-direction: column;">
       <div class="zh-report-header">
         Dịch đoạn văn
-        <button class="zh-report-close-btn" id="zh-sentence-modal-close">&times;</button>
+        <button class="zh-report-close-btn" id="zh-sentence-modal-close" aria-label="Đóng">&times;</button>
       </div>
       <div class="zh-report-body" style="overflow-y: hidden; flex: 1; display: flex; flex-direction: column;">
         <div id="zh-sentence-modal-content" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">Đang dịch...</div>
@@ -179,12 +197,14 @@ async function openSentencePopup() {
     createSentenceModal();
     if (sentencePopup) sentencePopup.classList.remove("zh-visible");
     sentenceModalOverlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+    applyTheme(sentenceModalOverlay);
     const contentDiv = sentenceModalOverlay.querySelector("#zh-sentence-modal-content");
     contentDiv.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
     sentenceModalOverlay.classList.add("zh-visible");
   } else {
     createSentencePopup();
     sentencePopup.className = `zh-sentence-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+    applyTheme(sentencePopup);
     sentencePopup.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
     const rect = selectionRange.getBoundingClientRect();
     let leftPos = rect.left + window.scrollX;
@@ -217,7 +237,7 @@ async function openSentencePopup() {
     }).join('');
     
     const copyIconUrl = chrome.runtime.getURL('icons/copy.svg');
-    const isDark = getCfg().theme === 'dark';
+    const isDark = isDarkTheme(getCfg());
     const boxBg = 'var(--zh-surface-muted)';
     const boxBorder = 'var(--zh-sentence-box-border)';
     const titleColor = 'var(--zh-sentence-muted)';
@@ -640,18 +660,10 @@ async function openSentencePopup() {
 
   window.VZ.config.subscribe((cfg, changedKeys) => {
     if (!changedKeys.includes("appearance")) return;
-    if (selectionIcon) {
-      const visible = selectionIcon.classList.contains("zh-visible");
-      selectionIcon.className = `zh-selection-icon zh-theme-${cfg.theme} zh-size-${cfg.fontSize}`;
-      if (visible) selectionIcon.classList.add("zh-visible");
-    }
-    if (sentencePopup && sentencePopup.classList.contains("zh-visible")) {
-      sentencePopup.classList.remove("zh-theme-light", "zh-theme-dark");
-      sentencePopup.classList.add(`zh-theme-${cfg.theme}`, `zh-size-${cfg.fontSize}`);
-    }
-    if (sentenceModalOverlay && sentenceModalOverlay.classList.contains("zh-visible")) {
-      sentenceModalOverlay.classList.remove("zh-theme-light", "zh-theme-dark");
-      sentenceModalOverlay.classList.add(`zh-theme-${cfg.theme}`, `zh-size-${cfg.fontSize}`);
+    if (selectionIcon) syncPopupElement(selectionIcon, "zh-selection-icon", cfg);
+    if (sentencePopup) syncPopupElement(sentencePopup, "zh-sentence-popup", cfg);
+    if (sentenceModalOverlay) {
+      syncPopupElement(sentenceModalOverlay, "zh-report-overlay", cfg);
     }
   });
 

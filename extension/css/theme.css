@@ -403,6 +403,11 @@ html[data-theme="dark"],
   --zh-hsk-7-bg: rgba(67, 56, 202, 0.25);
 }
 
-html[data-theme="dark"] {
+html[data-theme="dark"],
+html[data-theme-kind="dark"] {
   color-scheme: dark;
+}
+
+html[data-theme-kind="light"] {
+  color-scheme: light;
 }

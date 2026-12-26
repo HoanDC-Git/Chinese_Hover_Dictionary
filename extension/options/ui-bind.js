@@ -395,56 +395,224 @@ function bindEvents() {
     }
 
   // --- Theme Picker and Mockup Live Updates ---
+  initThemeControls();
+}
+
+// ---------- Theme system UI ----------
+
+function readCachedTheme() {
+  let theme = window.VZ.theme.normalizeThemeId(
+    document.documentElement.dataset.theme || "light",
+  );
+  try {
+    const storedTheme = localStorage.getItem("vz-options-theme");
+    if (storedTheme && window.VZ.theme.isThemeId(storedTheme)) {
+      theme = storedTheme;
+    }
+  } catch (err) {
+    /* ignore */
+  }
+  return theme;
+}
+
+let currentThemeId = readCachedTheme();
+let themeControlsBound = false;
+
+function saveThemeCache() {
+  try {
+    localStorage.setItem("vz-options-theme", currentThemeId);
+  } catch (err) {
+    /* ignore */
+  }
+}
+
+function persistThemeSettings(toastMessage) {
+  saveThemeCache();
+  chrome.storage.local.set({ theme: currentThemeId }, () => {
+    if (toastMessage) {
+      showToast(typeof toastMessage === "string" ? toastMessage : undefined);
+    }
+  });
+}
+
+function createThemeCard(theme) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "theme-card";
+  card.dataset.theme = theme.id;
+  card.setAttribute("aria-pressed", "false");
+
+  const mini = document.createElement("span");
+  mini.className = `theme-mini zh-theme-${theme.id}`;
+  mini.setAttribute("aria-hidden", "true");
+  mini.innerHTML = `
+    <span class="theme-mini-word">学习</span>
+    <span class="theme-mini-pinyin">xué xí</span>
+    <span class="theme-mini-row">
+      <span class="theme-mini-pill">vi</span>
+      <span class="theme-mini-bar"></span>
+    </span>
+  `;
+  window.VZ.theme.applyToElement(mini, theme.id);
+
+  const label = document.createElement("span");
+  label.className = "theme-label";
+  label.textContent = theme.label;
+
+  card.append(mini, label);
+  card.addEventListener("click", () => selectTheme(theme.id));
+  return card;
+}
+
+function ensureThemePickerRendered() {
+  const container = document.getElementById("themePicker");
+  if (!container || container.dataset.rendered === "true") return;
+  container.dataset.rendered = "true";
+  container.innerHTML = "";
+  window.VZ.theme.getThemes().forEach((theme) => {
+    container.appendChild(createThemeCard(theme));
+  });
+}
+
+function selectTheme(themeId, options = {}) {
+  applyThemeSettings(themeId, { persistLocalStorage: true });
+  persistThemeSettings(options.message || true);
+}
+
+function syncThemeSelection() {
+  document.querySelectorAll(".theme-card").forEach((card) => {
+    const selected = card.getAttribute("data-theme") === currentThemeId;
+    card.classList.toggle("selected", selected);
+    card.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
+}
+
+function renderLargePreview() {
+  const preview = document.getElementById("themePreview");
+  if (!preview) return;
   const fontSelect = document.getElementById("fontFamily");
   const sizeSelect = document.getElementById("fontSize");
+  const font = (fontSelect && fontSelect.value) || "system";
+  const size = (sizeSelect && sizeSelect.value) || "medium";
+  preview.className = `zh-hover-popup zh-preview-popup zh-theme-${currentThemeId} zh-font-${font} zh-size-${size} zh-visible`;
+  window.VZ.theme.applyToElement(preview, currentThemeId);
+}
 
+function formatContrastRatio(value) {
+  return `${value.toFixed(2).replace(".", ",")}:1`;
+}
+
+function updateThemeColorStrip(colors) {
+  if (!colors) return;
+  const pairs = [
+    ["Primary", colors.primary],
+    ["Foreground", colors.foreground],
+    ["Background", colors.background],
+  ];
+  pairs.forEach(([name, color]) => {
+    const swatch = document.getElementById(`themeSwatch${name}`);
+    const value = document.getElementById(`themeColor${name}`);
+    if (swatch) swatch.style.backgroundColor = color;
+    if (value) value.textContent = color.toUpperCase();
+  });
+}
+
+function updateContrastReport() {
+  const report = window.VZ.theme.getContrastReport(currentThemeId);
+  if (!report) return;
+  updateThemeColorStrip(report.colors);
+  let anyFail = false;
+
+  ["normal", "large", "ui"].forEach((key) => {
+    const check = report[key];
+    const row = document.querySelector(`.contrast-row[data-check="${key}"]`);
+    if (!row) return;
+
+    const ratioEl = row.querySelector(".contrast-ratio");
+    if (ratioEl) ratioEl.textContent = formatContrastRatio(check.ratio);
+
+    const badge = row.querySelector(".contrast-badge");
+    let badgeText = "Đạt AA";
+    let badgeClass = "pass-aa";
+    if (check.passAAA) {
+      badgeText = "Đạt AAA";
+      badgeClass = "pass-aaa";
+    } else if (!check.passAA) {
+      badgeText = "Chưa đạt AA";
+      badgeClass = "fail";
+      anyFail = true;
+    }
+    if (badge) {
+      badge.textContent = badgeText;
+      badge.className = `contrast-badge ${badgeClass}`;
+    }
+
+    const suggestion = row.querySelector(".contrast-suggestion");
+    const suggestionText = row.querySelector(".contrast-suggestion-text");
+    if (suggestion) suggestion.hidden = !check.suggestion;
+    if (suggestionText) {
+      suggestionText.textContent = check.suggestion
+        ? `Gợi ý màu gần nhất đạt chuẩn: ${check.suggestion.label.toLowerCase()} ${check.suggestion.color.toUpperCase()} (${formatContrastRatio(check.suggestion.ratio)})`
+        : "";
+    }
+  });
+
+  const warning = document.getElementById("contrastWarning");
+  if (warning) {
+    warning.hidden = !anyFail;
+    warning.textContent = anyFail
+      ? "Một số cặp màu chưa đạt WCAG AA. Bạn vẫn có thể tiếp tục sử dụng giao diện này."
+      : "";
+  }
+}
+
+function updatePreviewHint() {
+  const hint = document.getElementById("themePreviewHint");
+  if (!hint) return;
+  const meta = window.VZ.theme.getTheme(currentThemeId);
+  hint.textContent = `Đang xem: ${meta ? meta.label : currentThemeId}`;
+}
+
+function applyThemeSettings(themeId, options = {}) {
+  currentThemeId = window.VZ.theme.normalizeThemeId(themeId);
+
+  ensureThemePickerRendered();
+  if (options.persistLocalStorage !== false) saveThemeCache();
+
+  window.VZ.theme.applyToDocument(currentThemeId);
+  syncThemeSelection();
+  renderLargePreview();
+  updateContrastReport();
+  updatePreviewHint();
+}
+
+function initThemeControls() {
+  ensureThemePickerRendered();
+
+  const fontSelect = document.getElementById("fontFamily");
+  const sizeSelect = document.getElementById("fontSize");
   if (fontSelect) fontSelect.addEventListener("change", updateMockups);
   if (sizeSelect) sizeSelect.addEventListener("change", updateMockups);
 
-  const themeCards = document.querySelectorAll(".theme-card");
-  const selectThemeCard = (card) => {
-    themeCards.forEach((c) => {
-      c.classList.remove("selected");
-      c.setAttribute("aria-pressed", "false");
-    });
-    card.classList.add("selected");
-    card.setAttribute("aria-pressed", "true");
-    const selectedTheme = card.getAttribute("data-theme");
-    const normalizedTheme = selectedTheme === "dark" ? "dark" : "light";
-    document.documentElement.dataset.theme = normalizedTheme;
-    try {
-      localStorage.setItem("vz-options-theme", normalizedTheme);
-    } catch (err) {
-      /* ignore */
-    }
-    chrome.storage.local.set({ theme: normalizedTheme }, () => showToast());
-  };
+  renderLargePreview();
+  syncThemeSelection();
+  updateContrastReport();
+  updatePreviewHint();
 
-  themeCards.forEach((card) => {
-    card.addEventListener("click", () => selectThemeCard(card));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        selectThemeCard(card);
-      }
-    });
-  });
+  if (themeControlsBound) return;
+  themeControlsBound = true;
 
-  updateMockups();
+  const resetThemeBtn = document.getElementById("btnResetTheme");
+  if (resetThemeBtn) {
+    resetThemeBtn.addEventListener("click", () => {
+      selectTheme("light", {
+        message: "Đã khôi phục giao diện mặc định",
+      });
+    });
+  }
 }
 
 // Global update mockups function so main.js can call it after loading settings
 function updateMockups() {
-  const fontSelect = document.getElementById("fontFamily");
-  const sizeSelect = document.getElementById("fontSize");
-  if (!fontSelect || !sizeSelect) return;
-  const font = fontSelect.value;
-  const size = sizeSelect.value;
-  document.querySelectorAll(".theme-mockup").forEach((m) => {
-    const isLight = m.classList.contains("light-mockup");
-    m.className = `theme-mockup ${isLight ? "light-mockup zh-theme-light" : "dark-mockup zh-theme-dark"} size-${size}`;
-    m.querySelectorAll(".mockup-header").forEach((header) => {
-      header.className = `mockup-header ${font}`;
-    });
-  });
+  renderLargePreview();
 }

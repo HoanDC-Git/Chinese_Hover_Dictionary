@@ -3,6 +3,11 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.stroke = (function() {
   const getCfg = () => window.VZ.config.get();
+  const applyTheme = (el, cfg = getCfg()) => {
+    if (el && window.VZ.theme) {
+      window.VZ.theme.applyToElement(el, cfg.theme);
+    }
+  };
 
   let strokePopupElement = null;
   let hanziWriterInstance = null;
@@ -51,6 +56,7 @@ function show(char, anchorEl) {
   if (!strokePopupElement) {
     strokePopupElement = document.createElement("div");
     strokePopupElement.className = `zh-stroke-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+    applyTheme(strokePopupElement);
     strokePopupElement.innerHTML = `
       <div class="zh-stroke-target" id="zh-stroke-target"></div>
       <div class="zh-stroke-state" id="zh-stroke-state" hidden></div>
@@ -71,6 +77,7 @@ function show(char, anchorEl) {
   }
 
   strokePopupElement.className = `zh-stroke-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
+  applyTheme(strokePopupElement);
 
   if (strokeStateTimer) {
     clearTimeout(strokeStateTimer);
@@ -215,6 +222,7 @@ function hide() {
       const visible = strokePopupElement.classList.contains("zh-visible");
       strokePopupElement.className = "zh-stroke-popup zh-theme-" + cfg.theme + " zh-size-" + cfg.fontSize;
       if (visible) strokePopupElement.classList.add("zh-visible");
+      applyTheme(strokePopupElement, cfg);
     });
   }
 
