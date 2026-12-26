@@ -103,6 +103,26 @@ function formatKeyDisplay(keyStr) {
   return keyStr.toUpperCase();
 }
 
+function updateTtsRateLabel() {
+  const input = document.getElementById("ttsRate");
+  const output = document.getElementById("ttsRateValue");
+  if (!input || !output) return;
+  const value = normalizeTtsRate(input.value);
+  output.textContent = formatTtsRate(value);
+
+  const decrease = document.getElementById("ttsRateDecrease");
+  const increase = document.getElementById("ttsRateIncrease");
+  if (decrease) decrease.disabled = value <= 0.5;
+  if (increase) increase.disabled = value >= 2;
+
+  document.querySelectorAll(".rate-preset").forEach((btn) => {
+    const preset = parseFloat(btn.getAttribute("data-rate"));
+    const active = Math.abs(value - preset) < 0.001;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
 // Bind events on elements
 function bindEvents() {
   // Bind Enable Nudge switch change
@@ -135,6 +155,45 @@ function bindEvents() {
         enableSelectionTranslate: selectionCheckbox.checked,
       });
       showToast();
+    });
+  }
+
+  // Bind speech rate slider, stepper buttons and presets
+  const rateInput = document.getElementById("ttsRate");
+  if (rateInput) {
+    const setRate = (value) => {
+      rateInput.value = String(normalizeTtsRate(value));
+      updateTtsRateLabel();
+    };
+    const saveRate = async () => {
+      const value = normalizeTtsRate(rateInput.value);
+      rateInput.value = String(value);
+      updateTtsRateLabel();
+      await chrome.storage.local.set({ ttsRate: String(value) });
+      showToast();
+    };
+    rateInput.addEventListener("input", updateTtsRateLabel);
+    rateInput.addEventListener("change", saveRate);
+
+    const decrease = document.getElementById("ttsRateDecrease");
+    if (decrease) {
+      decrease.addEventListener("click", () => {
+        setRate(parseFloat(rateInput.value) - 0.05);
+        saveRate();
+      });
+    }
+    const increase = document.getElementById("ttsRateIncrease");
+    if (increase) {
+      increase.addEventListener("click", () => {
+        setRate(parseFloat(rateInput.value) + 0.05);
+        saveRate();
+      });
+    }
+    document.querySelectorAll(".rate-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setRate(btn.getAttribute("data-rate"));
+        saveRate();
+      });
     });
   }
 

@@ -133,6 +133,22 @@ function resolveTtsVoice(voice) {
   return VZ_TTS_VOICES.has(voice) ? voice : VZ_TTS_DEFAULT_VOICE;
 }
 
+const VZ_TTS_DEFAULT_RATE = 1;
+const VZ_TTS_MIN_RATE = 0.5;
+const VZ_TTS_MAX_RATE = 2;
+
+function resolveTtsRate(rate) {
+  const parsed = typeof rate === "number" ? rate : parseFloat(rate);
+  if (!Number.isFinite(parsed)) return VZ_TTS_DEFAULT_RATE;
+  const clamped = Math.min(VZ_TTS_MAX_RATE, Math.max(VZ_TTS_MIN_RATE, parsed));
+  return Math.round(clamped * 100) / 100;
+}
+
+function formatEdgeRate(rate) {
+  const percent = Math.round((resolveTtsRate(rate) - 1) * 100);
+  return `${percent >= 0 ? "+" : ""}${percent}%`;
+}
+
 function parseVersionString(verStr) {
   const parts = verStr.split('.');
   let num = 0;
@@ -580,7 +596,8 @@ const INSTALL_DEFAULTS = {
   showDecompStroke: true,
   showPinyinInSentence: false,
   sentenceTargetLang: "vi",
-  ttsVoice: VZ_TTS_DEFAULT_VOICE
+  ttsVoice: VZ_TTS_DEFAULT_VOICE,
+  ttsRate: "1"
 };
 
 // Initialize state on installation and add any newly introduced defaults on
@@ -703,15 +720,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const text = message.text;
     console.log("Background received speak request for text:", text);
 
-    chrome.storage.local.get("ttsVoice", (data) => {
+    chrome.storage.local.get(["ttsVoice", "ttsRate"], (data) => {
       const voice = resolveTtsVoice(data && data.ttsVoice);
-      console.log("Using TTS voice:", voice);
+      const rate = resolveTtsRate(data && data.ttsRate);
+      console.log("Using TTS voice:", voice, "rate:", rate);
 
       // Firefox fallback (no offscreen API support yet, but background scripts can play audio directly)
       if (!chrome.offscreen) {
         console.log("chrome.offscreen is undefined. Falling back to direct playback (Firefox).");
         if (typeof ff_playText === "function") {
-          ff_playText(text, voice)
+          ff_playText(text, voice, rate)
             .then(() => {
               console.log("Fallback speech finished playing.");
               sendResponse({ success: true });
@@ -733,7 +751,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         .then(() => sendMessageToOffscreen({
           action: "speak_offscreen",
           text,
-          voice
+          voice,
+          rate
         }))
         .then((response) => {
           sendResponse(response);
@@ -748,18 +767,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   
   if (message.action === "preloadTTS") {
     const text = message.text;
-    chrome.storage.local.get("ttsVoice", (data) => {
+    chrome.storage.local.get(["ttsVoice", "ttsRate"], (data) => {
       const voice = resolveTtsVoice(data && data.ttsVoice);
+      const rate = resolveTtsRate(data && data.ttsRate);
       if (chrome.offscreen) {
         setupOffscreen()
           .then(() => sendMessageToOffscreen({
             action: "preloadTTS_offscreen",
             text,
-            voice
+            voice,
+            rate
           }))
           .catch(err => console.warn("Background preload TTS failed:", err));
       } else if (typeof ff_preloadText === "function") {
-        ff_preloadText(text, voice);
+        ff_preloadText(text, voice, rate);
       }
     });
     return true;
@@ -911,6 +932,7 @@ let ff_currentAudio = null;
 let ff_preloadedAudioBlobUrl = null;
 let ff_preloadedText = null;
 let ff_preloadedVoice = null;
+let ff_preloadedRate = null;
 let ff_currentAudioResolve = null;
 
 const FF_TRUSTED_CLIENT_TOKEN = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
@@ -992,8 +1014,9 @@ function ff_generateHexId() {
   return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
-async function ff_connectAndSpeak(text, voice) {
+async function ff_connectAndSpeak(text, voice, rate) {
   const voiceName = resolveTtsVoice(voice);
+  const rateValue = formatEdgeRate(rate);
   const gec = await ff_generateSecMsGec();
   const connId = ff_generateHexId();
   
@@ -1010,7 +1033,7 @@ async function ff_connectAndSpeak(text, voice) {
       if (ff_currentWs !== ws) { ws.close(); return; }
       const configPayload = "Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n" + JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:"false",wordBoundaryEnabled:"true"},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}});
       ws.send(configPayload);
-      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='${voiceName}'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>${text}</prosody></voice></speak>`;
+      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='${voiceName}'><prosody pitch='+0Hz' rate='${rateValue}' volume='+0%'>${text}</prosody></voice></speak>`;
       const ssmlPayload = `X-RequestId:${ff_generateHexId()}\r\nContent-Type:application/ssml+xml\r\nX-Microsoft-OutputFormat:audio-24khz-48kbitrate-mono-mp3\r\nPath:ssml\r\n\r\n${ssml}`;
       ws.send(ssmlPayload);
     };
@@ -1042,11 +1065,11 @@ async function ff_connectAndSpeak(text, voice) {
   });
 }
 
-async function ff_requestEdgeAudio(text, voice) {
+async function ff_requestEdgeAudio(text, voice, rate) {
   let timeoutId = null;
   try {
     return await Promise.race([
-      ff_connectAndSpeak(text, voice),
+      ff_connectAndSpeak(text, voice, rate),
       new Promise((_, reject) => {
         timeoutId = setTimeout(
           () => reject(new Error("FF_Edge_TTS_Timeout")),
@@ -1059,10 +1082,11 @@ async function ff_requestEdgeAudio(text, voice) {
   }
 }
 
-async function ff_synthesizeEdgeAudio(text, requestedVoice) {
+async function ff_synthesizeEdgeAudio(text, requestedVoice, requestedRate) {
   const voice = resolveTtsVoice(requestedVoice);
+  const rate = resolveTtsRate(requestedRate);
   try {
-    return await ff_requestEdgeAudio(text, voice);
+    return await ff_requestEdgeAudio(text, voice, rate);
   } catch (err) {
     if (err && err.message === "Aborted") throw err;
     if (voice === VZ_TTS_DEFAULT_VOICE) throw err;
@@ -1070,26 +1094,40 @@ async function ff_synthesizeEdgeAudio(text, requestedVoice) {
       `Firefox Edge TTS voice ${voice} failed; falling back to ${VZ_TTS_DEFAULT_VOICE}.`,
       err && err.message ? err.message : err
     );
-    return await ff_requestEdgeAudio(text, VZ_TTS_DEFAULT_VOICE);
+    return await ff_requestEdgeAudio(text, VZ_TTS_DEFAULT_VOICE, rate);
   }
 }
 
-async function ff_preloadText(text, voice) {
+async function ff_preloadText(text, voice, rate) {
   const normalizedVoice = resolveTtsVoice(voice);
-  if (text === ff_preloadedText && normalizedVoice === ff_preloadedVoice) return;
+  const normalizedRate = resolveTtsRate(rate);
+  if (
+    text === ff_preloadedText &&
+    normalizedVoice === ff_preloadedVoice &&
+    normalizedRate === ff_preloadedRate
+  ) {
+    return;
+  }
   try {
-    const audioChunks = await ff_synthesizeEdgeAudio(text, normalizedVoice);
+    const audioChunks = await ff_synthesizeEdgeAudio(text, normalizedVoice, normalizedRate);
     const blob = new Blob(audioChunks, { type: "audio/mpeg" });
     if (ff_preloadedAudioBlobUrl) URL.revokeObjectURL(ff_preloadedAudioBlobUrl);
     ff_preloadedAudioBlobUrl = URL.createObjectURL(blob);
     ff_preloadedText = text;
     ff_preloadedVoice = normalizedVoice;
+    ff_preloadedRate = normalizedRate;
   } catch (e) {}
 }
 
-async function ff_playText(text, voice) {
+async function ff_playText(text, voice, rate) {
   const normalizedVoice = resolveTtsVoice(voice);
-  if (text === ff_preloadedText && normalizedVoice === ff_preloadedVoice && ff_preloadedAudioBlobUrl) {
+  const normalizedRate = resolveTtsRate(rate);
+  if (
+    text === ff_preloadedText &&
+    normalizedVoice === ff_preloadedVoice &&
+    normalizedRate === ff_preloadedRate &&
+    ff_preloadedAudioBlobUrl
+  ) {
     if (ff_currentAudio) { try { ff_currentAudio.pause(); } catch (e) {} }
     if (ff_currentAudioResolve) { ff_currentAudioResolve(); ff_currentAudioResolve = null; }
     ff_currentAudio = new Audio(ff_preloadedAudioBlobUrl);
@@ -1109,7 +1147,7 @@ async function ff_playText(text, voice) {
   
   let audioChunks;
   try {
-    audioChunks = await ff_synthesizeEdgeAudio(text, normalizedVoice);
+    audioChunks = await ff_synthesizeEdgeAudio(text, normalizedVoice, normalizedRate);
   } catch (err) {
     if (err && err.message === "Aborted") return;
     throw err;

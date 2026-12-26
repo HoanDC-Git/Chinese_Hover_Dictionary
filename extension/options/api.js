@@ -26,7 +26,19 @@ const DEFAULT_SETTINGS = {
   showPinyinInSentence: false,
   sentenceTargetLang: "vi",
   ttsVoice: "zh-CN-XiaoxiaoNeural",
+  ttsRate: "1",
 };
+
+function normalizeTtsRate(value) {
+  const parsed = typeof value === "number" ? value : parseFloat(value);
+  if (!Number.isFinite(parsed)) return 1;
+  const clamped = Math.min(2, Math.max(0.5, parsed));
+  return Math.round(clamped * 100) / 100;
+}
+
+function formatTtsRate(value) {
+  return `${normalizeTtsRate(value).toFixed(2)}x`;
+}
 
 const keys = [
   "keyUp",

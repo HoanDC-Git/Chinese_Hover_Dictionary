@@ -8,12 +8,12 @@
 *   **Hoạt động trong iframe và Shadow DOM:** content script chạy trong mọi frame và có fallback hit-test chữ trong shadow root; nhận phím tắt đúng kể cả khi đang gõ trong input nằm trong shadow DOM.
 *   **Vị trí popup ổn định:** giữ khoảng cách 4px, ưu tiên bên phải/bên trái theo quy tắc cố định trong REQUIREMENTS.md; ở cửa sổ nhỏ, popup tự chọn phía còn chỗ và giới hạn chiều cao thay vì che ký tự đang tra. Phím WASD nhích popup nhưng không để trôi khỏi màn hình.
 *   **Thao tác nhanh:** C sao chép từ, 1 2 3 4 phát âm các thẻ tương ứng, W A S D di chuyển popup, Alt + Q bật/tắt tiện ích (đổi được trong Cài đặt).
-*   **Phát âm:** giọng Microsoft Edge TTS chất lượng cao với 6 giọng tiếng phổ thông (mặc định Xiaoxiao; tự quay về Xiaoxiao nếu giọng đã chọn lỗi), fallback giọng trình duyệt trên Firefox.
+*   **Phát âm:** giọng Microsoft Edge TTS chất lượng cao với 6 giọng tiếng phổ thông (mặc định Xiaoxiao; tự quay về Xiaoxiao nếu giọng đã chọn lỗi) và tốc độ 0,5x–2x (mặc định 1x), fallback giọng trình duyệt trên Firefox.
 *   **Bôi đen dịch câu:** hiện nút dịch khi bôi đen chữ Hán; popup ngắn hiển thị Hán tự, pinyin, bản dịch VI/EN và nút phát âm. Văn bản dài mở modal riêng. Ngôn ngữ còn lại chỉ được dịch khi bạn bấm chuyển VI/EN (không tải trước cả hai).
 *   **Chiết tự & nét viết:** click vào Hán tự trong popup để mở bảng chiết tự (bộ thủ, thành phần, nghĩa, gợi ý) kèm hoạt ảnh viết nét bằng Hanzi Writer.
 *   **Báo lỗi từ vựng:** nút báo lỗi trong popup mở hộp thoại có focus trap, hỗ trợ bàn phím (Esc để đóng), có trạng thái đang gửi/thành công theo theme và cỡ chữ.
 *   **Giao diện & cỡ chữ:** theme Sáng/Tối ảnh hưởng đồng bộ popup tra từ, chiết tự, câu, báo lỗi, hướng dẫn, icon dịch và cả trang Cài đặt. Ba cỡ chữ Nhỏ/Trung bình/Lớn áp dụng cho popup, chiết tự, dịch câu, báo lỗi, hướng dẫn và bảng nét. Font Hán tự: hệ thống, Khải Thư tích hợp (FandolKai WOFF2) hoặc Tống Thể.
-*   **Cài đặt:** chọn theme/font/cỡ chữ, giọng phát âm, tốc độ nét, chế độ dữ liệu, đổi phím tắt (chặn trùng phím và báo rõ), hướng dẫn phím tắt cập nhật theo cấu hình thực tế và khôi phục mặc định hai bước (không dùng hộp thoại chặn).
+*   **Cài đặt:** chọn theme/font/cỡ chữ, giọng phát âm, tốc độ phát âm, tốc độ nét, chế độ dữ liệu, đổi phím tắt (chặn trùng phím và báo rõ), hướng dẫn phím tắt cập nhật theo cấu hình thực tế và khôi phục mặc định hai bước (không dùng hộp thoại chặn).
 
 ## Cách sử dụng
 
@@ -33,7 +33,7 @@ Tiện ích hoạt động cục bộ cho phần tra từ, nhưng một số tí
 | Phát âm | Microsoft Edge TTS (speech.platform.bing.com) hoặc giọng sẵn có của trình duyệt | Từ/câu cần đọc |
 | Hoạt ảnh nét viết | jsDelivr (cdn.jsdelivr.net/npm/hanzi-writer-data) | Mã ký tự cần tải dữ liệu nét |
 | Báo lỗi từ vựng & góp ý | Formspree (formspree.io) | Nội dung báo cáo/góp ý bạn nhập |
-| Cài đặt (giao diện, phím tắt, giọng phát âm) | chrome.storage.local trên máy | Không gửi đi đâu |
+| Cài đặt (giao diện, phím tắt, giọng và tốc độ phát âm) | chrome.storage.local trên máy | Không gửi đi đâu |
 
 Các endpoint dịch của Google là dịch vụ không chính thức, có thể thay đổi hoặc ngừng hoạt động. Không có dữ liệu nào được gửi đi nếu bạn không dùng tính năng tương ứng. Tiện ích không thu thập thông tin cá nhân, không có analytics.
 
@@ -51,7 +51,7 @@ extension/
 ├── background.js               # Service worker: IndexedDB, tra từ, TTS
 ├── content.js                  # Bắt sự kiện chuột/bàn phím, định vị popup, highlight
 ├── offscreen.html / offscreen.js  # Phát audio Edge TTS (Chrome)
-├── options.html / options.css  # Trang Cài đặt (theme đồng bộ, xem trước, giọng phát âm)
+├── options.html / options.css  # Trang Cài đặt (theme đồng bộ, xem trước, giọng và tốc độ phát âm)
 ├── options/
 │   ├── api.js                  # Giá trị mặc định dùng chung
 │   ├── theme-init.js           # Áp theme trước khi vẽ trang

@@ -6,6 +6,7 @@ async function loadSettings() {
     "enableNudge",
     "enableQuickActions",
     "enableSelectionTranslate",
+    "ttsRate",
     ...keys,
     ...dropdowns,
   ];
@@ -67,6 +68,13 @@ async function loadSettings() {
       }
     }
   });
+
+  // Set speech rate slider
+  const rateInput = document.getElementById("ttsRate");
+  if (rateInput) {
+    rateInput.value = String(normalizeTtsRate(data.ttsRate));
+    if (typeof updateTtsRateLabel === "function") updateTtsRateLabel();
+  }
 
   // Handle Theme Mockup Selection
   const activeThemeCard = document.getElementById(

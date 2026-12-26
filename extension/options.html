@@ -171,8 +171,8 @@
                 <div>
                   <h2 class="panel-title">Âm thanh &amp; phát âm</h2>
                   <p class="panel-desc">
-                    Chọn giọng đọc tiếng phổ thông dùng cho thẻ hover và dịch
-                    câu.
+                    Chọn giọng đọc và tốc độ phát âm tiếng phổ thông dùng cho
+                    thẻ hover và dịch câu.
                   </p>
                 </div>
               </div>
@@ -207,6 +207,114 @@
                         Yunxia (Nam, dễ thương)
                       </option>
                     </select>
+                  </div>
+                </div>
+
+                <div class="key-row">
+                  <div class="key-info">
+                    <div class="key-label">Tốc độ phát âm</div>
+                    <div class="key-desc">
+                      Từ 0,5x đến 2x (mặc định 1x). Thay đổi có hiệu lực ngay ở
+                      lần nghe tiếp theo.
+                    </div>
+                  </div>
+                  <div class="key-input-container">
+                    <div class="tts-rate-control">
+                      <output
+                        id="ttsRateValue"
+                        class="rate-readout"
+                        for="ttsRate"
+                        >1.00x</output
+                      >
+                      <div class="rate-slider-row">
+                        <button
+                          type="button"
+                          id="ttsRateDecrease"
+                          class="rate-step-btn"
+                          aria-label="Giảm tốc độ phát âm"
+                        >
+                          −
+                        </button>
+                        <input
+                          type="range"
+                          id="ttsRate"
+                          class="range-input"
+                          min="0.5"
+                          max="2"
+                          step="0.05"
+                          value="1"
+                          aria-label="Tốc độ phát âm"
+                        />
+                        <button
+                          type="button"
+                          id="ttsRateIncrease"
+                          class="rate-step-btn"
+                          aria-label="Tăng tốc độ phát âm"
+                        >
+                          +
+                        </button>
+                      </div>
+                      <div
+                        class="rate-presets"
+                        role="group"
+                        aria-label="Tốc độ nhanh"
+                      >
+                        <button
+                          type="button"
+                          class="rate-preset"
+                          data-rate="0.5"
+                          aria-pressed="false"
+                        >
+                          <span class="rate-preset-value">0.5</span>
+                          <span class="rate-preset-note"></span>
+                        </button>
+                        <button
+                          type="button"
+                          class="rate-preset"
+                          data-rate="0.75"
+                          aria-pressed="false"
+                        >
+                          <span class="rate-preset-value">0.75</span>
+                          <span class="rate-preset-note"></span>
+                        </button>
+                        <button
+                          type="button"
+                          class="rate-preset"
+                          data-rate="1"
+                          aria-pressed="true"
+                        >
+                          <span class="rate-preset-value">1.0</span>
+                          <span class="rate-preset-note">Chuẩn</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="rate-preset"
+                          data-rate="1.25"
+                          aria-pressed="false"
+                        >
+                          <span class="rate-preset-value">1.25</span>
+                          <span class="rate-preset-note"></span>
+                        </button>
+                        <button
+                          type="button"
+                          class="rate-preset"
+                          data-rate="1.5"
+                          aria-pressed="false"
+                        >
+                          <span class="rate-preset-value">1.5</span>
+                          <span class="rate-preset-note"></span>
+                        </button>
+                        <button
+                          type="button"
+                          class="rate-preset"
+                          data-rate="2"
+                          aria-pressed="false"
+                        >
+                          <span class="rate-preset-value">2.0</span>
+                          <span class="rate-preset-note"></span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
