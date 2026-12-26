@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="options.css" />
     <script src="options/api.js"></script>
     <script src="options/ui-bind.js"></script>
-    <script src="options/dict-search.js"></script>
     <script src="options/main.js"></script>
   </head>
   <body>
@@ -32,8 +31,8 @@
             <h1>Cài Đặt Tiện Ích</h1>
           </div>
           <p class="subtitle">
-            Tùy chỉnh hiển thị, phím tắt và hiệu năng tra từ. Mọi thay đổi được
-            lưu ngay.
+            Tùy chỉnh hiển thị, âm thanh, phím tắt và hiệu năng tra từ. Mọi
+            thay đổi được lưu ngay.
           </p>
         </div>
         <div class="autosave-chip" title="Cài đặt được lưu tự động">
@@ -162,6 +161,52 @@
                     </div>
                   </div>
                   <div class="theme-label">Tối</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel panel-audio">
+              <div class="panel-heading">
+                <div>
+                  <h2 class="panel-title">Âm thanh &amp; phát âm</h2>
+                  <p class="panel-desc">
+                    Chọn giọng đọc tiếng phổ thông dùng cho thẻ hover và dịch
+                    câu.
+                  </p>
+                </div>
+              </div>
+
+              <div class="settings-rows">
+                <div class="key-row">
+                  <div class="key-info">
+                    <div class="key-label">Giọng phát âm</div>
+                    <div class="key-desc">
+                      Mặc định Xiaoxiao. Nếu giọng đã chọn gặp lỗi, tiện ích tự
+                      quay về Xiaoxiao.
+                    </div>
+                  </div>
+                  <div class="key-input-container">
+                    <select id="ttsVoice" class="select-input">
+                      <option value="zh-CN-XiaoxiaoNeural">
+                        Xiaoxiao (Nữ, ấm áp — Mặc định)
+                      </option>
+                      <option value="zh-CN-XiaoyiNeural">
+                        Xiaoyi (Nữ, sôi nổi)
+                      </option>
+                      <option value="zh-CN-YunxiNeural">
+                        Yunxi (Nam, trẻ trung, tươi sáng)
+                      </option>
+                      <option value="zh-CN-YunyangNeural">
+                        Yunyang (Nam, chuyên nghiệp, kiểu tin tức)
+                      </option>
+                      <option value="zh-CN-YunjianNeural">
+                        Yunjian (Nam, mạnh mẽ)
+                      </option>
+                      <option value="zh-CN-YunxiaNeural">
+                        Yunxia (Nam, dễ thương)
+                      </option>
+                    </select>
+                  </div>
                 </div>
               </div>
             </section>
@@ -445,67 +490,6 @@
           </div>
         </div>
 
-        <section class="panel dict-panel" aria-labelledby="dict-title">
-          <div class="panel-heading dict-heading">
-            <div>
-              <h2 class="panel-title" id="dict-title">Tra từ điển</h2>
-              <p class="panel-desc">
-                Tìm theo chữ Hán hoặc pinyin (không cần dấu). Từ đã tra gần đây
-                và từ yêu thích được lưu cục bộ trên máy.
-              </p>
-            </div>
-          </div>
-
-          <div class="dict-search-bar">
-            <input
-              id="dictSearchInput"
-              type="search"
-              class="dict-search-input"
-              placeholder="Nhập chữ Hán hoặc pinyin, ví dụ 学习 / xuexi"
-              aria-label="Tìm trong từ điển"
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <button id="dictSearchClear" type="button" class="dict-clear-btn" hidden>
-              Xóa
-            </button>
-          </div>
-
-          <div class="dict-tabs" role="tablist" aria-label="Tra từ điển">
-            <button
-              type="button"
-              class="dict-tab selected"
-              role="tab"
-              aria-selected="true"
-              data-dict-tab="results"
-            >
-              Kết quả
-            </button>
-            <button
-              type="button"
-              class="dict-tab"
-              role="tab"
-              aria-selected="false"
-              data-dict-tab="history"
-            >
-              Lịch sử
-            </button>
-            <button
-              type="button"
-              class="dict-tab"
-              role="tab"
-              aria-selected="false"
-              data-dict-tab="favorites"
-            >
-              Yêu thích
-            </button>
-          </div>
-
-          <div id="dictResults" class="dict-results" role="tabpanel" aria-live="polite">
-            <p class="dict-empty">Nhập chữ Hán hoặc pinyin để bắt đầu tra cứu.</p>
-          </div>
-        </section>
-
         <section class="support-section" aria-labelledby="support-title">
           <div class="support-heading">
             <div>
@@ -581,9 +565,9 @@
           </div>
           <ul class="privacy-list">
             <li>
-              <strong>Lưu trên máy:</strong> cài đặt, lịch sử tra từ gần đây
-              (tối đa 50 mục) và danh sách từ yêu thích chỉ nằm trong
-              <code>chrome.storage.local</code>, không gửi đi đâu.
+              <strong>Lưu trên máy:</strong> cài đặt (giao diện, phím tắt,
+              giọng phát âm) chỉ nằm trong <code>chrome.storage.local</code>,
+              không gửi đi đâu.
             </li>
             <li>
               <strong>Dịch câu:</strong> khi bôi đen để dịch, nội dung được gửi

@@ -10,6 +10,23 @@ const SWAP_SECOND_WORD = { swappedWord: 0xC31713DB, swappedSum: 0x1881CE3C, swap
 const MIX_FIRST_WORD = [0xCF98B111, 0x87085B9F, 0x12CEB96D, 0x257E1D83];
 const MIX_SECOND_WORD = [0xA27416F5, 0xD38396FF, 0x7C932B89, 0xBFA49F69];
 
+const OFFSCREEN_TTS_DEFAULT_VOICE = "zh-CN-XiaoxiaoNeural";
+const OFFSCREEN_TTS_VOICES = new Set([
+  "zh-CN-XiaoxiaoNeural",
+  "zh-CN-XiaoyiNeural",
+  "zh-CN-YunxiNeural",
+  "zh-CN-YunyangNeural",
+  "zh-CN-YunjianNeural",
+  "zh-CN-YunxiaNeural",
+]);
+const OFFSCREEN_TTS_TIMEOUT_MS = 10000;
+
+function normalizeOffscreenTtsVoice(voice) {
+  return OFFSCREEN_TTS_VOICES.has(voice)
+    ? voice
+    : OFFSCREEN_TTS_DEFAULT_VOICE;
+}
+
 let currentWs = null;
 let currentAudio = null;
 
@@ -109,7 +126,8 @@ function warmUpAudio() {
 warmUpAudio();
 
 // Perform WebSocket synthesis from Edge TTS API
-async function connectAndSpeak(text) {
+async function connectAndSpeak(text, voice) {
+  const voiceName = normalizeOffscreenTtsVoice(voice);
   const gec = await generateSecMsGec();
   const connId = generateHexId();
   
@@ -149,12 +167,12 @@ async function connectAndSpeak(text) {
         });
       ws.send(configPayload);
       
-      console.log("Sending SSML payload for text:", text);
+      console.log("Sending SSML payload for text:", text, "voice:", voiceName);
       const requestId = generateHexId();
       // Valid SSML for Edge Read Aloud endpoint (only speak, voice, and prosody tags are supported)
       const ssml = 
         `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'>` +
-          `<voice name='zh-CN-XiaoxiaoNeural'>` +
+          `<voice name='${voiceName}'>` +
             `<prosody pitch='+0Hz' rate='+0%' volume='+0%'>${text}</prosody>` +
           `</voice>` +
         `</speak>`;
@@ -268,27 +286,63 @@ async function speakNativeFallback(text) {
 
 let preloadedAudioBlobUrl = null;
 let preloadedText = null;
+let preloadedVoice = null;
 let currentAudioResolve = null;
 
-async function preloadText(text) {
-  if (text === preloadedText) return;
+async function requestEdgeAudio(text, voice) {
+  let timeoutId = null;
   try {
-    const audioChunks = await connectAndSpeak(text);
+    return await Promise.race([
+      connectAndSpeak(text, voice),
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(
+          () => reject(new Error("Edge_TTS_Timeout")),
+          OFFSCREEN_TTS_TIMEOUT_MS
+        );
+      })
+    ]);
+  } finally {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+  }
+}
+
+async function synthesizeEdgeAudio(text, requestedVoice) {
+  const voice = normalizeOffscreenTtsVoice(requestedVoice);
+  try {
+    return await requestEdgeAudio(text, voice);
+  } catch (err) {
+    if (err && err.message === "Aborted") throw err;
+    if (voice === OFFSCREEN_TTS_DEFAULT_VOICE) throw err;
+    console.warn(
+      `Edge TTS voice ${voice} failed; falling back to ${OFFSCREEN_TTS_DEFAULT_VOICE}. Error:`,
+      err && err.message ? err.message : err
+    );
+    return await requestEdgeAudio(text, OFFSCREEN_TTS_DEFAULT_VOICE);
+  }
+}
+
+async function preloadText(text, voice) {
+  const normalizedVoice = normalizeOffscreenTtsVoice(voice);
+  if (text === preloadedText && normalizedVoice === preloadedVoice) return;
+  try {
+    const audioChunks = await synthesizeEdgeAudio(text, normalizedVoice);
     const blob = new Blob(audioChunks, { type: "audio/mpeg" });
     if (preloadedAudioBlobUrl) URL.revokeObjectURL(preloadedAudioBlobUrl);
     preloadedAudioBlobUrl = URL.createObjectURL(blob);
     preloadedText = text;
-    console.log("Preloaded TTS for:", text);
+    preloadedVoice = normalizedVoice;
+    console.log("Preloaded TTS for:", text, "voice:", normalizedVoice);
   } catch (e) {
     console.warn("Preload failed", e);
   }
 }
 
 // Function to synthesize and play text
-async function playText(text) {
-  console.log("playText called with:", text);
+async function playText(text, voice) {
+  const normalizedVoice = normalizeOffscreenTtsVoice(voice);
+  console.log("playText called with:", text, "voice:", normalizedVoice);
   
-  if (text === preloadedText && preloadedAudioBlobUrl) {
+  if (text === preloadedText && normalizedVoice === preloadedVoice && preloadedAudioBlobUrl) {
     console.log("Playing preloaded audio...");
     if (currentAudio) {
       try { currentAudio.pause(); } catch (e) {}
@@ -345,11 +399,7 @@ async function playText(text) {
   }
 
   try {
-    const TIMEOUT_MS = 10000;
-    const audioChunks = await Promise.race([
-      connectAndSpeak(text),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Edge_TTS_Timeout")), TIMEOUT_MS))
-    ]);
+    const audioChunks = await synthesizeEdgeAudio(text, normalizedVoice);
 
     console.log("Successfully gathered audio chunks. Assembling Blob...");
     
@@ -373,7 +423,7 @@ async function playText(text) {
       currentAudio.onerror = currentAudio.onended;
     });
   } catch (err) {
-    if (err.message === "Aborted") {
+    if (err && err.message === "Aborted") {
       console.log("Speech request aborted due to a new incoming request.");
       return;
     }
@@ -386,7 +436,7 @@ async function playText(text) {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   console.log("Offscreen received message:", message);
   if (message.action === "speak_offscreen") {
-    playText(message.text)
+    playText(message.text, message.voice)
       .then(() => {
         console.log("Speech finished playing, sending success response...");
         sendResponse({ success: true });
@@ -399,7 +449,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
   
   if (message.action === "preloadTTS_offscreen") {
-    preloadText(message.text);
+    preloadText(message.text, message.voice);
     sendResponse({ success: true });
     return false;
   }

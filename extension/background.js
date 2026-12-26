@@ -116,6 +116,23 @@ const DB_NAME = "ChineseDictionaryDB";
 // IndexedDB bắt buộc version phải là SỐ NGUYÊN. Hàm này giúp chuyển chuỗi "1.0.4.12" thành số nguyên an toàn.
 const API = typeof browser !== 'undefined' ? browser : chrome;
 const APP_VERSION = API.runtime.getManifest().version; // Lấy trực tiếp từ manifest.json (Hỗ trợ cả Chrome và Firefox)
+
+// Mandarin voices supported by Edge TTS. The selected voice is read from
+// chrome.storage.local for every request so changes in Options apply at once.
+const VZ_TTS_DEFAULT_VOICE = "zh-CN-XiaoxiaoNeural";
+const VZ_TTS_VOICES = new Set([
+  "zh-CN-XiaoxiaoNeural",
+  "zh-CN-XiaoyiNeural",
+  "zh-CN-YunxiNeural",
+  "zh-CN-YunyangNeural",
+  "zh-CN-YunjianNeural",
+  "zh-CN-YunxiaNeural",
+]);
+
+function resolveTtsVoice(voice) {
+  return VZ_TTS_VOICES.has(voice) ? voice : VZ_TTS_DEFAULT_VOICE;
+}
+
 function parseVersionString(verStr) {
   const parts = verStr.split('.');
   let num = 0;
@@ -562,7 +579,8 @@ const INSTALL_DEFAULTS = {
   memoryMode: "db",
   showDecompStroke: true,
   showPinyinInSentence: false,
-  sentenceTargetLang: "vi"
+  sentenceTargetLang: "vi",
+  ttsVoice: VZ_TTS_DEFAULT_VOICE
 };
 
 // Initialize state on installation and add any newly introduced defaults on
@@ -576,8 +594,14 @@ chrome.runtime.onInstalled.addListener(async () => {
   if (Object.keys(missing).length > 0) {
     await chrome.storage.local.set(missing);
   }
-  // Remove legacy unused keys from older installations.
-  await chrome.storage.local.remove(["keySpeak", "keyStroke"]);
+  // Remove legacy unused keys from older installations (including removed
+  // dictionary-search history/favorites).
+  await chrome.storage.local.remove([
+    "keySpeak",
+    "keyStroke",
+    "searchHistory",
+    "favoriteWords"
+  ]);
 
   const { active } = await chrome.storage.local.get("active");
   updateUI(active !== false);
@@ -605,11 +629,6 @@ chrome.storage.onChanged.addListener((changes) => {
     } else if (mode === "ram") {
       loadDictionary();
     }
-  }
-  if (changes.searchHistory) {
-    historyCache = Array.isArray(changes.searchHistory.newValue)
-      ? changes.searchHistory.newValue
-      : [];
   }
 });
 
@@ -678,257 +697,71 @@ async function sendMessageToOffscreen(message) {
   throw new Error("Failed to communicate with offscreen document after multiple attempts.");
 }
 
-// ---------- Lookup history, dictionary search and word details ----------
-let historyCache = null;
-let historyLastWord = "";
-
-async function recordHistory(word) {
-  if (!word || typeof word !== "string") return;
-  if (word === historyLastWord) return;
-  historyLastWord = word;
-  try {
-    if (!historyCache) {
-      const data = await chrome.storage.local.get("searchHistory");
-      historyCache = Array.isArray(data.searchHistory) ? data.searchHistory : [];
-    }
-    historyCache = [word, ...historyCache.filter((w) => w !== word)].slice(0, 50);
-    await chrome.storage.local.set({ searchHistory: historyCache });
-  } catch (err) {
-    console.warn("Could not save lookup history:", err);
-  }
-}
-
-function stripPinyinForSearch(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[üǖǘǚǜ]/g, "v")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[1-5]/g, "")
-    .replace(/[^a-z]/g, "");
-}
-
-function searchDictObject(dict, simpQuery, isPinyinQuery, limit) {
-  const results = [];
-  if (!dict) return results;
-
-  if (!isPinyinQuery) {
-    if (dict[simpQuery]) {
-      results.push({ word: simpQuery, defs: dict[simpQuery] });
-    }
-    for (const key of Object.keys(dict)) {
-      if (results.length >= limit) break;
-      if (key !== simpQuery && key.startsWith(simpQuery)) {
-        results.push({ word: key, defs: dict[key] });
-      }
-    }
-    return results;
-  }
-
-  const norm = stripPinyinForSearch(simpQuery);
-  if (!norm) return results;
-  const exact = [];
-  const prefix = [];
-  const contains = [];
-  for (const key of Object.keys(dict)) {
-    const defs = dict[key];
-    if (!defs) continue;
-    let rank = 0;
-    for (const d of defs) {
-      const py = stripPinyinForSearch(d && d[0]);
-      if (!py) continue;
-      if (py === norm) { rank = 1; break; }
-      if (py.startsWith(norm)) rank = rank === 1 ? 1 : 2;
-      else if (py.includes(norm) && rank === 0) rank = 3;
-    }
-    if (rank === 1) exact.push({ word: key, defs });
-    else if (rank === 2) prefix.push({ word: key, defs });
-    else if (rank === 3) contains.push({ word: key, defs });
-  }
-  return exact.concat(prefix, contains).slice(0, limit);
-}
-
-async function searchDictionaryInDb(simpQuery, isPinyinQuery, limit) {
-  await initWordDB();
-  const db = await openDB();
-  const results = [];
-
-  if (!isPinyinQuery) {
-    const exact = await getFromDB(simpQuery);
-    if (exact) results.push({ word: simpQuery, defs: exact });
-    if (results.length >= limit) return results;
-
-    await new Promise((resolve) => {
-      try {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const store = tx.objectStore(STORE_NAME);
-        const range = IDBKeyRange.bound(simpQuery, simpQuery + "￿");
-        const req = store.openCursor(range);
-        req.onsuccess = () => {
-          const cursor = req.result;
-          if (!cursor || results.length >= limit) {
-            resolve();
-            return;
-          }
-          if (cursor.key !== simpQuery) {
-            results.push({ word: cursor.key, defs: cursor.value.defs });
-          }
-          cursor.continue();
-        };
-        req.onerror = () => resolve();
-      } catch (err) {
-        resolve();
-      }
-    });
-    return results;
-  }
-
-  const norm = stripPinyinForSearch(simpQuery);
-  if (!norm) return results;
-  const exact = [];
-  const prefix = [];
-  const contains = [];
-  await new Promise((resolve) => {
-    try {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.openCursor();
-      req.onsuccess = () => {
-        const cursor = req.result;
-        if (!cursor) {
-          resolve();
-          return;
-        }
-        const key = cursor.key;
-        const defs = cursor.value.defs;
-        if (defs) {
-          let rank = 0;
-          for (const d of defs) {
-            const py = stripPinyinForSearch(d && d[0]);
-            if (!py) continue;
-            if (py === norm) { rank = 1; break; }
-            if (py.startsWith(norm)) rank = rank === 1 ? 1 : 2;
-            else if (py.includes(norm) && rank === 0) rank = 3;
-          }
-          if (rank === 1) exact.push({ word: key, defs });
-          else if (rank === 2) prefix.push({ word: key, defs });
-          else if (rank === 3) contains.push({ word: key, defs });
-        }
-        cursor.continue();
-      };
-      req.onerror = () => resolve();
-    } catch (err) {
-      resolve();
-    }
-  });
-  return exact.concat(prefix, contains).slice(0, limit);
-}
-
-async function searchDictionaryEntries(rawQuery, limit = 30) {
-  const query = String(rawQuery || "").trim();
-  if (!query) return [];
-  const isHanQuery = /\p{Script=Han}/u.test(query);
-  const t2s = isHanQuery ? await loadT2S() : {};
-  const simpQuery = isHanQuery ? convertToSimplified(query, t2s) : query;
-
-  const data = await chrome.storage.local.get("memoryMode");
-  const mode = data.memoryMode || "db";
-
-  if (mode === "ram" || !wordDbReady) {
-    const dict = mode === "ram" ? await loadDictionary() : (wordSeedDict || await ensureWordSeed());
-    return searchDictObject(dict, simpQuery, !isHanQuery, limit);
-  }
-
-  try {
-    return await searchDictionaryInDb(simpQuery, !isHanQuery, limit);
-  } catch (err) {
-    console.warn("Dictionary search via IndexedDB failed, falling back to seed:", err);
-    const dict = wordSeedDict || await ensureWordSeed();
-    return searchDictObject(dict, simpQuery, !isHanQuery, limit);
-  }
-}
-
-async function getWordDefinitions(words) {
-  const unique = Array.from(new Set((words || []).filter((w) => typeof w === "string")));
-  const map = {};
-  if (!unique.length) return map;
-
-  const data = await chrome.storage.local.get("memoryMode");
-  const mode = data.memoryMode || "db";
-
-  if (mode === "db" && wordDbReady) {
-    try {
-      await initWordDB();
-      const rows = await Promise.all(unique.map(async (word) => [word, await getFromDB(word)]));
-      for (const [word, defs] of rows) {
-        if (defs) map[word] = defs;
-      }
-      return map;
-    } catch (err) {
-      console.warn("getWordDefinitions DB lookup failed:", err);
-    }
-  }
-
-  const dict = mode === "ram" ? await loadDictionary() : (wordSeedDict || await ensureWordSeed());
-  for (const word of unique) {
-    if (dict[word]) map[word] = dict[word];
-  }
-  return map;
-}
-
 // Handle messages from content script
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "speak") {
-    console.log("Background received speak request for text:", message.text);
-    
-    // Firefox fallback (no offscreen API support yet, but background scripts can play audio directly)
-    if (!chrome.offscreen) {
-      console.log("chrome.offscreen is undefined. Falling back to direct playback (Firefox).");
-      if (typeof ff_playText === "function") {
-        ff_playText(message.text)
-          .then(() => {
-            console.log("Fallback speech finished playing.");
-            sendResponse({ success: true });
-          })
-          .catch(err => {
-            console.error("Fallback speech failed:", err);
-            sendResponse({ error: err.message });
-          });
-        return true;
-      } else {
-        console.error("ff_playText fallback function not found!");
-        sendResponse({ error: "ff_playText fallback function not found." });
-        return false;
-      }
-    }
+    const text = message.text;
+    console.log("Background received speak request for text:", text);
 
-    // Chrome logic using offscreen document
-    setupOffscreen()
-      .then(() => sendMessageToOffscreen({
-        action: "speak_offscreen",
-        text: message.text
-      }))
-      .then((response) => {
-        sendResponse(response);
-      })
-      .catch(err => {
-        console.error("Background speak orchestration failed:", err);
-        sendResponse({ error: err.message });
-      });
+    chrome.storage.local.get("ttsVoice", (data) => {
+      const voice = resolveTtsVoice(data && data.ttsVoice);
+      console.log("Using TTS voice:", voice);
+
+      // Firefox fallback (no offscreen API support yet, but background scripts can play audio directly)
+      if (!chrome.offscreen) {
+        console.log("chrome.offscreen is undefined. Falling back to direct playback (Firefox).");
+        if (typeof ff_playText === "function") {
+          ff_playText(text, voice)
+            .then(() => {
+              console.log("Fallback speech finished playing.");
+              sendResponse({ success: true });
+            })
+            .catch(err => {
+              console.error("Fallback speech failed:", err);
+              sendResponse({ error: err.message });
+            });
+          return;
+        } else {
+          console.error("ff_playText fallback function not found!");
+          sendResponse({ error: "ff_playText fallback function not found." });
+          return;
+        }
+      }
+
+      // Chrome logic using offscreen document
+      setupOffscreen()
+        .then(() => sendMessageToOffscreen({
+          action: "speak_offscreen",
+          text,
+          voice
+        }))
+        .then((response) => {
+          sendResponse(response);
+        })
+        .catch(err => {
+          console.error("Background speak orchestration failed:", err);
+          sendResponse({ error: err.message });
+        });
+    });
     return true; // Keep message channel open for asynchronous reply
   }
   
   if (message.action === "preloadTTS") {
-    if (chrome.offscreen) {
-      setupOffscreen()
-        .then(() => sendMessageToOffscreen({
-          action: "preloadTTS_offscreen",
-          text: message.text
-        }))
-        .catch(err => console.warn("Background preload TTS failed:", err));
-    } else {
-      if (typeof ff_preloadText === "function") ff_preloadText(message.text);
-    }
+    const text = message.text;
+    chrome.storage.local.get("ttsVoice", (data) => {
+      const voice = resolveTtsVoice(data && data.ttsVoice);
+      if (chrome.offscreen) {
+        setupOffscreen()
+          .then(() => sendMessageToOffscreen({
+            action: "preloadTTS_offscreen",
+            text,
+            voice
+          }))
+          .catch(err => console.warn("Background preload TTS failed:", err));
+      } else if (typeof ff_preloadText === "function") {
+        ff_preloadText(text, voice);
+      }
+    });
     return true;
   }
   
@@ -968,7 +801,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (mode === "ram") {
           const dict = await loadDictionary();
           const result = findDictionaryMatches(dict, text, originalText);
-          if (result.matches && result.matches.length) recordHistory(result.matches[0]);
           sendResponse(result);
           return;
         }
@@ -987,7 +819,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           if (!wordDbReady) {
             const seedDict = wordSeedDict || (await ensureWordSeed());
             const result = findDictionaryMatches(seedDict, text, originalText);
-            if (result.matches && result.matches.length) recordHistory(result.matches[0]);
             sendResponse(result);
             return;
           }
@@ -1011,7 +842,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             originalMatches[c.simp] = c.trad;
           }
         });
-        if (matches.length) recordHistory(matches[0]);
         sendResponse({ matches, definitions: results, originalMatches });
       } catch (err) {
         console.error("Lookup failed:", err);
@@ -1071,48 +901,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
-  if (message.action === "searchDictionary") {
-    searchDictionaryEntries(message.query, message.limit || 30)
-      .then((results) => sendResponse({ ok: true, results }))
-      .catch((err) => {
-        console.error("Dictionary search failed:", err);
-        sendResponse({ ok: false, results: [], error: err && err.message ? err.message : String(err) });
-      });
-    return true;
-  }
-
-  if (message.action === "getWordDetails") {
-    getWordDefinitions(message.words || [])
-      .then((words) => sendResponse({ ok: true, words }))
-      .catch((err) => {
-        console.error("getWordDetails failed:", err);
-        sendResponse({ ok: false, words: {} });
-      });
-    return true;
-  }
-
-  if (message.action === "recordHistory") {
-    recordHistory(message.word)
-      .then(() => sendResponse({ ok: true }))
-      .catch(() => sendResponse({ ok: false }));
-    return true;
-  }
-
-  if (message.action === "getDictionary") {
-    chrome.storage.local.get("memoryMode", async (data) => {
-      if (data.memoryMode === "db") {
-        sendResponse(null); // Not supported in DB mode to transfer entire DB to content script
-      } else {
-        loadDictionary()
-          .then(dict => sendResponse(dict))
-          .catch(err => {
-            console.error("Failed to supply dictionary:", err);
-            sendResponse(null);
-          });
-      }
-    });
-    return true; // Keep message channel open for asynchronous reply
-  }
 });
 
 // ==========================================
@@ -1122,6 +910,7 @@ let ff_currentWs = null;
 let ff_currentAudio = null;
 let ff_preloadedAudioBlobUrl = null;
 let ff_preloadedText = null;
+let ff_preloadedVoice = null;
 let ff_currentAudioResolve = null;
 
 const FF_TRUSTED_CLIENT_TOKEN = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
@@ -1131,6 +920,7 @@ const FF_SWAP_FIRST_WORD = { swappedWord: 0xEF0569FB, swappedSum: 0x76F50F34, sw
 const FF_SWAP_SECOND_WORD = { swappedWord: 0xC31713DB, swappedSum: 0x1881CE3C, swappedProduct: 0x35BD1EC9 };
 const FF_MIX_FIRST_WORD = [0xCF98B111, 0x87085B9F, 0x12CEB96D, 0x257E1D83];
 const FF_MIX_SECOND_WORD = [0xA27416F5, 0xD38396FF, 0x7C932B89, 0xBFA49F69];
+const FF_TTS_TIMEOUT_MS = 10000;
 
 function ff_swapHalves(value) {
   return ((value << 16) | (value >>> 16)) >>> 0;
@@ -1202,7 +992,8 @@ function ff_generateHexId() {
   return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
-async function ff_connectAndSpeak(text) {
+async function ff_connectAndSpeak(text, voice) {
+  const voiceName = resolveTtsVoice(voice);
   const gec = await ff_generateSecMsGec();
   const connId = ff_generateHexId();
   
@@ -1219,7 +1010,7 @@ async function ff_connectAndSpeak(text) {
       if (ff_currentWs !== ws) { ws.close(); return; }
       const configPayload = "Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n" + JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:"false",wordBoundaryEnabled:"true"},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}});
       ws.send(configPayload);
-      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='zh-CN-XiaoxiaoNeural'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>${text}</prosody></voice></speak>`;
+      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'><voice name='${voiceName}'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>${text}</prosody></voice></speak>`;
       const ssmlPayload = `X-RequestId:${ff_generateHexId()}\r\nContent-Type:application/ssml+xml\r\nX-Microsoft-OutputFormat:audio-24khz-48kbitrate-mono-mp3\r\nPath:ssml\r\n\r\n${ssml}`;
       ws.send(ssmlPayload);
     };
@@ -1251,19 +1042,54 @@ async function ff_connectAndSpeak(text) {
   });
 }
 
-async function ff_preloadText(text) {
-  if (text === ff_preloadedText) return;
+async function ff_requestEdgeAudio(text, voice) {
+  let timeoutId = null;
   try {
-    const audioChunks = await ff_connectAndSpeak(text);
+    return await Promise.race([
+      ff_connectAndSpeak(text, voice),
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(
+          () => reject(new Error("FF_Edge_TTS_Timeout")),
+          FF_TTS_TIMEOUT_MS
+        );
+      })
+    ]);
+  } finally {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+  }
+}
+
+async function ff_synthesizeEdgeAudio(text, requestedVoice) {
+  const voice = resolveTtsVoice(requestedVoice);
+  try {
+    return await ff_requestEdgeAudio(text, voice);
+  } catch (err) {
+    if (err && err.message === "Aborted") throw err;
+    if (voice === VZ_TTS_DEFAULT_VOICE) throw err;
+    console.warn(
+      `Firefox Edge TTS voice ${voice} failed; falling back to ${VZ_TTS_DEFAULT_VOICE}.`,
+      err && err.message ? err.message : err
+    );
+    return await ff_requestEdgeAudio(text, VZ_TTS_DEFAULT_VOICE);
+  }
+}
+
+async function ff_preloadText(text, voice) {
+  const normalizedVoice = resolveTtsVoice(voice);
+  if (text === ff_preloadedText && normalizedVoice === ff_preloadedVoice) return;
+  try {
+    const audioChunks = await ff_synthesizeEdgeAudio(text, normalizedVoice);
     const blob = new Blob(audioChunks, { type: "audio/mpeg" });
     if (ff_preloadedAudioBlobUrl) URL.revokeObjectURL(ff_preloadedAudioBlobUrl);
     ff_preloadedAudioBlobUrl = URL.createObjectURL(blob);
     ff_preloadedText = text;
+    ff_preloadedVoice = normalizedVoice;
   } catch (e) {}
 }
 
-async function ff_playText(text) {
-  if (text === ff_preloadedText && ff_preloadedAudioBlobUrl) {
+async function ff_playText(text, voice) {
+  const normalizedVoice = resolveTtsVoice(voice);
+  if (text === ff_preloadedText && normalizedVoice === ff_preloadedVoice && ff_preloadedAudioBlobUrl) {
     if (ff_currentAudio) { try { ff_currentAudio.pause(); } catch (e) {} }
     if (ff_currentAudioResolve) { ff_currentAudioResolve(); ff_currentAudioResolve = null; }
     ff_currentAudio = new Audio(ff_preloadedAudioBlobUrl);
@@ -1281,10 +1107,13 @@ async function ff_playText(text) {
   if (ff_currentAudio) { try { ff_currentAudio.pause(); } catch (e) {} ff_currentAudio = null; }
   if (ff_currentAudioResolve) { ff_currentAudioResolve(); ff_currentAudioResolve = null; }
   
-  const audioChunks = await Promise.race([
-    ff_connectAndSpeak(text),
-    new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 10000))
-  ]);
+  let audioChunks;
+  try {
+    audioChunks = await ff_synthesizeEdgeAudio(text, normalizedVoice);
+  } catch (err) {
+    if (err && err.message === "Aborted") return;
+    throw err;
+  }
   const blob = new Blob(audioChunks, { type: "audio/mpeg" });
   ff_currentAudio = new Audio(URL.createObjectURL(blob));
   await ff_currentAudio.play();

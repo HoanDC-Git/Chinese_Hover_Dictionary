@@ -25,6 +25,7 @@ const DEFAULT_SETTINGS = {
   showDecompStroke: true,
   showPinyinInSentence: false,
   sentenceTargetLang: "vi",
+  ttsVoice: "zh-CN-XiaoxiaoNeural",
 };
 
 const keys = [
@@ -40,4 +41,4 @@ const keys = [
   "keyToggleActive",
 ];
 
-const dropdowns = ["fontFamily", "fontSize", "strokeSpeed", "memoryMode"];
+const dropdowns = ["fontFamily", "fontSize", "strokeSpeed", "memoryMode", "ttsVoice"];

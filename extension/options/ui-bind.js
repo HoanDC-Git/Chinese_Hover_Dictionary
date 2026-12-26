@@ -282,7 +282,7 @@ function bindEvents() {
       }
 
       resetRestoreButton();
-      // Reset real setting keys, keep local lookup history and favorites.
+      // Reset real setting keys.
       await chrome.storage.local.set(DEFAULT_SETTINGS);
       await chrome.storage.local.remove(["keySpeak", "keyStroke"]);
       await loadSettings();
