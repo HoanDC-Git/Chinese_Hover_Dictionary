@@ -1,0 +1,24 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect? Screenshots are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the page URL or Chinese text if relevant.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and extension version
+      placeholder: Chrome 159, VietZhong 1.1.5.3
+    validations:
+      required: true

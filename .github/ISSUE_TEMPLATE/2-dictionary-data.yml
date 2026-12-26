@@ -1,0 +1,22 @@
+name: Dictionary data
+description: Incorrect or missing word, meaning, pinyin, or decomposition
+labels: ["data"]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: Word or character
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is wrong or missing, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Reference
+      description: Dictionary name or link, if you have one.
