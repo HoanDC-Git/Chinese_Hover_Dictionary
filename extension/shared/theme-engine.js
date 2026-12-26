@@ -8,41 +8,6 @@ window.VZ = window.VZ || {};
 window.VZ.theme = (function () {
   "use strict";
 
-  const HSK_TOKENS = {
-    light: {
-      "hsk-1": "#0369a1",
-      "hsk-1-bg": "#e0f2fe",
-      "hsk-2": "#15803d",
-      "hsk-2-bg": "#dcfce7",
-      "hsk-3": "#a16207",
-      "hsk-3-bg": "#fef9c3",
-      "hsk-4": "#b91c1c",
-      "hsk-4-bg": "#fee2e2",
-      "hsk-5": "#6b21a8",
-      "hsk-5-bg": "#f3e8ff",
-      "hsk-6": "#86198f",
-      "hsk-6-bg": "#fae8ff",
-      "hsk-7": "#4338ca",
-      "hsk-7-bg": "#e0e7ff",
-    },
-    dark: {
-      "hsk-1": "#38bdf8",
-      "hsk-1-bg": "rgba(3, 105, 161, 0.25)",
-      "hsk-2": "#4ade80",
-      "hsk-2-bg": "rgba(21, 128, 61, 0.25)",
-      "hsk-3": "#facc15",
-      "hsk-3-bg": "rgba(161, 98, 7, 0.25)",
-      "hsk-4": "#f87171",
-      "hsk-4-bg": "rgba(185, 28, 28, 0.25)",
-      "hsk-5": "#c084fc",
-      "hsk-5-bg": "rgba(107, 33, 168, 0.25)",
-      "hsk-6": "#e879f9",
-      "hsk-6-bg": "rgba(134, 25, 143, 0.25)",
-      "hsk-7": "#818cf8",
-      "hsk-7-bg": "rgba(67, 56, 202, 0.25)",
-    },
-  };
-
   // ---------- Color utilities ----------
 
   function clamp(value, min, max) {
@@ -353,22 +318,6 @@ window.VZ.theme = (function () {
         danger: "#f38ba8",
         info: "#94e2d5",
         rose: "#f5c2e7",
-        hsk: {
-          "hsk-1": "#89dceb",
-          "hsk-1-bg": "rgba(137, 220, 235, 0.16)",
-          "hsk-2": "#a6e3a1",
-          "hsk-2-bg": "rgba(166, 227, 161, 0.16)",
-          "hsk-3": "#f9e2af",
-          "hsk-3-bg": "rgba(249, 226, 175, 0.16)",
-          "hsk-4": "#f38ba8",
-          "hsk-4-bg": "rgba(243, 139, 168, 0.16)",
-          "hsk-5": "#cba6f7",
-          "hsk-5-bg": "rgba(203, 166, 247, 0.16)",
-          "hsk-6": "#f5c2e7",
-          "hsk-6-bg": "rgba(245, 194, 231, 0.16)",
-          "hsk-7": "#b4befe",
-          "hsk-7-bg": "rgba(180, 190, 254, 0.16)",
-        },
       },
     },
     {
@@ -396,22 +345,6 @@ window.VZ.theme = (function () {
         danger: "#ff5555",
         info: "#8be9fd",
         rose: "#ff79c6",
-        hsk: {
-          "hsk-1": "#8be9fd",
-          "hsk-1-bg": "rgba(139, 233, 253, 0.15)",
-          "hsk-2": "#50fa7b",
-          "hsk-2-bg": "rgba(80, 250, 123, 0.15)",
-          "hsk-3": "#f1fa8c",
-          "hsk-3-bg": "rgba(241, 250, 140, 0.15)",
-          "hsk-4": "#ff5555",
-          "hsk-4-bg": "rgba(255, 85, 85, 0.18)",
-          "hsk-5": "#bd93f9",
-          "hsk-5-bg": "rgba(189, 147, 249, 0.16)",
-          "hsk-6": "#ff79c6",
-          "hsk-6-bg": "rgba(255, 121, 198, 0.16)",
-          "hsk-7": "#ffb86c",
-          "hsk-7-bg": "rgba(255, 184, 108, 0.16)",
-        },
       },
     },
     {
@@ -439,22 +372,6 @@ window.VZ.theme = (function () {
         danger: "#fb4934",
         info: "#83a598",
         rose: "#d3869b",
-        hsk: {
-          "hsk-1": "#83a598",
-          "hsk-1-bg": "rgba(131, 165, 152, 0.18)",
-          "hsk-2": "#b8bb26",
-          "hsk-2-bg": "rgba(184, 187, 38, 0.16)",
-          "hsk-3": "#fabd2f",
-          "hsk-3-bg": "rgba(250, 189, 47, 0.16)",
-          "hsk-4": "#fb4934",
-          "hsk-4-bg": "rgba(251, 73, 52, 0.16)",
-          "hsk-5": "#d3869b",
-          "hsk-5-bg": "rgba(211, 134, 155, 0.18)",
-          "hsk-6": "#fe8019",
-          "hsk-6-bg": "rgba(254, 128, 25, 0.16)",
-          "hsk-7": "#8ec07c",
-          "hsk-7-bg": "rgba(142, 192, 124, 0.16)",
-        },
       },
     },
     {
@@ -482,22 +399,6 @@ window.VZ.theme = (function () {
         danger: "#f7768e",
         info: "#7dcfff",
         rose: "#bb9af7",
-        hsk: {
-          "hsk-1": "#7aa2f7",
-          "hsk-1-bg": "rgba(122, 162, 247, 0.16)",
-          "hsk-2": "#9ece6a",
-          "hsk-2-bg": "rgba(158, 206, 106, 0.16)",
-          "hsk-3": "#e0af68",
-          "hsk-3-bg": "rgba(224, 175, 104, 0.16)",
-          "hsk-4": "#f7768e",
-          "hsk-4-bg": "rgba(247, 118, 142, 0.16)",
-          "hsk-5": "#bb9af7",
-          "hsk-5-bg": "rgba(187, 154, 247, 0.16)",
-          "hsk-6": "#ff9e64",
-          "hsk-6-bg": "rgba(255, 158, 100, 0.16)",
-          "hsk-7": "#7dcfff",
-          "hsk-7-bg": "rgba(125, 207, 255, 0.16)",
-        },
       },
     },
   ];
@@ -761,22 +662,13 @@ window.VZ.theme = (function () {
       p.tooltipForeground || (isDark ? canvas : "#f8fafc");
 
     const shadows = SHADOW_TOKENS[isDark ? "dark" : "light"];
-    const hsk = Object.assign(
-      {},
-      HSK_TOKENS[isDark ? "dark" : "light"],
-      p.hsk || {},
+    // HSK level is shown by its text, not by separate level colors.
+    const hskBackground = withAlpha(primary, isDark ? 0.15 : 0.1);
+    const hskForeground = ensureContrast(
+      primaryHoverText,
+      blendOver(hskBackground, rawBg),
+      4.5,
     );
-    // Keep every HSK badge readable on its own tinted background.
-    Object.keys(hsk).forEach((key) => {
-      if (key.endsWith("-bg")) return;
-      const bgKey = `${key}-bg`;
-      if (!hsk[bgKey]) return;
-      hsk[key] = ensureContrast(
-        hsk[key],
-        blendOver(hsk[bgKey], rawBg),
-        4.5,
-      );
-    });
 
     const tokens = {
       /* Core surfaces */
@@ -1071,8 +963,9 @@ window.VZ.theme = (function () {
       "highlight-shadow": `0 0 4px ${withAlpha(highlight, 0.2)}`,
       "spinner-shadow": SPINNER_SHADOW,
 
-      /* HSK badges */
-      ...hsk,
+      /* HSK badge (single shared style) */
+      "hsk-foreground": hskForeground,
+      "hsk-background": hskBackground,
     };
 
     if (p.overrides && typeof p.overrides === "object") {

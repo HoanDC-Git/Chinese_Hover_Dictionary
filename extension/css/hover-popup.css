@@ -86,14 +86,7 @@
 
 /* POS and HSK */
 .zh-hover-pos { font-size: 16px; font-weight: 700; text-transform: lowercase; background: var(--zh-pos-background); color: var(--zh-foreground-soft); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.3px; line-height: 1.4; }
-.zh-hover-hsk { font-size: 16px; font-weight: 700; padding: 2px 6px; border-radius: 4px; line-height: 1.4; margin-left: auto; }
-.zh-hsk-1, .zh-hsk-hsk1 { background: var(--zh-hsk-1-bg) !important; color: var(--zh-hsk-1) !important; }
-.zh-hsk-2, .zh-hsk-hsk2 { background: var(--zh-hsk-2-bg) !important; color: var(--zh-hsk-2) !important; }
-.zh-hsk-3, .zh-hsk-hsk3 { background: var(--zh-hsk-3-bg) !important; color: var(--zh-hsk-3) !important; }
-.zh-hsk-4, .zh-hsk-hsk4 { background: var(--zh-hsk-4-bg) !important; color: var(--zh-hsk-4) !important; }
-.zh-hsk-5, .zh-hsk-hsk5 { background: var(--zh-hsk-5-bg) !important; color: var(--zh-hsk-5) !important; }
-.zh-hsk-6, .zh-hsk-hsk6 { background: var(--zh-hsk-6-bg) !important; color: var(--zh-hsk-6) !important; }
-.zh-hsk-7-9, .zh-hsk-8, .zh-hsk-9, .zh-hsk-hsk7-9, .zh-hsk-hsk8, .zh-hsk-hsk9, .zh-hsk-79, .zh-hsk-hsk79 { background: var(--zh-hsk-7-bg) !important; color: var(--zh-hsk-7) !important; }
+.zh-hover-hsk { font-size: 16px; font-weight: 700; padding: 2px 6px; border-radius: 4px; line-height: 1.4; margin-left: auto; background: var(--zh-hsk-background); color: var(--zh-hsk-foreground); }
 
 /* Speaker */
 .zh-hover-speaker { background: transparent; border: none; padding: 0 8px; cursor: pointer; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--zh-muted); transition: all 0.2s ease; height: 28px; margin-left: 4px; box-sizing: border-box; }

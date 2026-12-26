@@ -498,74 +498,6 @@ function renderLargePreview() {
   window.VZ.theme.applyToElement(preview, currentThemeId);
 }
 
-function formatContrastRatio(value) {
-  return `${value.toFixed(2).replace(".", ",")}:1`;
-}
-
-function updateThemeColorStrip(colors) {
-  if (!colors) return;
-  const pairs = [
-    ["Primary", colors.primary],
-    ["Foreground", colors.foreground],
-    ["Background", colors.background],
-  ];
-  pairs.forEach(([name, color]) => {
-    const swatch = document.getElementById(`themeSwatch${name}`);
-    const value = document.getElementById(`themeColor${name}`);
-    if (swatch) swatch.style.backgroundColor = color;
-    if (value) value.textContent = color.toUpperCase();
-  });
-}
-
-function updateContrastReport() {
-  const report = window.VZ.theme.getContrastReport(currentThemeId);
-  if (!report) return;
-  updateThemeColorStrip(report.colors);
-  let anyFail = false;
-
-  ["normal", "large", "ui"].forEach((key) => {
-    const check = report[key];
-    const row = document.querySelector(`.contrast-row[data-check="${key}"]`);
-    if (!row) return;
-
-    const ratioEl = row.querySelector(".contrast-ratio");
-    if (ratioEl) ratioEl.textContent = formatContrastRatio(check.ratio);
-
-    const badge = row.querySelector(".contrast-badge");
-    let badgeText = "Đạt AA";
-    let badgeClass = "pass-aa";
-    if (check.passAAA) {
-      badgeText = "Đạt AAA";
-      badgeClass = "pass-aaa";
-    } else if (!check.passAA) {
-      badgeText = "Chưa đạt AA";
-      badgeClass = "fail";
-      anyFail = true;
-    }
-    if (badge) {
-      badge.textContent = badgeText;
-      badge.className = `contrast-badge ${badgeClass}`;
-    }
-
-    const suggestion = row.querySelector(".contrast-suggestion");
-    const suggestionText = row.querySelector(".contrast-suggestion-text");
-    if (suggestion) suggestion.hidden = !check.suggestion;
-    if (suggestionText) {
-      suggestionText.textContent = check.suggestion
-        ? `Gợi ý màu gần nhất đạt chuẩn: ${check.suggestion.label.toLowerCase()} ${check.suggestion.color.toUpperCase()} (${formatContrastRatio(check.suggestion.ratio)})`
-        : "";
-    }
-  });
-
-  const warning = document.getElementById("contrastWarning");
-  if (warning) {
-    warning.hidden = !anyFail;
-    warning.textContent = anyFail
-      ? "Một số cặp màu chưa đạt WCAG AA. Bạn vẫn có thể tiếp tục sử dụng giao diện này."
-      : "";
-  }
-}
-
 function updatePreviewHint() {
   const hint = document.getElementById("themePreviewHint");
   if (!hint) return;
@@ -582,7 +514,6 @@ function applyThemeSettings(themeId, options = {}) {
   window.VZ.theme.applyToDocument(currentThemeId);
   syncThemeSelection();
   renderLargePreview();
-  updateContrastReport();
   updatePreviewHint();
 }
 
@@ -596,7 +527,6 @@ function initThemeControls() {
 
   renderLargePreview();
   syncThemeSelection();
-  updateContrastReport();
   updatePreviewHint();
 
   if (themeControlsBound) return;

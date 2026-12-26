@@ -137,9 +137,6 @@ function renderPopup(matches, definitions, originalMatches = {}) {
       const [pinyin, pos, meaning_vi, meaning_en, rawHsk] = def;
       const formattedPinyin = VZ.utils.text.formatPinyin(pinyin || "");
       const hskLevel = VZ.utils.text.normalizeHskLevel(rawHsk);
-      const hskClass = hskLevel
-        ? `zh-hsk-${hskLevel.toLowerCase().replace(/\s+/g, "")}`
-        : "";
 
       const showPinyin = formattedPinyin !== lastPinyin;
       lastPinyin = formattedPinyin;
@@ -149,7 +146,7 @@ function renderPopup(matches, definitions, originalMatches = {}) {
           <div class="zh-hover-header-bottom">
             ${showPinyin ? `<span class="zh-hover-pinyin">${formattedPinyin}</span>` : ""}
             ${pos ? `<span class="zh-hover-pos">${pos}</span>` : ""}
-            ${hskLevel ? `<span class="zh-hover-hsk ${hskClass}">HSK ${hskLevel}</span>` : ""}
+            ${hskLevel ? `<span class="zh-hover-hsk">HSK ${hskLevel}</span>` : ""}
           </div>
           ${
             meaning_vi
