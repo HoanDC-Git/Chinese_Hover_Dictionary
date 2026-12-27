@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/hover-popup.css" />
     <link rel="stylesheet" href="options.css" />
+    <script src="lib/hanzi-writer.min.js"></script>
     <script src="shared/theme-engine.js"></script>
     <script src="options/theme-init.js"></script>
     <script src="options/api.js"></script>
@@ -85,6 +86,22 @@
                     </select>
                   </div>
                 </div>
+
+                <div class="key-row">
+                  <div class="key-info">
+                    <div class="key-label">Tốc độ viết</div>
+                    <div class="key-desc">
+                      Thay đổi tốc độ hoạt ảnh của nét viết.
+                    </div>
+                  </div>
+                  <div class="key-input-container">
+                    <select id="strokeSpeed" class="select-input">
+                      <option value="0.5">Chậm (x0.5)</option>
+                      <option value="1">Bình thường (x1.0)</option>
+                      <option value="1.5">Nhanh (x1.5)</option>
+                    </select>
+                  </div>
+                </div>
               </div>
 
               <div class="preview-heading">
@@ -156,6 +173,33 @@
                     </div>
                   </div>
                 </div>
+
+                <div class="stroke-preview-card">
+                  <div class="stroke-preview-head">
+                    <span class="stroke-preview-title">Nét viết mẫu</span>
+                    <span class="stroke-preview-speed" id="strokePreviewSpeedValue"
+                      >x1.0</span
+                    >
+                  </div>
+                  <div
+                    class="stroke-preview-target"
+                    id="strokePreviewTarget"
+                    role="img"
+                    aria-label="Hoạt ảnh mẫu chữ 学 theo tốc độ viết hiện tại"
+                  >
+                    <span class="stroke-preview-message">Đang tải nét…</span>
+                  </div>
+                  <div class="stroke-preview-foot">
+                    <span class="stroke-preview-char">Chữ 学</span>
+                    <button
+                      type="button"
+                      id="strokePreviewReplay"
+                      class="stroke-preview-replay"
+                    >
+                      Vẽ lại
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <div class="preview-heading preview-heading-inner">
@@ -181,49 +225,10 @@
             <section class="panel panel-behavior">
               <div class="panel-heading">
                 <div>
-                  <h2 class="panel-title">Chung &amp; hiệu năng</h2>
+                  <h2 class="panel-title">Hiệu năng &amp; dịch câu</h2>
                   <p class="panel-desc">
-                    Bật tắt tiện ích, tốc độ viết và cách nạp dữ liệu.
+                    Cách nạp dữ liệu và bôi đen để dịch câu.
                   </p>
-                </div>
-              </div>
-
-              <div class="key-row">
-                <div class="key-info">
-                  <div class="key-label">Bật / Tắt Tiện Ích</div>
-                  <div class="key-desc">Tắt tạm thời khi không cần tra từ</div>
-                </div>
-                <div class="key-input-container">
-                  <input
-                    type="text"
-                    id="toggleActiveModifier"
-                    class="key-input-mod"
-                    readonly
-                    aria-label="Phím bổ trợ để bật tắt tiện ích"
-                  />
-                  <input
-                    type="text"
-                    id="keyToggleActive"
-                    class="key-input"
-                    readonly
-                    aria-label="Phím bật tắt tiện ích"
-                  />
-                </div>
-              </div>
-
-              <div class="key-row">
-                <div class="key-info">
-                  <div class="key-label">Tốc độ viết</div>
-                  <div class="key-desc">
-                    Thay đổi tốc độ hoạt ảnh của nét viết
-                  </div>
-                </div>
-                <div class="key-input-container">
-                  <select id="strokeSpeed" class="select-input">
-                    <option value="0.5">Chậm (x0.5)</option>
-                    <option value="1">Bình thường (x1.0)</option>
-                    <option value="1.5">Nhanh (x1.5)</option>
-                  </select>
                 </div>
               </div>
 
@@ -317,7 +322,7 @@
               </div>
 
               <div class="audio-fields">
-                <div class="audio-field">
+                <div class="audio-field audio-field-voice">
                   <label class="key-label" for="ttsVoice">Giọng phát âm</label>
                   <select id="ttsVoice" class="select-input">
                     <option value="zh-CN-XiaoxiaoNeural">
@@ -330,7 +335,7 @@
                       Yunxi (Nam, trẻ trung, tươi sáng)
                     </option>
                     <option value="zh-CN-YunyangNeural">
-                      Yunyang (Nam, chuyên nghiệp, kiểu tin tức)
+                      Yunyang (Nam, chuyên nghiệp)
                     </option>
                     <option value="zh-CN-YunjianNeural">
                       Yunjian (Nam, mạnh mẽ)
@@ -341,7 +346,7 @@
                   </select>
                 </div>
 
-                <div class="audio-field">
+                <div class="audio-field audio-field-rate">
                   <div class="audio-field-head">
                     <label class="key-label" for="ttsRate">Tốc độ phát âm</label>
                     <output
@@ -444,6 +449,38 @@
                       </div>
                   </div>
                 </div>
+
+                <div class="audio-preview">
+                  <div class="audio-preview-copy">
+                    <span
+                      class="audio-preview-title"
+                      id="ttsPreviewStatus"
+                      role="status"
+                      aria-live="polite"
+                      >Nghe thử giọng &amp; tốc độ</span
+                    >
+                    <span class="audio-preview-sample" lang="zh-CN"
+                      >你好，我是越南人</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    id="ttsPreviewBtn"
+                    class="audio-preview-btn"
+                    aria-describedby="ttsPreviewStatus"
+                  >
+                    <svg
+                      class="audio-preview-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
+                      />
+                    </svg>
+                    <span id="ttsPreviewBtnLabel">Nghe thử</span>
+                  </button>
+                </div>
               </div>
             </section>
 
@@ -514,7 +551,7 @@
                 <div>
                   <h2 class="panel-title">Thao tác nhanh</h2>
                   <p class="panel-desc">
-                    Phím tắt khi popup đang hiển thị.
+                    Phím tắt thao tác nhanh và bật/tắt tiện ích.
                   </p>
                 </div>
                 <label class="switch">
@@ -592,6 +629,30 @@
                     readonly
                     aria-label="Phím phát âm thẻ thứ tư"
                   />
+                </div>
+                <div class="key-row quick-active">
+                  <div class="key-info">
+                    <div class="key-label">Bật / Tắt Tiện Ích</div>
+                    <div class="key-desc">
+                      Tắt tạm thời khi không cần tra từ
+                    </div>
+                  </div>
+                  <div class="key-input-container">
+                    <input
+                      type="text"
+                      id="toggleActiveModifier"
+                      class="key-input-mod"
+                      readonly
+                      aria-label="Phím bổ trợ để bật tắt tiện ích"
+                    />
+                    <input
+                      type="text"
+                      id="keyToggleActive"
+                      class="key-input"
+                      readonly
+                      aria-label="Phím bật tắt tiện ích"
+                    />
+                  </div>
                 </div>
               </div>
             </section>

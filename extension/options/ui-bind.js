@@ -123,6 +123,306 @@ function updateTtsRateLabel() {
   });
 }
 
+// ---------- Preview controls (TTS sample & stroke animation) ----------
+
+const TTS_PREVIEW_TEXT = "你好，我是越南人";
+const STROKE_PREVIEW_CHAR = "学";
+
+let ttsPreviewActive = false;
+let ttsPreviewToken = 0;
+
+let strokePreviewWriter = null;
+let strokePreviewData = null;
+let strokePreviewLoading = false;
+let strokePreviewLoadFailed = false;
+let strokePreviewRenderedSpeed = null;
+
+function setTtsPreviewUI(active, statusText = "", isError = false) {
+  const button = document.getElementById("ttsPreviewBtn");
+  const label = document.getElementById("ttsPreviewBtnLabel");
+  const status = document.getElementById("ttsPreviewStatus");
+  if (button) {
+    button.classList.toggle("playing", active);
+    button.title = active
+      ? "Dừng phát âm thanh mẫu"
+      : "Nghe thử giọng và tốc độ hiện tại";
+  }
+  if (label) label.textContent = active ? "Dừng" : "Nghe thử";
+  if (status) {
+    status.textContent = statusText || "Nghe thử giọng & tốc độ";
+    status.classList.toggle("error", !!isError && !active);
+  }
+}
+
+function resetTtsPreview() {
+  const wasActive = ttsPreviewActive;
+  ttsPreviewToken++;
+  ttsPreviewActive = false;
+  if (wasActive) {
+    try {
+      chrome.runtime.sendMessage({ action: "stop_audio" }, () => {
+        void chrome.runtime.lastError;
+      });
+    } catch (err) {
+      /* ignore */
+    }
+  }
+  setTtsPreviewUI(false);
+}
+
+async function handleTtsPreviewClick() {
+  const button = document.getElementById("ttsPreviewBtn");
+  if (!button) return;
+
+  if (ttsPreviewActive) {
+    resetTtsPreview();
+    return;
+  }
+
+  const token = ++ttsPreviewToken;
+  ttsPreviewActive = true;
+  setTtsPreviewUI(true, "Đang phát…");
+
+  const voiceSelect = document.getElementById("ttsVoice");
+  const rateInput = document.getElementById("ttsRate");
+  const settings = {};
+  if (voiceSelect) settings.ttsVoice = voiceSelect.value;
+  if (rateInput) settings.ttsRate = String(normalizeTtsRate(rateInput.value));
+  try {
+    if (Object.keys(settings).length) {
+      await chrome.storage.local.set(settings);
+    }
+  } catch (err) {
+    /* ignore; background still uses the last saved settings */
+  }
+  if (token !== ttsPreviewToken || !ttsPreviewActive) return;
+
+  const finish = (errorMessage) => {
+    if (token !== ttsPreviewToken) return;
+    ttsPreviewActive = false;
+    if (errorMessage) {
+      setTtsPreviewUI(false, errorMessage, true);
+    } else {
+      setTtsPreviewUI(false);
+    }
+  };
+
+  try {
+    chrome.runtime.sendMessage(
+      { action: "speak", text: TTS_PREVIEW_TEXT },
+      (response) => {
+        const runtimeError = chrome.runtime.lastError;
+        if (runtimeError || !response || response.error) {
+          finish("Không phát được âm thanh. Hãy thử lại.");
+        } else {
+          finish();
+        }
+      },
+    );
+  } catch (err) {
+    finish("Không phát được âm thanh. Hãy thử lại.");
+  }
+}
+
+function prefersReducedMotion() {
+  return !!(
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function getStrokePreviewSpeed() {
+  const select = document.getElementById("strokeSpeed");
+  const value = select ? parseFloat(select.value) : 1;
+  return Number.isFinite(value) && value > 0 ? value : 1;
+}
+
+function formatStrokeSpeed(value) {
+  return `x${Number(value).toFixed(1)}`;
+}
+
+function getStrokePreviewColors() {
+  const styles = getComputedStyle(document.documentElement);
+  const stroke =
+    styles.getPropertyValue("--zh-stroke-color").trim() || "#0f172a";
+  const outline =
+    styles.getPropertyValue("--zh-stroke-outline").trim() || "#cbd5e1";
+  return { stroke, outline };
+}
+
+function updateStrokePreviewMeta(speed = getStrokePreviewSpeed()) {
+  const speedValue = document.getElementById("strokePreviewSpeedValue");
+  if (speedValue) speedValue.textContent = formatStrokeSpeed(speed);
+  const target = document.getElementById("strokePreviewTarget");
+  if (target) {
+    target.setAttribute(
+      "aria-label",
+      `Hoạt ảnh mẫu chữ 学, tốc độ ${formatStrokeSpeed(speed)}`,
+    );
+  }
+}
+
+function setStrokePreviewMessage(message, isError = false) {
+  const target = document.getElementById("strokePreviewTarget");
+  if (!target) return;
+  target.innerHTML = "";
+  const span = document.createElement("span");
+  span.className = `stroke-preview-message${isError ? " error" : ""}`;
+  span.textContent = message;
+  target.appendChild(span);
+}
+
+function loadStrokePreviewData() {
+  if (strokePreviewLoading || strokePreviewData) return;
+  strokePreviewLoading = true;
+  strokePreviewLoadFailed = false;
+  setStrokePreviewMessage("Đang tải nét…");
+
+  const loader =
+    window.HanziWriter &&
+    typeof window.HanziWriter.loadCharacterData === "function"
+      ? window.HanziWriter.loadCharacterData(STROKE_PREVIEW_CHAR)
+      : Promise.reject(new Error("HanziWriter unavailable"));
+
+  loader
+    .then((data) => {
+      strokePreviewLoading = false;
+      strokePreviewData = data;
+      strokePreviewLoadFailed = false;
+      strokePreviewRenderedSpeed = null;
+      renderStrokePreview();
+    })
+    .catch(() => {
+      strokePreviewLoading = false;
+      strokePreviewLoadFailed = true;
+      strokePreviewRenderedSpeed = null;
+      const replay = document.getElementById("strokePreviewReplay");
+      if (replay) replay.textContent = "Thử lại";
+      setStrokePreviewMessage("Không tải được nét mẫu", true);
+    });
+}
+
+function renderStrokePreview({ playOnce = false } = {}) {
+  const target = document.getElementById("strokePreviewTarget");
+  if (!target || !window.HanziWriter || !strokePreviewData) return;
+
+  const speed = getStrokePreviewSpeed();
+  const reducedMotion = prefersReducedMotion();
+  const colors = getStrokePreviewColors();
+  updateStrokePreviewMeta(speed);
+
+  if (
+    strokePreviewWriter &&
+    typeof strokePreviewWriter.pauseAnimation === "function"
+  ) {
+    try {
+      strokePreviewWriter.pauseAnimation().catch(() => {});
+    } catch (err) {
+      /* ignore */
+    }
+  }
+
+  target.innerHTML = "";
+  strokePreviewRenderedSpeed = speed;
+  const replay = document.getElementById("strokePreviewReplay");
+  if (replay) replay.textContent = "Vẽ lại";
+
+  try {
+    strokePreviewWriter = window.HanziWriter.create(target, STROKE_PREVIEW_CHAR, {
+      width: 108,
+      height: 108,
+      padding: 6,
+      strokeColor: colors.stroke,
+      outlineColor: colors.outline,
+      strokeAnimationSpeed: speed,
+      delayBetweenStrokes: 150,
+      delayBetweenLoops: 900,
+      showOutline: true,
+      charDataLoader: () => strokePreviewData,
+    });
+
+    if (!reducedMotion) {
+      strokePreviewWriter.loopCharacterAnimation();
+    } else if (playOnce) {
+      strokePreviewWriter.animateCharacter();
+    }
+  } catch (err) {
+    strokePreviewLoadFailed = true;
+    if (replay) replay.textContent = "Thử lại";
+    setStrokePreviewMessage("Không tải được nét mẫu", true);
+  }
+}
+
+function syncStrokePreview() {
+  const target = document.getElementById("strokePreviewTarget");
+  if (!target) return;
+  const speed = getStrokePreviewSpeed();
+  updateStrokePreviewMeta(speed);
+
+  if (!strokePreviewData) {
+    if (!strokePreviewLoading && !strokePreviewLoadFailed) {
+      loadStrokePreviewData();
+    }
+    return;
+  }
+
+  if (!strokePreviewWriter || strokePreviewRenderedSpeed !== speed) {
+    renderStrokePreview();
+  }
+}
+
+function applyStrokePreviewTheme() {
+  if (!strokePreviewWriter || !strokePreviewData) return;
+  const colors = getStrokePreviewColors();
+  try {
+    strokePreviewWriter.updateColor("strokeColor", colors.stroke, {
+      duration: 0,
+    });
+    strokePreviewWriter.updateColor("outlineColor", colors.outline, {
+      duration: 0,
+    });
+  } catch (err) {
+    /* ignore */
+  }
+}
+
+function handleStrokePreviewReplay() {
+  if (strokePreviewLoadFailed) {
+    strokePreviewLoadFailed = false;
+    loadStrokePreviewData();
+    return;
+  }
+  if (!strokePreviewData) {
+    syncStrokePreview();
+    return;
+  }
+  renderStrokePreview({ playOnce: true });
+}
+
+function initPreviewControls() {
+  const ttsButton = document.getElementById("ttsPreviewBtn");
+  if (ttsButton && !ttsButton.dataset.previewBound) {
+    ttsButton.dataset.previewBound = "true";
+    ttsButton.addEventListener("click", handleTtsPreviewClick);
+  }
+
+  const strokeReplay = document.getElementById("strokePreviewReplay");
+  if (strokeReplay && !strokeReplay.dataset.previewBound) {
+    strokeReplay.dataset.previewBound = "true";
+    strokeReplay.addEventListener("click", handleStrokePreviewReplay);
+  }
+
+  const motionQuery =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motionQuery && typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", () => {
+      if (strokePreviewData) renderStrokePreview();
+    });
+  }
+
+  syncStrokePreview();
+}
+
 // Bind events on elements
 function bindEvents() {
   // Bind Enable Nudge switch change
@@ -170,6 +470,7 @@ function bindEvents() {
       rateInput.value = String(value);
       updateTtsRateLabel();
       await chrome.storage.local.set({ ttsRate: String(value) });
+      resetTtsPreview();
       showToast();
     };
     rateInput.addEventListener("input", updateTtsRateLabel);
@@ -311,6 +612,8 @@ function bindEvents() {
         const update = {};
         update[d] = select.value;
         await chrome.storage.local.set(update);
+        if (d === "ttsVoice") resetTtsPreview();
+        if (d === "strokeSpeed") syncStrokePreview();
         showToast();
       });
     }
@@ -344,6 +647,7 @@ function bindEvents() {
       // Reset real setting keys.
       await chrome.storage.local.set(DEFAULT_SETTINGS);
       await chrome.storage.local.remove(["keySpeak", "keyStroke"]);
+      resetTtsPreview();
       await loadSettings();
       showToast("Đã khôi phục cài đặt mặc định");
     });
@@ -396,6 +700,7 @@ function bindEvents() {
 
   // --- Theme Picker and Mockup Live Updates ---
   initThemeControls();
+  initPreviewControls();
 }
 
 // ---------- Theme system UI ----------
@@ -515,6 +820,7 @@ function applyThemeSettings(themeId, options = {}) {
   syncThemeSelection();
   renderLargePreview();
   updatePreviewHint();
+  applyStrokePreviewTheme();
 }
 
 function initThemeControls() {
@@ -545,4 +851,5 @@ function initThemeControls() {
 // Global update mockups function so main.js can call it after loading settings
 function updateMockups() {
   renderLargePreview();
+  syncStrokePreview();
 }
