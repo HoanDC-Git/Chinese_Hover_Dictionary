@@ -760,11 +760,25 @@ function createThemeCard(theme) {
   `;
   window.VZ.theme.applyToElement(mini, theme.id);
 
+  const isDefaultTheme = theme.id === (DEFAULT_SETTINGS.theme || "light");
+  if (isDefaultTheme) card.dataset.default = "true";
+
+  const labelRow = document.createElement("span");
+  labelRow.className = "theme-label-row";
+
   const label = document.createElement("span");
   label.className = "theme-label";
   label.textContent = theme.label;
+  labelRow.appendChild(label);
 
-  card.append(mini, label);
+  if (isDefaultTheme) {
+    const defaultTag = document.createElement("span");
+    defaultTag.className = "theme-default-tag";
+    defaultTag.textContent = "Mặc định";
+    labelRow.appendChild(defaultTag);
+  }
+
+  card.append(mini, labelRow);
   card.addEventListener("click", () => selectTheme(theme.id));
   return card;
 }
@@ -807,7 +821,10 @@ function updatePreviewHint() {
   const hint = document.getElementById("themePreviewHint");
   if (!hint) return;
   const meta = window.VZ.theme.getTheme(currentThemeId);
-  hint.textContent = `Đang xem: ${meta ? meta.label : currentThemeId}`;
+  const label = meta ? meta.label : currentThemeId;
+  const isDefaultTheme =
+    currentThemeId === (DEFAULT_SETTINGS.theme || "light");
+  hint.textContent = `Đang xem: ${label}${isDefaultTheme ? " (Mặc định)" : ""}`;
 }
 
 function applyThemeSettings(themeId, options = {}) {
@@ -837,15 +854,6 @@ function initThemeControls() {
 
   if (themeControlsBound) return;
   themeControlsBound = true;
-
-  const resetThemeBtn = document.getElementById("btnResetTheme");
-  if (resetThemeBtn) {
-    resetThemeBtn.addEventListener("click", () => {
-      selectTheme("light", {
-        message: "Đã khôi phục giao diện mặc định",
-      });
-    });
-  }
 }
 
 // Global update mockups function so main.js can call it after loading settings

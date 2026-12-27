@@ -864,6 +864,14 @@ input:checked + .slider::before {
   box-shadow: var(--zh-card-selected-shadow);
 }
 
+.theme-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
 .theme-label {
   font-size: 12.5px;
   font-weight: 600;
@@ -871,6 +879,18 @@ input:checked + .slider::before {
   text-align: center;
   color: var(--zh-body);
   overflow-wrap: anywhere;
+}
+
+.theme-default-tag {
+  flex: none;
+  padding: 1px 6px;
+  background: var(--zh-chip-background);
+  border: 1px solid var(--zh-border);
+  border-radius: 999px;
+  color: var(--zh-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .theme-mini {
@@ -956,32 +976,6 @@ input:checked + .slider::before {
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-}
-
-.btn-reset-theme {
-  flex: none;
-  padding: 6px 10px;
-  background: var(--zh-surface);
-  border: 1px solid var(--zh-border);
-  border-radius: 8px;
-  color: var(--zh-body);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.18s,
-    border-color 0.18s;
-}
-
-.btn-reset-theme:hover {
-  background: var(--zh-chip-background);
-  border-color: var(--zh-border-hover);
-}
-
-.btn-reset-theme:focus-visible {
-  outline: 2px solid var(--zh-primary);
-  outline-offset: 2px;
 }
 
 /* ---------- Guide ---------- */
@@ -1446,7 +1440,6 @@ kbd {
 /* ---------- Keyboard focus ---------- */
 
 .theme-card:focus-visible,
-.btn-reset-theme:focus-visible,
 .btn-restore:focus-visible,
 .support-btn:focus-visible,
 .select-input:focus-visible,
