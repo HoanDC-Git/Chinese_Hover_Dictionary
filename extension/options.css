@@ -502,71 +502,38 @@ h1 {
   grid-area: preview;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 10px;
+  gap: 10px;
   min-width: 0;
-  padding: 8px 9px;
-  background: var(--zh-canvas);
-  border: 1px solid var(--zh-border);
-  border-radius: 12px;
-}
-
-.audio-preview-copy {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.audio-preview-title {
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--zh-muted-options);
-}
-
-.audio-preview-title.error {
-  color: var(--zh-danger);
-}
-
-.audio-preview-sample {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--zh-heading);
+  padding: 8px 12px 8px 10px;
+  background: var(--zh-tip-background);
+  border: 1px solid var(--zh-tip-border);
+  border-radius: 14px;
 }
 
 .audio-preview-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   flex: none;
-  min-width: 94px;
-  min-height: 36px;
-  padding: 6px 10px;
-  background: var(--zh-surface);
-  border: 1px solid var(--zh-primary);
-  border-radius: 9px;
-  color: var(--zh-primary);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--zh-primary);
+  color: var(--zh-primary-foreground);
   cursor: pointer;
   transition:
     background-color 0.18s,
-    border-color 0.18s,
-    color 0.18s;
+    transform 0.15s;
 }
 
-.audio-preview-btn:hover,
-.audio-preview-btn.playing {
-  background: var(--zh-primary);
-  border-color: var(--zh-primary);
-  color: var(--zh-primary-foreground);
+.audio-preview-btn:hover {
+  background: var(--zh-primary-hover-background);
+}
+
+.audio-preview-btn:active {
+  transform: scale(0.95);
 }
 
 .audio-preview-btn:focus-visible {
@@ -575,10 +542,23 @@ h1 {
 }
 
 .audio-preview-icon {
-  width: 16px;
-  height: 16px;
+  display: block;
+  width: 18px;
+  height: 18px;
   flex: none;
   fill: currentColor;
+}
+
+.audio-preview-stop-icon {
+  display: none;
+}
+
+.audio-preview-btn.playing .audio-preview-play-icon {
+  display: none;
+}
+
+.audio-preview-btn.playing .audio-preview-stop-icon {
+  display: block;
 }
 
 .audio-preview-btn.playing .audio-preview-icon {
@@ -587,11 +567,38 @@ h1 {
 
 @keyframes audio-preview-pulse {
   from {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   to {
     opacity: 1;
   }
+}
+
+.audio-preview-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.audio-preview-sample {
+  font-family:
+    "FandolKaiLocal", "VZ Hanzi Ext", "VZ Hanzi Rare", "Noto Serif CJK SC",
+    serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--zh-heading);
+}
+
+.audio-preview-pinyin {
+  font-size: 12.5px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--zh-muted-options);
+  overflow-wrap: anywhere;
 }
 
 .settings-rows {
@@ -720,53 +727,24 @@ input:checked + .slider::before {
   flex: none;
 }
 
-.stroke-preview-card {
-  flex: 0 1 160px;
-  width: 160px;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 12px 10px;
-  background: var(--zh-stroke-preview-background);
-  border: 1px solid var(--zh-border-soft);
-  border-radius: 14px;
-  box-shadow: var(--zh-stroke-preview-shadow);
-  color: var(--zh-foreground);
-}
-
-.stroke-preview-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-}
-
-.stroke-preview-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--zh-muted-options);
-}
-
-.stroke-preview-speed {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--zh-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.stroke-preview-target {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 108px;
-  height: 108px;
+/* Reuse the real stroke popup styles, only neutralizing fixed positioning
+   so the sample sits in the options preview stage. */
+.zh-stroke-popup.zh-preview-stroke {
+  position: static;
+  z-index: auto;
   flex: none;
+  margin-inline: auto;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  pointer-events: none;
 }
 
-.stroke-preview-target svg {
+.zh-stroke-popup.zh-preview-stroke .zh-stroke-target {
+  pointer-events: none;
+}
+
+.zh-stroke-popup.zh-preview-stroke svg {
   display: block;
   max-width: 100%;
   height: auto;
@@ -774,52 +752,15 @@ input:checked + .slider::before {
 
 .stroke-preview-message {
   padding: 0 6px;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.4;
-  color: var(--zh-muted-options);
+  font-weight: 600;
+  color: var(--zh-muted-subtle);
   text-align: center;
 }
 
 .stroke-preview-message.error {
   color: var(--zh-danger);
-}
-
-.stroke-preview-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-}
-
-.stroke-preview-char {
-  font-size: 11.5px;
-  color: var(--zh-muted-options);
-}
-
-.stroke-preview-replay {
-  padding: 3px 8px;
-  background: transparent;
-  border: 1px solid var(--zh-border);
-  border-radius: 6px;
-  color: var(--zh-primary);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.18s,
-    border-color 0.18s;
-}
-
-.stroke-preview-replay:hover {
-  background: var(--zh-chip-background);
-  border-color: var(--zh-border-hover);
-}
-
-.stroke-preview-replay:focus-visible {
-  outline: 2px solid var(--zh-primary);
-  outline-offset: 2px;
 }
 
 .theme-picker-container {

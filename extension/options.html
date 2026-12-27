@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/hover-popup.css" />
+    <link rel="stylesheet" href="css/stroke-popup.css" />
     <link rel="stylesheet" href="options.css" />
     <script src="lib/hanzi-writer.min.js"></script>
     <script src="shared/theme-engine.js"></script>
@@ -174,30 +175,17 @@
                   </div>
                 </div>
 
-                <div class="stroke-preview-card">
-                  <div class="stroke-preview-head">
-                    <span class="stroke-preview-title">Nét viết mẫu</span>
-                    <span class="stroke-preview-speed" id="strokePreviewSpeedValue"
-                      >x1.0</span
-                    >
-                  </div>
+                <div
+                  class="zh-stroke-popup zh-preview-stroke zh-theme-light zh-size-medium zh-visible"
+                  id="strokePreviewPopup"
+                >
                   <div
-                    class="stroke-preview-target"
+                    class="zh-stroke-target"
                     id="strokePreviewTarget"
                     role="img"
                     aria-label="Hoạt ảnh mẫu chữ 学 theo tốc độ viết hiện tại"
                   >
                     <span class="stroke-preview-message">Đang tải nét…</span>
-                  </div>
-                  <div class="stroke-preview-foot">
-                    <span class="stroke-preview-char">Chữ 学</span>
-                    <button
-                      type="button"
-                      id="strokePreviewReplay"
-                      class="stroke-preview-replay"
-                    >
-                      Vẽ lại
-                    </button>
                   </div>
                 </div>
               </div>
@@ -444,23 +432,11 @@
                 </div>
 
                 <div class="audio-preview">
-                  <div class="audio-preview-copy">
-                    <span
-                      class="audio-preview-title"
-                      id="ttsPreviewStatus"
-                      role="status"
-                      aria-live="polite"
-                      >Nghe thử giọng &amp; tốc độ</span
-                    >
-                    <span class="audio-preview-sample" lang="zh-CN"
-                      >你好，我是越南人</span
-                    >
-                  </div>
                   <button
                     type="button"
                     id="ttsPreviewBtn"
                     class="audio-preview-btn"
-                    aria-describedby="ttsPreviewStatus"
+                    aria-label="Nghe thử giọng và tốc độ hiện tại"
                   >
                     <svg
                       class="audio-preview-icon"
@@ -468,11 +444,29 @@
                       aria-hidden="true"
                     >
                       <path
-                        d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
+                        class="audio-preview-play-icon"
+                        d="M8 5v14l11-7z"
+                      />
+                      <path
+                        class="audio-preview-stop-icon"
+                        d="M7 7h10v10H7z"
                       />
                     </svg>
-                    <span id="ttsPreviewBtnLabel">Nghe thử</span>
                   </button>
+                  <div class="audio-preview-text">
+                    <span class="audio-preview-sample" lang="zh-CN"
+                      >你好，我是越南人</span
+                    >
+                    <span class="audio-preview-pinyin" lang="zh-Latn"
+                      >Nǐ hǎo, wǒ shì Yuènánrén.</span
+                    >
+                  </div>
+                  <span
+                    id="ttsPreviewStatus"
+                    class="zh-sr-only"
+                    role="status"
+                    aria-live="polite"
+                  ></span>
                 </div>
               </div>
             </section>

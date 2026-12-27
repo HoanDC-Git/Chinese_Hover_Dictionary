@@ -136,22 +136,21 @@ let strokePreviewData = null;
 let strokePreviewLoading = false;
 let strokePreviewLoadFailed = false;
 let strokePreviewRenderedSpeed = null;
+let strokePreviewRenderedSize = null;
 
-function setTtsPreviewUI(active, statusText = "", isError = false) {
+function setTtsPreviewUI(active, statusText = "") {
   const button = document.getElementById("ttsPreviewBtn");
-  const label = document.getElementById("ttsPreviewBtnLabel");
   const status = document.getElementById("ttsPreviewStatus");
   if (button) {
     button.classList.toggle("playing", active);
-    button.title = active
-      ? "Dừng phát âm thanh mẫu"
-      : "Nghe thử giọng và tốc độ hiện tại";
+    button.setAttribute(
+      "aria-label",
+      active
+        ? "Dừng phát âm thanh mẫu"
+        : "Nghe thử giọng và tốc độ hiện tại",
+    );
   }
-  if (label) label.textContent = active ? "Dừng" : "Nghe thử";
-  if (status) {
-    status.textContent = statusText || "Nghe thử giọng & tốc độ";
-    status.classList.toggle("error", !!isError && !active);
-  }
+  if (status) status.textContent = statusText;
 }
 
 function resetTtsPreview() {
@@ -200,11 +199,8 @@ async function handleTtsPreviewClick() {
   const finish = (errorMessage) => {
     if (token !== ttsPreviewToken) return;
     ttsPreviewActive = false;
-    if (errorMessage) {
-      setTtsPreviewUI(false, errorMessage, true);
-    } else {
-      setTtsPreviewUI(false);
-    }
+    setTtsPreviewUI(false, errorMessage || "");
+    if (errorMessage) showToast(errorMessage, true);
   };
 
   try {
@@ -241,6 +237,14 @@ function formatStrokeSpeed(value) {
   return `x${Number(value).toFixed(1)}`;
 }
 
+function getStrokePreviewSizeInfo() {
+  const select = document.getElementById("fontSize");
+  const size = select ? select.value : "medium";
+  if (size === "small") return { className: "small", px: 100 };
+  if (size === "large") return { className: "large", px: 144 };
+  return { className: "medium", px: 120 };
+}
+
 function getStrokePreviewColors() {
   const styles = getComputedStyle(document.documentElement);
   const stroke =
@@ -251,14 +255,23 @@ function getStrokePreviewColors() {
 }
 
 function updateStrokePreviewMeta(speed = getStrokePreviewSpeed()) {
-  const speedValue = document.getElementById("strokePreviewSpeedValue");
-  if (speedValue) speedValue.textContent = formatStrokeSpeed(speed);
   const target = document.getElementById("strokePreviewTarget");
   if (target) {
     target.setAttribute(
       "aria-label",
       `Hoạt ảnh mẫu chữ 学, tốc độ ${formatStrokeSpeed(speed)}`,
     );
+  }
+}
+
+function updateStrokePreviewPopup(
+  sizeClass = getStrokePreviewSizeInfo().className,
+) {
+  const popup = document.getElementById("strokePreviewPopup");
+  if (!popup) return;
+  popup.className = `zh-stroke-popup zh-preview-stroke zh-theme-${currentThemeId} zh-size-${sizeClass} zh-visible`;
+  if (window.VZ && window.VZ.theme) {
+    window.VZ.theme.applyToElement(popup, currentThemeId);
   }
 }
 
@@ -290,26 +303,28 @@ function loadStrokePreviewData() {
       strokePreviewData = data;
       strokePreviewLoadFailed = false;
       strokePreviewRenderedSpeed = null;
+      strokePreviewRenderedSize = null;
       renderStrokePreview();
     })
     .catch(() => {
       strokePreviewLoading = false;
       strokePreviewLoadFailed = true;
       strokePreviewRenderedSpeed = null;
-      const replay = document.getElementById("strokePreviewReplay");
-      if (replay) replay.textContent = "Thử lại";
+      strokePreviewRenderedSize = null;
       setStrokePreviewMessage("Không tải được nét mẫu", true);
     });
 }
 
-function renderStrokePreview({ playOnce = false } = {}) {
+function renderStrokePreview() {
   const target = document.getElementById("strokePreviewTarget");
   if (!target || !window.HanziWriter || !strokePreviewData) return;
 
   const speed = getStrokePreviewSpeed();
+  const sizeInfo = getStrokePreviewSizeInfo();
   const reducedMotion = prefersReducedMotion();
   const colors = getStrokePreviewColors();
   updateStrokePreviewMeta(speed);
+  updateStrokePreviewPopup(sizeInfo.className);
 
   if (
     strokePreviewWriter &&
@@ -324,40 +339,39 @@ function renderStrokePreview({ playOnce = false } = {}) {
 
   target.innerHTML = "";
   strokePreviewRenderedSpeed = speed;
-  const replay = document.getElementById("strokePreviewReplay");
-  if (replay) replay.textContent = "Vẽ lại";
+  strokePreviewRenderedSize = sizeInfo.px;
 
   try {
     strokePreviewWriter = window.HanziWriter.create(target, STROKE_PREVIEW_CHAR, {
-      width: 108,
-      height: 108,
-      padding: 6,
+      width: sizeInfo.px,
+      height: sizeInfo.px,
+      padding: 5,
       strokeColor: colors.stroke,
       outlineColor: colors.outline,
       strokeAnimationSpeed: speed,
       delayBetweenStrokes: 150,
-      delayBetweenLoops: 900,
+      delayBetweenLoops: 500,
       showOutline: true,
       charDataLoader: () => strokePreviewData,
     });
 
     if (!reducedMotion) {
       strokePreviewWriter.loopCharacterAnimation();
-    } else if (playOnce) {
-      strokePreviewWriter.animateCharacter();
     }
   } catch (err) {
     strokePreviewLoadFailed = true;
-    if (replay) replay.textContent = "Thử lại";
     setStrokePreviewMessage("Không tải được nét mẫu", true);
   }
 }
 
 function syncStrokePreview() {
+  const popup = document.getElementById("strokePreviewPopup");
   const target = document.getElementById("strokePreviewTarget");
-  if (!target) return;
+  if (!popup || !target) return;
   const speed = getStrokePreviewSpeed();
+  const sizeInfo = getStrokePreviewSizeInfo();
   updateStrokePreviewMeta(speed);
+  updateStrokePreviewPopup(sizeInfo.className);
 
   if (!strokePreviewData) {
     if (!strokePreviewLoading && !strokePreviewLoadFailed) {
@@ -366,12 +380,17 @@ function syncStrokePreview() {
     return;
   }
 
-  if (!strokePreviewWriter || strokePreviewRenderedSpeed !== speed) {
+  if (
+    !strokePreviewWriter ||
+    strokePreviewRenderedSpeed !== speed ||
+    strokePreviewRenderedSize !== sizeInfo.px
+  ) {
     renderStrokePreview();
   }
 }
 
 function applyStrokePreviewTheme() {
+  updateStrokePreviewPopup();
   if (!strokePreviewWriter || !strokePreviewData) return;
   const colors = getStrokePreviewColors();
   try {
@@ -386,30 +405,11 @@ function applyStrokePreviewTheme() {
   }
 }
 
-function handleStrokePreviewReplay() {
-  if (strokePreviewLoadFailed) {
-    strokePreviewLoadFailed = false;
-    loadStrokePreviewData();
-    return;
-  }
-  if (!strokePreviewData) {
-    syncStrokePreview();
-    return;
-  }
-  renderStrokePreview({ playOnce: true });
-}
-
 function initPreviewControls() {
   const ttsButton = document.getElementById("ttsPreviewBtn");
   if (ttsButton && !ttsButton.dataset.previewBound) {
     ttsButton.dataset.previewBound = "true";
     ttsButton.addEventListener("click", handleTtsPreviewClick);
-  }
-
-  const strokeReplay = document.getElementById("strokePreviewReplay");
-  if (strokeReplay && !strokeReplay.dataset.previewBound) {
-    strokeReplay.dataset.previewBound = "true";
-    strokeReplay.addEventListener("click", handleStrokePreviewReplay);
   }
 
   const motionQuery =
