@@ -1,6 +1,19 @@
 # VietZhong - Từ điển tiếng Trung (Hover Dictionary)
 
-**VietZhong** là tiện ích mở rộng cho Chrome, Edge và Firefox giúp tra cứu từ vựng tiếng Trung (giản thể & phồn thể) ngay trên trang web: di chuột qua chữ Hán để xem pinyin, từ loại, cấp độ HSK và nghĩa Việt/Anh; bôi đen để dịch câu; click chữ Hán để xem chiết tự và hoạt ảnh nét viết.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Open Source](https://img.shields.io/badge/Open%20Source-Free%20%26%20Open%20Source-brightgreen)](LICENSE)
+[![Chrome, Edge & Firefox](https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Firefox-supported-4285F4.svg)](#cài-đặt-để-phát-triển--kiểm-thử)
+
+**VietZhong** là tiện ích mở rộng mã nguồn mở, **hoàn toàn miễn phí** cho Chrome, Edge và Firefox, giúp tra cứu từ vựng tiếng Trung (giản thể & phồn thể) ngay trên trang web: di chuột qua chữ Hán để xem pinyin, từ loại, cấp độ HSK và nghĩa Việt/Anh; bôi đen để dịch câu; click chữ Hán để xem chiết tự và hoạt ảnh nét viết.
+
+> **Miễn phí 100% – mã nguồn mở:** mọi tính năng đều miễn phí; không có gói trả phí, không quảng cáo, không cần tài khoản và không thu thập dữ liệu cá nhân. Toàn bộ mã nguồn được công khai tại đây theo [giấy phép MIT](LICENSE).
+
+## Miễn phí & mã nguồn mở
+
+*   **Miễn phí 100%:** không có bản Pro, không khóa tính năng, không giới hạn số lần tra cứu.
+*   **Mã nguồn mở:** toàn bộ mã nguồn của tiện ích nằm trong repo này và được phát hành theo giấy phép MIT.
+*   **Không quảng cáo, không tài khoản:** không cần đăng ký, không theo dõi người dùng, không có analytics.
+*   **Ủng hộ là tùy chọn:** nếu muốn, bạn có thể ủng hộ tác giả qua mã QR trong phần Cài đặt; việc ủng hộ hoàn toàn tự nguyện và không mở khóa thêm tính năng nào.
 
 ## Tính năng nổi bật
 
@@ -13,7 +26,7 @@
 *   **Chiết tự & nét viết:** click vào Hán tự trong popup để mở bảng chiết tự (bộ thủ, thành phần, nghĩa, gợi ý) kèm hoạt ảnh viết nét bằng Hanzi Writer.
 *   **Báo lỗi từ vựng:** nút báo lỗi trong popup mở hộp thoại có focus trap, hỗ trợ bàn phím (Esc để đóng), có trạng thái đang gửi/thành công theo theme và cỡ chữ.
 *   **Giao diện & cỡ chữ:** sáu giao diện Sáng, Tối, Catppuccin Mocha, Dracula, Gruvbox Dark và Tokyo Night đồng bộ popup tra từ, chiết tự, câu, báo lỗi, hướng dẫn, icon dịch và cả trang Cài đặt; màu chữ và điều khiển đạt tối thiểu WCAG 2.2 AA. Ba cỡ chữ Nhỏ/Trung bình/Lớn áp dụng cho popup, chiết tự, dịch câu, báo lỗi, hướng dẫn và bảng nét. Font Hán tự: hệ thống, Khải Thư tích hợp (FandolKai WOFF2) hoặc Tống Thể.
-*   **Cài đặt:** chọn theme/font/cỡ chữ, giọng phát âm, tốc độ phát âm, tốc độ nét, chế độ dữ liệu, đổi phím tắt (chặn trùng phím và báo rõ), hướng dẫn phím tắt cập nhật theo cấu hình thực tế và khôi phục mặc định hai bước (không dùng hộp thoại chặn).
+*   **Cài đặt:** chọn theme (Sáng là mặc định), font/cỡ chữ, tốc độ viết (có hoạt ảnh mẫu chữ 学), giọng phát âm và tốc độ phát âm (có nút nghe thử câu mẫu kèm pinyin), chế độ dữ liệu, đổi phím tắt (chặn trùng phím và báo rõ), hướng dẫn phím tắt cập nhật theo cấu hình thực tế và khôi phục cài đặt mặc định hai bước (không dùng hộp thoại chặn).
 
 ## Cách sử dụng
 
@@ -56,7 +69,7 @@ extension/
 │   ├── api.js                  # Giá trị mặc định dùng chung
 │   ├── theme-init.js           # Áp theme trước khi vẽ trang
 │   ├── main.js                 # Nạp cài đặt vào form
-│   └── ui-bind.js              # Sự kiện, phím tắt, khôi phục mặc định, toast
+│   └── ui-bind.js              # Sự kiện, phím tắt, xem trước âm thanh/nét viết, khôi phục mặc định, toast
 ├── modules/
 │   ├── config/state.js         # Cấu hình runtime + subscribe thay đổi
 │   ├── utils/                  # dom-utils (hit-test, offset ký tự), text-utils (Han/HSK)
@@ -85,6 +98,20 @@ extension/
 
 Các quy tắc cốt lõi về khoảng cách popup 4px, vị trí ngang charRight - 8 / charLeft - popupWidth + 8 (không canh giữa), hệ thống token màu dùng chung và ngưỡng tương phản WCAG 2.2 AA (nền tối giữ #1b1b1d / rgba(27,27,29,0.96) với viền rgba(255,255,255,0.12)), ưu tiên IndexedDB và cấu trúc dữ liệu chiết tự được ghi trong REQUIREMENTS.md. Vui lòng đọc trước khi đóng góp thay đổi.
 
-## Giấy phép font
+## Đóng góp
 
-Font FandolKai và các subset VZ Hanzi Ext/VZ Hanzi Rare đi kèm giấy phép trong extension/fonts/LICENSE-VZHanzi.txt. Hanzi Writer dùng dữ liệu nét từ dự án mã nguồn mở Hanzi Writer.
+VietZhong là dự án cộng đồng, luôn chào đón mọi đóng góp dù nhỏ:
+
+*   **Báo lỗi:** mở [issue mới](https://github.com/HoanDC-Git/Chinese_Hover_Dictionary/issues/new/choose) và chọn mẫu *Bug report*.
+*   **Góp ý dữ liệu:** báo từ sai, thiếu nghĩa/pinyin/chiết tự bằng mẫu *Dictionary data*.
+*   **Đề xuất tính năng:** dùng mẫu *Feature request* để mô tả vấn đề và mong muốn.
+*   **Gửi mã nguồn:** tạo pull request kèm mô tả thay đổi và cách bạn đã kiểm tra trên trình duyệt.
+
+Trước khi sửa mã nguồn, vui lòng đọc [REQUIREMENTS.md](REQUIREMENTS.md) để nắm các quy tắc cốt lõi của dự án.
+
+## Giấy phép
+
+Mã nguồn VietZhong được phát hành theo **giấy phép MIT** – xem file [LICENSE](LICENSE). Bạn được tự do sử dụng, nghiên cứu, sửa đổi, chia sẻ và đóng góp cho dự án.
+
+*   **Font:** FandolKai và các subset VZ Hanzi Ext/VZ Hanzi Rare đi kèm giấy phép SIL Open Font License 1.1 trong `extension/fonts/LICENSE-VZHanzi.txt`.
+*   **Hanzi Writer:** thư viện và dữ liệu nét viết thuộc dự án mã nguồn mở Hanzi Writer, tuân theo giấy phép riêng của dự án đó.
