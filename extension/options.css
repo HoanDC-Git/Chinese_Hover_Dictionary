@@ -111,15 +111,64 @@ h1 {
 .settings-layout {
   display: grid;
   grid-template-columns: var(--options-columns);
+  grid-template-areas:
+    "appearance guide"
+    "appearance audio"
+    "appearance nudge"
+    "behavior quick";
   align-items: start;
   gap: 24px;
 }
 
 .settings-column {
+  display: contents;
+}
+
+.panel-appearance {
+  grid-area: appearance;
+  align-self: stretch;
+}
+
+.panel-appearance .key-row {
+  padding: 10px 0;
+}
+
+.panel-guide {
+  grid-area: guide;
+}
+
+.panel-audio {
+  grid-area: audio;
+}
+
+.panel-nudge {
+  grid-area: nudge;
+}
+
+.panel-behavior {
+  grid-area: behavior;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  min-width: 0;
+}
+
+.panel-quick {
+  grid-area: quick;
+  align-self: stretch;
+}
+
+.panel-behavior .key-row,
+.panel-behavior .feature-toggle {
+  flex: 1 1 auto;
+}
+
+.panel-behavior .key-row {
+  align-items: center;
+}
+
+.panel-behavior .feature-toggle {
+  align-items: center;
+  padding-top: 14px;
 }
 
 .panel-audio .select-input {
@@ -683,7 +732,7 @@ input:checked + .slider::before {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
-  margin: 22px 0 12px;
+  margin: 16px 0 10px;
 }
 
 .preview-title {
@@ -699,7 +748,7 @@ input:checked + .slider::before {
 
 .preview-heading-inner {
   align-items: center;
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 .theme-preview-stage {
@@ -708,7 +757,7 @@ input:checked + .slider::before {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  padding: 16px;
+  padding: 12px;
   background: var(--zh-canvas);
   border: 1px solid var(--zh-border);
   border-radius: 14px;
@@ -766,7 +815,7 @@ input:checked + .slider::before {
 .theme-picker-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .theme-card {
@@ -838,7 +887,7 @@ input:checked + .slider::before {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  min-height: 66px;
+  min-height: 60px;
   padding: 8px 9px;
   background: var(--zh-background);
   border: 1px solid var(--zh-border-soft);
@@ -1061,11 +1110,16 @@ kbd {
 }
 
 .quick-grid .key-row {
-  padding: 10px 8px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  padding: 10px;
   background: var(--zh-canvas);
   border: 1px solid var(--zh-border);
   border-radius: 10px;
-  gap: 4px;
+  gap: 6px;
+  text-align: left;
 }
 
 .quick-grid .quick-copy {
@@ -1076,16 +1130,13 @@ kbd {
 
 .quick-grid .quick-active {
   grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px 12px;
   padding: 10px 12px;
 }
 
 .quick-grid .quick-active .key-info {
   flex: 1 1 160px;
-  align-items: flex-start;
   gap: 1px;
 }
 
@@ -1099,22 +1150,11 @@ kbd {
   height: 30px;
 }
 
-.quick-grid .key-row:not(.quick-copy):not(.quick-active) {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
-  text-align: center;
-}
-
-.quick-grid .key-row:not(.quick-copy):not(.quick-active) .key-info {
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 1px;
-}
-
 .quick-grid .key-info {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
 }
 
 .quick-grid .key-desc {
@@ -1452,11 +1492,22 @@ kbd {
 @media (max-width: 1020px) {
   .settings-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
     gap: 20px;
   }
 
   .settings-column {
     display: contents;
+  }
+
+  .panel-appearance,
+  .panel-guide,
+  .panel-audio,
+  .panel-behavior,
+  .panel-nudge,
+  .panel-quick {
+    grid-area: auto;
+    align-self: auto;
   }
 
   .panel-appearance {
