@@ -347,6 +347,7 @@ function renderStrokePreview() {
       height: sizeInfo.px,
       padding: 5,
       strokeColor: colors.stroke,
+      radicalColor: colors.stroke,
       outlineColor: colors.outline,
       strokeAnimationSpeed: speed,
       delayBetweenStrokes: 150,
@@ -395,6 +396,9 @@ function applyStrokePreviewTheme() {
   const colors = getStrokePreviewColors();
   try {
     strokePreviewWriter.updateColor("strokeColor", colors.stroke, {
+      duration: 0,
+    });
+    strokePreviewWriter.updateColor("radicalColor", colors.stroke, {
       duration: 0,
     });
     strokePreviewWriter.updateColor("outlineColor", colors.outline, {
@@ -752,7 +756,7 @@ function createThemeCard(theme) {
   mini.setAttribute("aria-hidden", "true");
   mini.innerHTML = `
     <span class="theme-mini-word">学习</span>
-    <span class="theme-mini-pinyin">xué xí</span>
+    <span class="theme-mini-pinyin">xuéxí</span>
     <span class="theme-mini-row">
       <span class="theme-mini-pill">vi</span>
       <span class="theme-mini-bar"></span>
