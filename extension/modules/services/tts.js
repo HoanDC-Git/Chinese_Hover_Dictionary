@@ -27,7 +27,10 @@ window.VZ.services.tts = (function() {
     } catch (err) {
       if (buttonElement) buttonElement.classList.remove("zh-loading");
       if (err.message && err.message.includes("context invalidated")) {
-        alert("Tiện ích mở rộng đã được cập nhật. Vui lòng tải lại (F5) trang này để tiếp tục sử dụng tính năng phát âm!");
+        const message = window.VZ.i18n
+          ? window.VZ.i18n.t("tts.reloadAlert")
+          : "Tiện ích mở rộng đã được cập nhật. Vui lòng tải lại (F5) trang này để tiếp tục sử dụng tính năng phát âm!";
+        alert(message);
       } else {
         console.error("Lỗi hệ thống khi phát âm:", err);
       }

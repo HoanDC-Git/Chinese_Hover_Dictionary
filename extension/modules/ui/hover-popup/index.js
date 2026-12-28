@@ -8,6 +8,16 @@ window.VZ.ui.hoverPopup = (function() {
   let activeHighlights = [];
   
   const getCfg = () => window.VZ.config.get();
+  const i18n = () => window.VZ.i18n;
+  const t = (key, vars) => (i18n() ? i18n().t(key, vars) : key);
+  const escapeHtml = (value) =>
+    String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[ch]);
   const applyTheme = (el, cfg = getCfg()) => {
     if (el && window.VZ.theme) {
       window.VZ.theme.applyToElement(el, cfg.theme);
@@ -18,6 +28,7 @@ window.VZ.ui.hoverPopup = (function() {
   const hideStrokePopup = () => window.VZ.ui.stroke?.hide();
 
   let currentLongestMatch = "";
+  let lastLookup = null;
   let hoveredCharRects = [];
   let hoveredCharCenterX = 0;
   let hoveredCharCenterY = 0;
@@ -116,6 +127,8 @@ function updatePopupClasses() {
 // Render lookup matches inside popup
 function renderPopup(matches, definitions, originalMatches = {}) {
   const cfg = getCfg();
+  const lang = i18n() ? i18n().normalizeLang(cfg.preferredLang) : "vi";
+  lastLookup = { matches, definitions, originalMatches };
   const speakKeys = [cfg.keys.speak1, cfg.keys.speak2, cfg.keys.speak3, cfg.keys.speak4];
   let html = "";
   let wordIndex = 0;
@@ -130,6 +143,10 @@ function renderPopup(matches, definitions, originalMatches = {}) {
     const speakKeyHint = wordIndex < speakKeys.length && speakKeys[wordIndex]
       ? String(speakKeys[wordIndex]).toUpperCase()
       : "";
+    const speakLabel = speakKeyHint
+      ? t("common.pronounceShortcut", { key: speakKeyHint })
+      : t("common.pronounce");
+    const reportLabel = t("common.reportWord");
 
     let defsHtml = "";
     let lastPinyin = null;
@@ -137,37 +154,32 @@ function renderPopup(matches, definitions, originalMatches = {}) {
       const [pinyin, pos, meaning_vi, meaning_en, rawHsk] = def;
       const formattedPinyin = VZ.utils.text.formatPinyin(pinyin || "");
       const hskLevel = VZ.utils.text.normalizeHskLevel(rawHsk);
+      const posLabel = i18n() ? i18n().localizePos(pos, lang) : (pos || "");
+      const meaningRows = i18n()
+        ? i18n().getMeaningRows(meaning_vi, meaning_en, lang)
+        : [{ lang: "vi", text: meaning_vi || "", primary: true, secondary: false }];
 
       const showPinyin = formattedPinyin !== lastPinyin;
       lastPinyin = formattedPinyin;
+
+      const meaningsHtml = meaningRows.map((row) => {
+        const chipTitle = t(`lang.${row.lang}`);
+        return `
+          <div class="zh-hover-meaning-row ${row.primary ? "is-primary" : "is-secondary"}" data-lang="${row.lang}">
+            <span class="zh-hover-lang-label" title="${escapeHtml(chipTitle)}">${row.lang.toUpperCase()}</span>
+            <span class="zh-hover-meaning-text" lang="${row.lang}">${escapeHtml(row.text)}</span>
+          </div>
+        `;
+      }).join("");
 
       defsHtml += `
         <div class="zh-hover-def zh-hover-meanings">
           <div class="zh-hover-header-bottom">
             ${showPinyin ? `<span class="zh-hover-pinyin">${formattedPinyin}</span>` : ""}
-            ${pos ? `<span class="zh-hover-pos">${pos}</span>` : ""}
+            ${posLabel ? `<span class="zh-hover-pos">${escapeHtml(posLabel)}</span>` : ""}
             ${hskLevel ? `<span class="zh-hover-hsk">HSK ${hskLevel}</span>` : ""}
           </div>
-          ${
-            meaning_vi
-              ? `
-            <div class="zh-hover-meaning-row">
-              <span class="zh-hover-lang-label">vi</span>
-              <span class="zh-hover-meaning-text">${meaning_vi}</span>
-            </div>
-          `
-              : ""
-          }
-          ${
-            meaning_en
-              ? `
-            <div class="zh-hover-meaning-row">
-              <span class="zh-hover-lang-label">en</span>
-              <span class="zh-hover-meaning-text">${meaning_en}</span>
-            </div>
-          `
-              : ""
-          }
+          ${meaningsHtml}
         </div>
       `;
     }
@@ -186,13 +198,13 @@ function renderPopup(matches, definitions, originalMatches = {}) {
               ${
                 cfg.enableQuickActions
                   ? `
-              <button class="zh-hover-speaker" type="button" data-word="${displayWord}" title="Phát âm${speakKeyHint ? ` (Phím tắt: ${speakKeyHint})` : ""}" aria-label="Phát âm${speakKeyHint ? ` (Phím tắt: ${speakKeyHint})` : ""}">
+              <button class="zh-hover-speaker" type="button" data-word="${displayWord}" title="${escapeHtml(speakLabel)}" aria-label="${escapeHtml(speakLabel)}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
               </button>
               `
                   : ""
               }
-              <button class="zh-hover-report-btn" type="button" data-word="${word}" title="Báo lỗi từ này" aria-label="Báo lỗi từ này">
+              <button class="zh-hover-report-btn" type="button" data-word="${word}" title="${escapeHtml(reportLabel)}" aria-label="${escapeHtml(reportLabel)}">
                 <svg xmlns="http://www.w3.org/2000/svg" height="18px" viewBox="0 -960 960 960" width="18px" fill="currentColor" aria-hidden="true"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240ZM330-120 120-330v-300l210-210h300l210 210v300L630-120H330Zm34-80h232l164-164v-232L596-760H364L200-596v232l164 164Zm116-280Z"/></svg>
               </button>
             </div>
@@ -504,6 +516,18 @@ function updatePopupPosition(targetX, targetY) {
     }
   }
 
+  function refreshLanguage() {
+    if (!lastLookup || !popupElement) return;
+    if (!popupElement.classList.contains("zh-visible")) return;
+    renderPopup(lastLookup.matches, lastLookup.definitions, lastLookup.originalMatches);
+  }
+
+  if (window.VZ.config && typeof window.VZ.config.subscribe === "function") {
+    window.VZ.config.subscribe((cfg, changedKeys) => {
+      if (changedKeys.includes("language")) refreshLanguage();
+    });
+  }
+
   return {
     createUIElements,
     updatePopupClasses,
@@ -512,6 +536,7 @@ function updatePopupPosition(targetX, targetY) {
     highlightTextRange,
     clearHighlights,
     showToast,
+    refreshLanguage,
     startHideTimer,
     clearHideTimer,
     isSelectionInside: isSelectionInsidePopup,

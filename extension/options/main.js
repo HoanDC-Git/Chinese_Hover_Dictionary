@@ -2,6 +2,8 @@
 async function loadSettings() {
   const allKeys = [
     "theme",
+    "preferredLang",
+    "sentenceTargetLang",
     "toggleActiveModifier",
     "enableNudge",
     "enableQuickActions",
@@ -11,6 +13,13 @@ async function loadSettings() {
     ...dropdowns,
   ];
   const data = await chrome.storage.local.get(allKeys);
+
+  const preferredLang = normalizeUiLang(
+    data.preferredLang || data.sentenceTargetLang || DEFAULT_SETTINGS.preferredLang,
+  );
+  if (typeof applyOptionsLanguage === "function") {
+    applyOptionsLanguage(preferredLang);
+  }
 
   const themeValue = window.VZ.theme.normalizeThemeId(
     data.theme || DEFAULT_SETTINGS.theme,
@@ -43,7 +52,13 @@ async function loadSettings() {
     const modValue =
       data["toggleActiveModifier"] || DEFAULT_SETTINGS.toggleActiveModifier;
     toggleActiveModInput.value =
-      modValue === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : "KHÔNG";
+      modValue === "alt"
+        ? isMac
+          ? "OPTION ⌥ +"
+          : "ALT +"
+        : window.VZ.i18n
+          ? window.VZ.i18n.t("options.modifier.none")
+          : "KHÔNG";
   }
 
   // Set regular keys

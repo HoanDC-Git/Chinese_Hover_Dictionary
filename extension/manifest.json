@@ -65,6 +65,7 @@
       "js": [
         "lib/hanzi-writer.min.js",
         "shared/theme-engine.js",
+        "modules/i18n.js",
         "modules/config/state.js",
         "modules/utils/dom-utils.js",
         "modules/utils/text-utils.js",

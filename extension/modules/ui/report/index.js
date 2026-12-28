@@ -3,6 +3,17 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.report = (function() {
   const getCfg = () => window.VZ.config.get();
+  const t = (key, vars) => (window.VZ.i18n ? window.VZ.i18n.t(key, vars) : key);
+  const applyI18n = (root) => {
+    if (window.VZ.i18n && root) window.VZ.i18n.apply(root);
+  };
+  const REPORT_OPTIONS = [
+    "wrongMeaning",
+    "audioError",
+    "missingStrokes",
+    "wrongDecomp",
+    "other",
+  ];
   const applyTheme = (el, cfg = getCfg()) => {
     if (el && window.VZ.theme) {
       window.VZ.theme.applyToElement(el, cfg.theme);
@@ -41,77 +52,53 @@ window.VZ.ui.report = (function() {
     overlay.id = "zh-report-overlay";
     overlay.className = "zh-report-overlay zh-theme-" + getCfg().theme + " zh-size-" + getCfg().fontSize;
     applyTheme(overlay);
+    const optionsHtml = REPORT_OPTIONS.map((key) => `
+      <label><input type="checkbox" value="${key}"><span data-i18n="report.option.${key}"></span></label>
+      <div class="zh-report-textarea-container" id="container-${key}">
+        <div class="zh-report-textarea-wrapper">
+          <textarea class="zh-report-textarea" data-for="${key}" data-i18n-placeholder="report.placeholder.${key}"></textarea>
+        </div>
+      </div>
+    `).join("");
     overlay.innerHTML = `
       <div class="zh-report-modal" role="dialog" aria-modal="true" aria-labelledby="zh-report-title">
         <div id="zh-report-form-view">
           <div class="zh-report-header">
-            <span id="zh-report-title">Báo cáo lỗi từ vựng</span>
-            <button type="button" class="zh-report-close-btn" title="Đóng" aria-label="Đóng">&times;</button>
+            <span id="zh-report-title" data-i18n="report.title"></span>
+            <button type="button" class="zh-report-close-btn" data-i18n-title="common.close" data-i18n-aria-label="common.close">&times;</button>
           </div>
           <div class="zh-report-body">
-            <p>Phản hồi của bạn giúp chúng tôi cải thiện từ điển. Vui lòng cho biết vấn đề của từ: <strong id="zh-report-word-display"></strong></p>
+            <p><span data-i18n="report.intro"></span> <strong id="zh-report-word-display"></strong></p>
             <div class="zh-report-options">
-              <label><input type="checkbox" value="Sai nghĩa"> Sai nghĩa</label>
-              <div class="zh-report-textarea-container" id="container-Sai nghĩa">
-                <div class="zh-report-textarea-wrapper">
-                  <textarea class="zh-report-textarea" data-for="Sai nghĩa" placeholder="Ví dụ: Nghĩa của từ này nên là..."></textarea>
-                </div>
-              </div>
-
-              <label><input type="checkbox" value="Lỗi âm thanh"> Lỗi âm thanh</label>
-              <div class="zh-report-textarea-container" id="container-Lỗi âm thanh">
-                <div class="zh-report-textarea-wrapper">
-                  <textarea class="zh-report-textarea" data-for="Lỗi âm thanh" placeholder="Ví dụ: Giọng đọc bị méo tiếng..."></textarea>
-                </div>
-              </div>
-
-              <label><input type="checkbox" value="Không có hoạt ảnh nét bút"> Không có hoạt ảnh nét bút</label>
-              <div class="zh-report-textarea-container" id="container-Không có hoạt ảnh nét bút">
-                <div class="zh-report-textarea-wrapper">
-                  <textarea class="zh-report-textarea" data-for="Không có hoạt ảnh nét bút" placeholder="Nhập thêm chi tiết nếu cần..."></textarea>
-                </div>
-              </div>
-
-              <label><input type="checkbox" value="Chiết tự sai"> Chiết tự sai</label>
-              <div class="zh-report-textarea-container" id="container-Chiết tự sai">
-                <div class="zh-report-textarea-wrapper">
-                  <textarea class="zh-report-textarea" data-for="Chiết tự sai" placeholder="Ví dụ: Chữ này nên được chiết tự thành..."></textarea>
-                </div>
-              </div>
-
-              <label><input type="checkbox" value="Khác"> Khác</label>
-              <div class="zh-report-textarea-container" id="container-Khác">
-                <div class="zh-report-textarea-wrapper">
-                  <textarea class="zh-report-textarea" data-for="Khác" placeholder="Mô tả chi tiết vấn đề bạn gặp phải..."></textarea>
-                </div>
-              </div>
+              ${optionsHtml}
             </div>
             <div id="zh-report-status" class="zh-report-status" role="status" aria-live="polite"></div>
           </div>
           <div class="zh-report-footer">
-            <button type="button" id="zh-report-cancel" class="zh-report-btn">Hủy</button>
-            <button type="button" id="zh-report-submit" class="zh-report-btn zh-report-submit-btn" disabled>Gửi báo cáo</button>
+            <button type="button" id="zh-report-cancel" class="zh-report-btn" data-i18n="report.cancel"></button>
+            <button type="button" id="zh-report-submit" class="zh-report-btn zh-report-submit-btn" disabled data-i18n="report.submit"></button>
           </div>
         </div>
         <div id="zh-report-loading-view" class="zh-report-loading-view" role="status" aria-live="polite" style="display: none;">
           <div class="zh-spinner zh-report-spinner" aria-hidden="true"></div>
-          <h2 class="zh-report-loading-title">Đang gửi báo cáo...</h2>
-          <p class="zh-report-loading-text">Vui lòng chờ trong giây lát.</p>
+          <h2 class="zh-report-loading-title" data-i18n="report.loadingTitle"></h2>
+          <p class="zh-report-loading-text" data-i18n="report.loadingText"></p>
         </div>
         <div id="zh-report-success-view" class="zh-report-success-view" role="status" aria-live="polite" style="display: none;">
           <div class="zh-report-success-top">
             <div class="zh-report-success-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             </div>
-            <h2 class="zh-report-success-title">Đã gửi báo cáo thành công!</h2>
-            <p class="zh-report-success-text">Cảm ơn sự đóng góp của bạn!</p>
+            <h2 class="zh-report-success-title" data-i18n="report.successTitle"></h2>
+            <p class="zh-report-success-text" data-i18n="report.successText"></p>
           </div>
           <div class="zh-report-success-bottom">
-            <button type="button" id="zh-report-success-close" class="zh-report-success-btn">Đóng</button>
+            <button type="button" id="zh-report-success-close" class="zh-report-success-btn" data-i18n="common.close"></button>
           </div>
         </div>
       </div>
     `;
+    applyI18n(overlay);
     document.body.appendChild(overlay);
     modalOverlay = overlay;
 
@@ -157,23 +144,25 @@ window.VZ.ui.report = (function() {
           const text = overlay
             .querySelector(`.zh-report-textarea[data-for="${cb.value}"]`)
             .value.trim();
-          selectedIssues.push(`- ${cb.value}: ${text || "Không có chi tiết"}`);
+          selectedIssues.push(
+            `- ${t(`report.option.${cb.value}`)}: ${text || t("report.noDetails")}`,
+          );
         }
       });
 
       if (selectedIssues.length === 0) {
         const status = document.getElementById("zh-report-status");
-        status.textContent = "Vui lòng chọn ít nhất một vấn đề.";
+        status.textContent = t("report.selectIssue");
         status.className = "zh-report-status zh-status-error";
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Đang gửi...";
+      submitBtn.textContent = t("report.sending");
       showView("loading");
 
       try {
-        const message = `Báo cáo lỗi cho từ: ${reportWord}\n\nChi tiết:\n${selectedIssues.join("\n")}`;
+        const message = `${t("report.messageHeader", { word: reportWord })}\n${selectedIssues.join("\n")}`;
         const response = await fetch("https://formspree.io/f/mjgdbdkj", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -183,7 +172,7 @@ window.VZ.ui.report = (function() {
           }),
         });
 
-        if (!response.ok) throw new Error("Gửi thất bại");
+        if (!response.ok) throw new Error("Send failed");
 
         showView("success");
         setTimeout(() => {
@@ -193,10 +182,10 @@ window.VZ.ui.report = (function() {
       } catch (error) {
         showView("form");
         const status = document.getElementById("zh-report-status");
-        status.textContent = "Gặp lỗi khi gửi, hãy thử lại sau.";
+        status.textContent = t("report.sendFailed");
         status.className = "zh-report-status zh-status-error";
         submitBtn.disabled = false;
-        submitBtn.textContent = "Gửi báo cáo";
+        submitBtn.textContent = t("report.submit");
       }
     });
 
@@ -256,6 +245,7 @@ window.VZ.ui.report = (function() {
 
     overlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     applyTheme(overlay);
+    applyI18n(overlay);
     document.getElementById("zh-report-word-display").textContent = word;
 
     // Reset form
@@ -271,7 +261,7 @@ window.VZ.ui.report = (function() {
       .forEach((ta) => (ta.value = ""));
     const submitBtn = document.getElementById("zh-report-submit");
     submitBtn.disabled = true;
-    submitBtn.textContent = "Gửi báo cáo";
+    submitBtn.textContent = t("report.submit");
     const status = document.getElementById("zh-report-status");
     status.textContent = "";
     status.className = "zh-report-status";
@@ -314,9 +304,17 @@ window.VZ.ui.report = (function() {
   }
 
   window.VZ.config.subscribe((cfg, changedKeys) => {
-    if (!changedKeys.includes("appearance")) return;
     const overlay = modalOverlay || document.getElementById("zh-report-overlay");
     if (!overlay) return;
+    if (changedKeys.includes("language")) {
+      applyI18n(overlay);
+      const formView = overlay.querySelector("#zh-report-form-view");
+      const submitBtn = overlay.querySelector("#zh-report-submit");
+      if (submitBtn && formView && formView.style.display !== "none") {
+        submitBtn.textContent = t("report.submit");
+      }
+    }
+    if (!changedKeys.includes("appearance")) return;
     const visible = overlay.classList.contains("zh-visible");
     overlay.className = `zh-report-overlay zh-theme-${cfg.theme} zh-size-${cfg.fontSize}`;
     if (visible) overlay.classList.add("zh-visible");

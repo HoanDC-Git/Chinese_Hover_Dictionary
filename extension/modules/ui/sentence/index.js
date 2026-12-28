@@ -3,6 +3,19 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.sentence = (function() {
   const getCfg = () => window.VZ.config.get();
+  const i18n = () => window.VZ.i18n;
+  const t = (key, vars) => (i18n() ? i18n().t(key, vars) : key);
+  const getPreferredLang = () =>
+    i18n() ? i18n().normalizeLang(getCfg().preferredLang) : "vi";
+  const getTargetLang = () => {
+    const cfg = getCfg();
+    const raw =
+      typeof cfg.sentenceTargetLang !== "undefined"
+        ? cfg.sentenceTargetLang
+        : cfg.preferredLang;
+    return i18n() ? i18n().normalizeLang(raw) : raw === "en" ? "en" : "vi";
+  };
+  const getShowPinyin = () => getCfg().showPinyinInSentence === true;
   const applyTheme = (el, cfg = getCfg()) => {
     if (el && window.VZ.theme) {
       window.VZ.theme.applyToElement(el, cfg.theme);
@@ -21,19 +34,9 @@ window.VZ.ui.sentence = (function() {
   let sentenceModalOverlay = null;
   let currentSelection = "";
   let currentRange = null;
-  let sentenceTargetLang = 'vi';
-  let sentenceShowPinyin = false;
   let cachedTranslations = { vi: null, en: null, pinyin: null };
   let translationRequestId = 0;
-
-chrome.storage.local.get(['sentenceTargetLang', 'showPinyinInSentence'], (result) => {
-  if (result.sentenceTargetLang) {
-    sentenceTargetLang = result.sentenceTargetLang;
-  }
-  if (typeof result.showPinyinInSentence !== 'undefined') {
-    sentenceShowPinyin = result.showPinyinInSentence;
-  }
-});
+  let lastErrorLong = null;
 
 function createSelectionIcon() {
   if (selectionIcon) return;
@@ -43,8 +46,8 @@ function createSelectionIcon() {
   const iconCfg = getCfg();
   selectionIcon.className = `zh-selection-icon zh-theme-${iconCfg.theme} zh-size-${iconCfg.fontSize}`;
   applyTheme(selectionIcon, iconCfg);
-  selectionIcon.title = "Dịch đoạn văn này";
-  selectionIcon.setAttribute("aria-label", "Dịch đoạn văn này");
+  selectionIcon.title = t("sentence.selectionTitle");
+  selectionIcon.setAttribute("aria-label", t("sentence.selectionTitle"));
   selectionIcon.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>`;
   document.body.appendChild(selectionIcon);
 
@@ -75,14 +78,15 @@ function createSentenceModal() {
   sentenceModalOverlay.innerHTML = `
     <div class="zh-report-modal zh-sentence-report-modal" style="display: flex; flex-direction: column;">
       <div class="zh-report-header">
-        Dịch đoạn văn
-        <button type="button" class="zh-report-close-btn" id="zh-sentence-modal-close" title="Đóng" aria-label="Đóng">&times;</button>
+        <span data-i18n="sentence.modalTitle"></span>
+        <button type="button" class="zh-report-close-btn" id="zh-sentence-modal-close" data-i18n-title="common.close" data-i18n-aria-label="common.close">&times;</button>
       </div>
       <div class="zh-report-body" style="overflow-y: hidden; flex: 1; display: flex; flex-direction: column;">
-        <div id="zh-sentence-modal-content" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">Đang dịch...</div>
+        <div id="zh-sentence-modal-content" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">${t("sentence.loading")}</div>
       </div>
     </div>
   `;
+  if (i18n()) i18n().apply(sentenceModalOverlay);
   document.body.appendChild(sentenceModalOverlay);
 
   const closeBtn = sentenceModalOverlay.querySelector("#zh-sentence-modal-close");
@@ -135,8 +139,9 @@ function hideSelectionIcon() {
 }
 
 function showTranslationError(isLongText) {
+  lastErrorLong = isLongText;
   const target = isLongText
-    ? sentenceModalOverlay.querySelector("#zh-sentence-modal-content")
+    ? sentenceModalOverlay?.querySelector("#zh-sentence-modal-content")
     : sentencePopup;
   if (!target) return;
 
@@ -149,14 +154,14 @@ function showTranslationError(isLongText) {
           <path d="M12 16.5h.01"></path>
         </svg>
       </div>
-      <div class="zh-sentence-error-title">Không thể dịch</div>
-      <div class="zh-sentence-error-desc">Dịch vụ dịch tạm thời không phản hồi. Kiểm tra kết nối mạng rồi thử lại.</div>
+      <div class="zh-sentence-error-title">${t("sentence.errorTitle")}</div>
+      <div class="zh-sentence-error-desc">${t("sentence.errorDesc")}</div>
       <button type="button" class="zh-sentence-retry-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 11a8 8 0 1 0-2.34 6.34"></path>
           <path d="M20 4v7h-7"></path>
         </svg>
-        Thử lại
+        ${t("common.retry")}
       </button>
     </div>
   `;
@@ -183,6 +188,7 @@ async function openSentencePopup() {
   const requestId = ++translationRequestId;
   const selectionText = currentSelection;
   const selectionRange = currentRange;
+  lastErrorLong = null;
 
   if (selectionIcon) selectionIcon.classList.remove("zh-visible");
   
@@ -190,20 +196,22 @@ async function openSentencePopup() {
   chrome.runtime.sendMessage({ action: "preloadTTS", text: selectionText });
   
   const isLongText = selectionText.length > 30;
+  const loadingHtml = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div data-i18n="sentence.loading">${t("sentence.loading")}</div></div>`;
 
   if (isLongText) {
     createSentenceModal();
     if (sentencePopup) sentencePopup.classList.remove("zh-visible");
     sentenceModalOverlay.className = `zh-report-overlay zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     applyTheme(sentenceModalOverlay);
+    if (i18n()) i18n().apply(sentenceModalOverlay);
     const contentDiv = sentenceModalOverlay.querySelector("#zh-sentence-modal-content");
-    contentDiv.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
+    contentDiv.innerHTML = loadingHtml;
     sentenceModalOverlay.classList.add("zh-visible");
   } else {
     createSentencePopup();
     sentencePopup.className = `zh-sentence-popup zh-theme-${getCfg().theme} zh-size-${getCfg().fontSize}`;
     applyTheme(sentencePopup);
-    sentencePopup.innerHTML = `<div class="zh-sentence-loading"><div class="zh-sentence-spinner"></div><div>Đang dịch...</div></div>`;
+    sentencePopup.innerHTML = loadingHtml;
     const rect = selectionRange.getBoundingClientRect();
     let leftPos = rect.left + window.scrollX;
     const viewportLeft = window.scrollX + 10;
@@ -215,7 +223,7 @@ async function openSentencePopup() {
   }
   
   try {
-    const primaryLang = sentenceTargetLang;
+    const primaryLang = getTargetLang();
     
     // Reset cache; the other language is fetched lazily only when requested.
     cachedTranslations = { vi: null, en: null, pinyin: null };
@@ -253,8 +261,10 @@ async function openSentencePopup() {
       `<svg${className ? ` class="${className}"` : ""} viewBox="0 -960 960 960" width="20" height="20" fill="currentColor" aria-hidden="true"${hidden ? ' style="display:none"' : ""}><path d="${path}"/></svg>`;
 
     const copyBtnStyle = `background: none; border: none; cursor: pointer; padding: 4px; color: ${titleColor}; opacity: 1; transition: transform 0.2s, color 0.2s, background-color 0.2s; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-left: 4px;`;
-    const copyButtonHtml = (value, label, extra = "") =>
-      `<button type="button" class="zh-copy-btn" ${extra} data-copy="${String(value).replace(/"/g, '&quot;')}" data-copy-label="${label}" title="${label}" aria-label="${label}" style="${copyBtnStyle} margin-left: auto;">${copyIconSvg}${copyFeedbackSvg}</button>`;
+    const copyButtonHtml = (value, labelKey, extra = "") => {
+      const label = t(labelKey);
+      return `<button type="button" class="zh-copy-btn" ${extra} data-copy="${String(value).replace(/"/g, "&quot;")}" data-copy-label="${label.replace(/"/g, "&quot;")}" data-copy-key="${labelKey}" title="${label.replace(/"/g, "&quot;")}" aria-label="${label.replace(/"/g, "&quot;")}" style="${copyBtnStyle} margin-left: auto;">${copyIconSvg}${copyFeedbackSvg}</button>`;
+    };
     const headerStyle = `display: flex; justify-content: flex-start; align-items: center; margin-bottom: 6px; color: ${titleColor}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; padding: 0 4px; gap: 12px; min-height: 28px;`;
     const boxWrapperStyle = `margin-bottom: 10px; display: flex; flex-direction: column;`;
     const boxContentStyle = `border: 1px solid ${boxBorder}; border-radius: 8px; padding: 8px; background: ${boxBg}; box-shadow: var(--zh-sentence-box-inset-shadow);`;
@@ -269,13 +279,20 @@ async function openSentencePopup() {
     const fontFamilyStyle = `font-family: ${fontStyles[actualFont] || fontStyles['system']};`;
 
     const buildBoxes = (fontSizeHanzi, fontSizePinyin, fontSizeTrans) => {
-      const isPinyinVisible = isLongText ? sentenceShowPinyin : true;
+      const viewTargetLang = getTargetLang();
+      const isPinyinVisible = isLongText ? getShowPinyin() : true;
+      const loadingText = t("sentence.loading");
+      const currentTranslation =
+        cachedTranslations[viewTargetLang] || loadingText;
+      const pinyinToggleLabel = isPinyinVisible
+        ? t("sentence.hidePinyin")
+        : t("sentence.showPinyin");
       return `
       <div class="zh-box-wrapper" id="zh-box-hanzi" style="${boxWrapperStyle} ${isLongText ? 'flex: 1; min-height: 0;' : ''}">
         <div class="zh-box-header" style="${headerStyle}">
-          <span>Hán tự</span>
+          <span data-i18n="sentence.hanzi">${t("sentence.hanzi")}</span>
           <div class="zh-audio-slot${isLongText ? ' zh-audio-slot-long' : ''}">
-            <button type="button" class="zh-sentence-tts" id="zhSentenceTTS" title="Phát âm" aria-label="Phát âm" style="display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; transition: all 0.2s ease;">
+            <button type="button" class="zh-sentence-tts" id="zhSentenceTTS" data-i18n-title="common.pronounce" data-i18n-aria-label="common.pronounce" title="${t("common.pronounce")}" aria-label="${t("common.pronounce")}" style="display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 6px; border: none; background: transparent; cursor: pointer; color: ${titleColor}; font-weight: 500; transition: all 0.2s ease;">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-3 0L5 8H1v8h4l6 4.77V3.23zM16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
             </button>
             ${isLongText ? `
@@ -283,21 +300,21 @@ async function openSentencePopup() {
                <div class="zh-audio-loader" style="color: ${titleColor};"></div>
             </div>
             <div class="zh-audio-controls" id="zhAudioControls" style="display: none; align-items: center; justify-content: center; gap: 12px; background: var(--zh-audio-controls-background); padding: 2px 10px; border-radius: 20px; width: 100%; height: 28px; box-sizing: border-box;">
-              <button type="button" id="zhAudioRewind" class="zh-audio-control-btn" title="Lùi 5 giây" aria-label="Lùi 5 giây">
+              <button type="button" id="zhAudioRewind" class="zh-audio-control-btn" data-i18n-title="sentence.rewind" data-i18n-aria-label="sentence.rewind" title="${t("sentence.rewind")}" aria-label="${t("sentence.rewind")}">
                  ${audioIconSvg("", audioIconPaths.rewind5)}
               </button>
-              <button type="button" id="zhAudioPlayPause" class="zh-audio-control-btn" title="Tạm dừng" aria-label="Tạm dừng">
+              <button type="button" id="zhAudioPlayPause" class="zh-audio-control-btn" title="${t("sentence.play")}" aria-label="${t("sentence.play")}">
                  ${audioIconSvg("zh-icon-pause", audioIconPaths.pause, true)}
                  ${audioIconSvg("zh-icon-play", audioIconPaths.play, true)}
                  ${audioIconSvg("zh-icon-replay", audioIconPaths.replay, true)}
               </button>
-              <button type="button" id="zhAudioForward" class="zh-audio-control-btn" title="Tới 5 giây" aria-label="Tới 5 giây">
+              <button type="button" id="zhAudioForward" class="zh-audio-control-btn" data-i18n-title="sentence.forward" data-i18n-aria-label="sentence.forward" title="${t("sentence.forward")}" aria-label="${t("sentence.forward")}">
                  ${audioIconSvg("", audioIconPaths.forward5)}
               </button>
             </div>
             ` : ''}
           </div>
-          ${copyButtonHtml(selectionText, 'Sao chép Hán tự')}
+          ${copyButtonHtml(selectionText, "sentence.copyHanzi")}
         </div>
         <div class="zh-custom-scrollbar" style="${boxContentStyle} ${boxScrollStyle}">
           <div class="zh-sentence-original" style="font-size: ${fontSizeHanzi}px; line-height: 1.6; color: ${textColor}; word-break: break-word; white-space: pre-wrap; ${fontFamilyStyle}">${charSpans}</div>
@@ -306,13 +323,13 @@ async function openSentencePopup() {
       
       <div class="zh-box-wrapper" id="zh-box-pinyin" style="${boxWrapperStyle} transition: flex 0.3s cubic-bezier(0.4, 0, 0.2, 1) ${isPinyinVisible ? '0s' : '0.3s'}, min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) ${isPinyinVisible ? '0s' : '0.3s'}; ${isLongText && isPinyinVisible ? 'flex: 1 1 0%; min-height: 0px;' : 'flex: 0 0 44px; min-height: 44px;'}">
         <div class="zh-box-header" style="${headerStyle}">
-          <span>Pinyin</span>
+          <span data-i18n="sentence.pinyin">${t("sentence.pinyin")}</span>
           ${isLongText ? `
-          <button type="button" id="zhPinyinToggle" class="zh-pinyin-toggle" role="switch" aria-checked="${isPinyinVisible ? 'true' : 'false'}" title="${isPinyinVisible ? 'Ẩn pinyin' : 'Hiển thị pinyin'}" aria-label="Hiển thị pinyin" style="width: 36px; height: 20px; background: ${isPinyinVisible ? 'var(--zh-control-active)' : 'var(--zh-control-track)'}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: var(--zh-toggle-inset-shadow);">
+          <button type="button" id="zhPinyinToggle" class="zh-pinyin-toggle" role="switch" aria-checked="${isPinyinVisible ? 'true' : 'false'}" title="${pinyinToggleLabel}" aria-label="${pinyinToggleLabel}" style="width: 36px; height: 20px; background: ${isPinyinVisible ? 'var(--zh-control-active)' : 'var(--zh-control-track)'}; border-radius: 20px; position: relative; cursor: pointer; margin-left: 8px; transition: background 0.3s; display: flex; align-items: center; box-shadow: var(--zh-toggle-inset-shadow);">
             <span class="zh-slider-knob" style="width: 16px; height: 16px; background: var(--zh-control-thumb); border-radius: 50%; position: absolute; left: ${isPinyinVisible ? '18px' : '2px'}; transition: left 0.3s; box-shadow: var(--zh-slider-knob-shadow);"></span>
           </button>
           ` : ''}
-          ${copyButtonHtml(pinyin || '', 'Sao chép pinyin')}
+          ${copyButtonHtml(pinyin || '', 'sentence.copyPinyin')}
         </div>
         <div class="zh-custom-scrollbar" style="${boxContentStyle} ${boxScrollStyle} transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) ${isPinyinVisible ? '0.3s' : '0s'}; transform-origin: top; ${isPinyinVisible ? 'opacity: 1; max-height: 500px; margin-top: 0px; visibility: visible;' : 'opacity: 0; max-height: 0px; margin-top: 0px; padding-top: 0px; padding-bottom: 0px; visibility: hidden; border: none;'}">
           <div class="zh-sentence-pinyin" style="font-size: ${fontSizePinyin}px; line-height: 1.6; color: ${textMuted}; word-break: break-word; white-space: pre-wrap; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">${pinyin || ""}</div>
@@ -322,15 +339,15 @@ async function openSentencePopup() {
       
       <div class="zh-box-wrapper" id="zh-box-trans" style="${boxWrapperStyle} ${isLongText ? 'flex: 1; min-height: 0;' : ''} margin-bottom: 0;">
         <div class="zh-box-header" style="${headerStyle}">
-          <span>Dịch nghĩa</span>
-          <div class="zh-lang-toggle" role="group" aria-label="Ngôn ngữ dịch" style="display: flex; background: var(--zh-lang-toggle-background); border-radius: 4px; padding: 2px; cursor: pointer; margin-left: 12px;">
-            <button type="button" class="zh-lang-btn" data-lang="vi" aria-pressed="${sentenceTargetLang === 'vi' ? 'true' : 'false'}" title="Dịch sang tiếng Việt" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">VI</button>
-            <button type="button" class="zh-lang-btn" data-lang="en" aria-pressed="${sentenceTargetLang === 'en' ? 'true' : 'false'}" title="Dịch sang tiếng Anh" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">EN</button>
+          <span data-i18n="sentence.meaning">${t("sentence.meaning")}</span>
+          <div class="zh-lang-toggle" role="group" data-i18n-aria-label="sentence.translationLang" aria-label="${t("sentence.translationLang")}" style="display: flex; background: var(--zh-lang-toggle-background); border-radius: 4px; padding: 2px; cursor: pointer; margin-left: 12px;">
+            <button type="button" class="zh-lang-btn" data-lang="vi" aria-pressed="${viewTargetLang === 'vi' ? 'true' : 'false'}" title="${t("sentence.translateToVi")}" aria-label="${t("sentence.translateToVi")}" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${viewTargetLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">VI</button>
+            <button type="button" class="zh-lang-btn" data-lang="en" aria-pressed="${viewTargetLang === 'en' ? 'true' : 'false'}" title="${t("sentence.translateToEn")}" aria-label="${t("sentence.translateToEn")}" style="padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${viewTargetLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}">EN</button>
           </div>
-          ${copyButtonHtml(cachedTranslations[sentenceTargetLang] || 'Đang dịch...', 'Sao chép bản dịch', 'id="zh-trans-copy"')}
+          ${copyButtonHtml(currentTranslation, 'sentence.copyTranslation', 'id="zh-trans-copy"')}
         </div>
         <div class="zh-custom-scrollbar" style="${boxContentStyle} ${boxScrollStyle}">
-          <div id="zh-trans-text" class="zh-sentence-translation" style="font-size: ${fontSizeTrans}px; line-height: 1.6; color: ${textColor}; word-break: break-word; white-space: pre-wrap;">${cachedTranslations[sentenceTargetLang] || 'Đang dịch...'}</div>
+          <div id="zh-trans-text" class="zh-sentence-translation" style="font-size: ${fontSizeTrans}px; line-height: 1.6; color: ${textColor}; word-break: break-word; white-space: pre-wrap;">${currentTranslation}</div>
         </div>
       </div>
     `;
@@ -347,44 +364,49 @@ async function openSentencePopup() {
     const len = selectionText.length;
     
       const attachBoxEvents = (container) => {
+      if (i18n()) i18n().apply(container);
       const ttsBtn = container.querySelector("#zhSentenceTTS");
       const audioControls = container.querySelector("#zhAudioControls");
       const audioLoader = container.querySelector("#zhAudioLoader");
       const playPauseBtn = container.querySelector("#zhAudioPlayPause");
       const rewindBtn = container.querySelector("#zhAudioRewind");
       const forwardBtn = container.querySelector("#zhAudioForward");
-      
+      let currentViewLang = getTargetLang();
+
       let audioState = 'stopped';
-      
+
       const updateAudioUI = () => {
         if (!playPauseBtn || !audioControls || !audioLoader) return;
         const iconPause = playPauseBtn.querySelector(".zh-icon-pause");
         const iconPlay = playPauseBtn.querySelector(".zh-icon-play");
         const iconReplay = playPauseBtn.querySelector(".zh-icon-replay");
-        
+
         if (iconPause) iconPause.style.display = 'none';
         if (iconPlay) iconPlay.style.display = 'none';
         if (iconReplay) iconReplay.style.display = 'none';
-        
+
         if (audioState === 'loading') {
           audioLoader.style.display = 'flex';
           audioControls.style.display = 'none';
         } else {
           audioLoader.style.display = 'none';
           if (audioState !== 'stopped') audioControls.style.display = 'flex';
-          
+
           if (audioState === 'playing') {
             if (iconPause) iconPause.style.display = 'block';
-            playPauseBtn.title = 'Tạm dừng';
-            playPauseBtn.setAttribute('aria-label', 'Tạm dừng');
+            playPauseBtn.title = t("sentence.pause");
+            playPauseBtn.setAttribute('aria-label', t("sentence.pause"));
           } else if (audioState === 'paused') {
             if (iconPlay) iconPlay.style.display = 'block';
-            playPauseBtn.title = 'Phát';
-            playPauseBtn.setAttribute('aria-label', 'Phát');
+            playPauseBtn.title = t("sentence.play");
+            playPauseBtn.setAttribute('aria-label', t("sentence.play"));
           } else if (audioState === 'ended') {
             if (iconReplay) iconReplay.style.display = 'block';
-            playPauseBtn.title = 'Phát lại';
-            playPauseBtn.setAttribute('aria-label', 'Phát lại');
+            playPauseBtn.title = t("sentence.replay");
+            playPauseBtn.setAttribute('aria-label', t("sentence.replay"));
+          } else {
+            playPauseBtn.title = t("sentence.play");
+            playPauseBtn.setAttribute('aria-label', t("sentence.play"));
           }
         }
       };
@@ -423,7 +445,7 @@ async function openSentencePopup() {
           });
         });
       }
-      
+
       if (playPauseBtn) {
         playPauseBtn.addEventListener("click", () => {
           if (audioState === 'playing') {
@@ -444,15 +466,15 @@ async function openSentencePopup() {
           updateAudioUI();
         });
       }
-      
+
       if (rewindBtn) {
         rewindBtn.addEventListener("click", () => chrome.runtime.sendMessage({ action: "seek_audio", seconds: -5 }));
       }
-      
+
       if (forwardBtn) {
         forwardBtn.addEventListener("click", () => chrome.runtime.sendMessage({ action: "seek_audio", seconds: 5 }));
       }
-      
+
       let copyStatus = container.querySelector('.zh-copy-status');
       if (!copyStatus) {
         copyStatus = document.createElement('span');
@@ -462,112 +484,122 @@ async function openSentencePopup() {
         container.appendChild(copyStatus);
       }
 
+      const updateCopyButtonLabel = (btn) => {
+        const key = btn.getAttribute('data-copy-key');
+        const label = key ? t(key) : btn.getAttribute('data-copy-label') || t("common.copy");
+        btn.setAttribute('data-copy-label', label);
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-label', label);
+      };
+
       container.querySelectorAll(".zh-copy-btn").forEach(btn => {
+        updateCopyButtonLabel(btn);
         btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           navigator.clipboard.writeText(btn.getAttribute("data-copy"));
 
-          const label = btn.getAttribute('data-copy-label') || 'Sao chép';
           const copyIcon = btn.querySelector('.zh-copy-icon');
           const feedbackIcon = btn.querySelector('.zh-copy-feedback-icon');
           if (btn._copyTimer) clearTimeout(btn._copyTimer);
           btn.classList.add('zh-copied');
           if (copyIcon) copyIcon.style.display = 'none';
           if (feedbackIcon) feedbackIcon.style.display = 'block';
-          btn.setAttribute('title', 'Đã sao chép');
-          btn.setAttribute('aria-label', 'Đã sao chép');
+          btn.setAttribute('title', t("common.copied"));
+          btn.setAttribute('aria-label', t("common.copied"));
           if (copyStatus) {
             copyStatus.textContent = '';
-            setTimeout(() => { copyStatus.textContent = 'Đã sao chép'; }, 20);
+            setTimeout(() => { copyStatus.textContent = t("common.copied"); }, 20);
           }
 
           btn._copyTimer = setTimeout(() => {
             btn.classList.remove('zh-copied');
             if (copyIcon) copyIcon.style.display = 'block';
             if (feedbackIcon) feedbackIcon.style.display = 'none';
-            btn.setAttribute('title', label);
-            btn.setAttribute('aria-label', label);
+            updateCopyButtonLabel(btn);
             if (copyStatus) copyStatus.textContent = '';
           }, 1500);
         });
       });
 
-      const updateTransUI = () => {
-        const viBtn = container.querySelector('.zh-lang-btn[data-lang="vi"]');
-        const enBtn = container.querySelector('.zh-lang-btn[data-lang="en"]');
-        const transText = container.querySelector('#zh-trans-text');
-        const transCopy = container.querySelector('#zh-trans-copy');
-        
-        if (viBtn && enBtn && transText && transCopy) {
-          viBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}`;
-          enBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${sentenceTargetLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}`;
-          viBtn.setAttribute('aria-pressed', sentenceTargetLang === 'vi' ? 'true' : 'false');
-          enBtn.setAttribute('aria-pressed', sentenceTargetLang === 'en' ? 'true' : 'false');
+      const viBtn = container.querySelector('.zh-lang-btn[data-lang="vi"]');
+      const enBtn = container.querySelector('.zh-lang-btn[data-lang="en"]');
+      const transText = container.querySelector('#zh-trans-text');
+      const transCopy = container.querySelector('#zh-trans-copy');
 
-          const trans = cachedTranslations[sentenceTargetLang] || 'Đang dịch...';
+      const updateTransUI = () => {
+        if (viBtn && enBtn && transText && transCopy) {
+          viBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${currentViewLang === 'vi' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}`;
+          enBtn.style.cssText = `padding: 2px 8px; border-radius: 2px; transition: all 0.2s; ${currentViewLang === 'en' ? `background: var(--zh-lang-toggle-active-background); color: var(--zh-lang-toggle-active-foreground); box-shadow: var(--zh-lang-toggle-shadow);` : `color: ${titleColor};`}`;
+          viBtn.setAttribute('aria-pressed', currentViewLang === 'vi' ? 'true' : 'false');
+          enBtn.setAttribute('aria-pressed', currentViewLang === 'en' ? 'true' : 'false');
+
+          const trans = cachedTranslations[currentViewLang] || t("sentence.loading");
           transText.innerText = trans;
           transCopy.setAttribute('data-copy', trans);
         }
       };
 
-      container.querySelectorAll('.zh-lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const lang = btn.getAttribute('data-lang');
-          if (sentenceTargetLang === lang) return;
+      const selectLanguage = (lang) => {
+        if (currentViewLang === lang) {
+          updateTransUI();
+          return;
+        }
+        currentViewLang = lang;
+        chrome.storage.local.set({ sentenceTargetLang: lang });
 
-          sentenceTargetLang = lang;
-          chrome.storage.local.set({ sentenceTargetLang });
+        if (cachedTranslations[lang] != null) {
+          updateTransUI();
+          return;
+        }
 
-          if (cachedTranslations[lang] != null) {
+        // Fetch the alternate language on demand instead of firing both
+        // VI and EN translations for every selection up front.
+        updateTransUI();
+        const currentRequestId = requestId;
+        VZ.services.translator.translateSentence(selectionText, lang)
+          .then((result) => {
+            if (currentRequestId !== requestId || currentViewLang !== lang) return;
+            cachedTranslations[lang] = result.translation;
             updateTransUI();
-            return;
-          }
+          })
+          .catch((err) => {
+            console.error("Translation failed for language:", lang, err);
+            if (currentRequestId !== requestId || currentViewLang !== lang) return;
+            cachedTranslations[lang] = t("sentence.translateError");
+            updateTransUI();
+          });
+      };
 
-          // Fetch the alternate language on demand instead of firing both
-          // VI and EN translations for every selection up front.
-          updateTransUI(); // shows "Đang dịch..."
-          const currentRequestId = requestId;
-          VZ.services.translator.translateSentence(selectionText, lang)
-            .then((result) => {
-              if (currentRequestId !== requestId || sentenceTargetLang !== lang) return;
-              cachedTranslations[lang] = result.translation;
-              const textEl = container.querySelector('#zh-trans-text');
-              const copyEl = container.querySelector('#zh-trans-copy');
-              if (textEl) textEl.innerText = result.translation;
-              if (copyEl) copyEl.setAttribute('data-copy', result.translation);
-            })
-            .catch((err) => {
-              console.error("Translation failed for language:", lang, err);
-              if (currentRequestId !== requestId || sentenceTargetLang !== lang) return;
-              const message = "Không thể dịch. Vui lòng thử lại.";
-              cachedTranslations[lang] = message;
-              const textEl = container.querySelector('#zh-trans-text');
-              const copyEl = container.querySelector('#zh-trans-copy');
-              if (textEl) textEl.innerText = message;
-              if (copyEl) copyEl.setAttribute('data-copy', message);
-              updateTransUI();
-            });
+      [viBtn, enBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          selectLanguage(btn.getAttribute('data-lang'));
         });
       });
-      
+
       // Pinyin Toggle
       const pinyinToggle = container.querySelector('#zhPinyinToggle');
       const pinyinBox = container.querySelector('#zh-box-pinyin');
       const pinyinContent = pinyinBox ? pinyinBox.querySelector('.zh-custom-scrollbar') : null;
       const pinyinSeparator = pinyinBox ? pinyinBox.querySelector('.zh-pinyin-separator') : null;
+      let pinyinVisible = getShowPinyin();
       if (pinyinToggle && pinyinBox && pinyinContent) {
-        let isPinyinVisible = sentenceShowPinyin;
-        
+        const updatePinyinLabels = () => {
+          const label = pinyinVisible ? t("sentence.hidePinyin") : t("sentence.showPinyin");
+          pinyinToggle.title = label;
+          pinyinToggle.setAttribute('aria-label', label);
+        };
+
         const updatePinyinVisibility = (visible) => {
+          pinyinVisible = visible;
           const knob = pinyinToggle.querySelector('.zh-slider-knob');
           const headerHeight = pinyinBox.firstElementChild ? pinyinBox.firstElementChild.offsetHeight : 32;
           const collapsedHeight = headerHeight + 12; // 6px header margin + 4px separator mt + 2px separator height
-          
+
           if (visible) {
             pinyinToggle.style.background = 'var(--zh-control-active)';
             pinyinToggle.setAttribute('aria-checked', 'true');
-            pinyinToggle.title = 'Ẩn pinyin';
             knob.style.left = '18px';
             pinyinBox.style.transition = 'flex 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s, min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s';
             pinyinBox.style.flex = isLongText ? '1 1 0%' : '';
@@ -590,7 +622,6 @@ async function openSentencePopup() {
           } else {
             pinyinToggle.style.background = 'var(--zh-control-track)';
             pinyinToggle.setAttribute('aria-checked', 'false');
-            pinyinToggle.title = 'Hiển thị pinyin';
             knob.style.left = '2px';
             pinyinBox.style.transition = 'flex 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, min-height 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s';
             pinyinBox.style.flex = isLongText ? `0 0 ${collapsedHeight}px` : 'none';
@@ -611,17 +642,47 @@ async function openSentencePopup() {
               pinyinSeparator.style.marginBottom = '0px';
             }
           }
+          updatePinyinLabels();
         };
-        
+
         pinyinToggle.addEventListener('click', () => {
-          isPinyinVisible = !isPinyinVisible;
-          sentenceShowPinyin = isPinyinVisible;
-          chrome.storage.local.set({ showPinyinInSentence: isPinyinVisible });
-          updatePinyinVisibility(isPinyinVisible);
+          const next = !pinyinVisible;
+          chrome.storage.local.set({ showPinyinInSentence: next });
+          updatePinyinVisibility(next);
         });
+        updatePinyinLabels();
       }
+
+      const applyContainerLanguage = () => {
+        if (i18n()) i18n().apply(container);
+        container.querySelectorAll(".zh-copy-btn").forEach((btn) => {
+          if (!btn.classList.contains("zh-copied")) updateCopyButtonLabel(btn);
+        });
+        if (viBtn) {
+          viBtn.title = t("sentence.translateToVi");
+          viBtn.setAttribute('aria-label', t("sentence.translateToVi"));
+        }
+        if (enBtn) {
+          enBtn.title = t("sentence.translateToEn");
+          enBtn.setAttribute('aria-label', t("sentence.translateToEn"));
+        }
+        updateAudioUI();
+        updateTransUI();
+        if (pinyinToggle) {
+          const pinyinLabel = pinyinVisible ? t("sentence.hidePinyin") : t("sentence.showPinyin");
+          pinyinToggle.title = pinyinLabel;
+          pinyinToggle.setAttribute('aria-label', pinyinLabel);
+        }
+      };
+
+      container._zhApplyLanguage = applyContainerLanguage;
+      container._zhSwitchLang = (lang) => {
+        if (currentViewLang !== lang) selectLanguage(lang);
+      };
+      container._zhGetLang = () => currentViewLang;
+      applyContainerLanguage();
     };
-    
+
     if (isLongText) {
       // Logic cho Cửa sổ dài (Modal): Mốc 50 ký tự
       let decrease = 0;
@@ -637,7 +698,11 @@ async function openSentencePopup() {
       const contentDiv = sentenceModalOverlay.querySelector("#zh-sentence-modal-content");
       contentDiv.innerHTML = buildBoxes(sizeHanzi, sizePinyin, sizeTrans);
       attachBoxEvents(contentDiv);
-      
+      const wantedLang = getTargetLang();
+      if (contentDiv._zhGetLang && contentDiv._zhGetLang() !== wantedLang) {
+        contentDiv._zhSwitchLang(wantedLang);
+      }
+
     } else {
       // Logic cho Popup ngắn (từ 1 đến 30 ký tự): Mốc 10 ký tự
       let decrease = 0;
@@ -673,8 +738,12 @@ async function openSentencePopup() {
       });
       
       attachBoxEvents(sentencePopup);
+      const wantedLang = getTargetLang();
+      if (sentencePopup._zhGetLang && sentencePopup._zhGetLang() !== wantedLang) {
+        sentencePopup._zhSwitchLang(wantedLang);
+      }
     }
-    
+
   } catch (err) {
     if (requestId !== translationRequestId) return;
 
@@ -684,6 +753,48 @@ async function openSentencePopup() {
 }
 
   window.VZ.config.subscribe((cfg, changedKeys) => {
+    if (changedKeys.includes("language")) {
+      if (selectionIcon) {
+        selectionIcon.title = t("sentence.selectionTitle");
+        selectionIcon.setAttribute("aria-label", t("sentence.selectionTitle"));
+      }
+      if (sentenceModalOverlay) {
+        if (i18n()) i18n().apply(sentenceModalOverlay);
+        const modalContent = sentenceModalOverlay.querySelector("#zh-sentence-modal-content");
+        if (modalContent && modalContent._zhApplyLanguage) {
+          modalContent._zhApplyLanguage();
+        }
+      }
+      if (sentencePopup) {
+        if (i18n()) i18n().apply(sentencePopup);
+        if (sentencePopup._zhApplyLanguage) sentencePopup._zhApplyLanguage();
+      }
+      const viewVisible =
+        (sentencePopup && sentencePopup.classList.contains("zh-visible")) ||
+        (sentenceModalOverlay && sentenceModalOverlay.classList.contains("zh-visible"));
+      if (viewVisible && lastErrorLong !== null) {
+        showTranslationError(lastErrorLong);
+      }
+    }
+    if (changedKeys.includes("sentence")) {
+      const target = getTargetLang();
+      if (
+        sentencePopup &&
+        sentencePopup.classList.contains("zh-visible") &&
+        sentencePopup._zhSwitchLang
+      ) {
+        sentencePopup._zhSwitchLang(target);
+      }
+      const modalContent = sentenceModalOverlay?.querySelector("#zh-sentence-modal-content");
+      if (
+        sentenceModalOverlay &&
+        sentenceModalOverlay.classList.contains("zh-visible") &&
+        modalContent &&
+        modalContent._zhSwitchLang
+      ) {
+        modalContent._zhSwitchLang(target);
+      }
+    }
     if (!changedKeys.includes("appearance")) return;
     if (selectionIcon) syncPopupElement(selectionIcon, "zh-selection-icon", cfg);
     if (sentencePopup) syncPopupElement(sentencePopup, "zh-sentence-popup", cfg);

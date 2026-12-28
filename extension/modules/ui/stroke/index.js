@@ -3,6 +3,15 @@ window.VZ.ui = window.VZ.ui || {};
 
 window.VZ.ui.stroke = (function() {
   const getCfg = () => window.VZ.config.get();
+  const t = (key, vars) => (window.VZ.i18n ? window.VZ.i18n.t(key, vars) : key);
+  const escapeHtml = (value) =>
+    String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    })[ch]);
   const applyTheme = (el, cfg = getCfg()) => {
     if (el && window.VZ.theme) {
       window.VZ.theme.applyToElement(el, cfg.theme);
@@ -17,8 +26,12 @@ window.VZ.ui.stroke = (function() {
   let strokeShowSeq = 0;
   let lastChar = "";
   let lastAnchor = null;
+  let lastState = "idle";
+  let lastStateChar = "";
 
   function setStrokeState(state, char = "") {
+    lastState = state;
+    lastStateChar = char;
     if (!strokePopupElement) return;
     const stateEl = strokePopupElement.querySelector("#zh-stroke-state");
     if (!stateEl) return;
@@ -33,18 +46,21 @@ window.VZ.ui.stroke = (function() {
     if (state === "loading") {
       stateEl.innerHTML = `
         <div class="zh-decomp-spinner"></div>
-        <div class="zh-stroke-state-text">Đang tải nét bút…</div>
+        <div class="zh-stroke-state-text">${escapeHtml(t("stroke.loading"))}</div>
       `;
       return;
     }
 
+    const noDataText = char
+      ? t("stroke.noDataFor", { char })
+      : t("stroke.noData");
     stateEl.innerHTML = `
       <div class="zh-no-stroke">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
           <path d="M12 8h.01M11.5 11.5H12V16h.5"></path>
         </svg>
-        <span>Không có dữ liệu nét bút${char ? ` cho ${char}` : ""}</span>
+        <span>${escapeHtml(noDataText)}</span>
       </div>
     `;
   }
@@ -208,6 +224,15 @@ function hide() {
   // Re-render size/theme and reposition while visible when settings change.
   if (window.VZ.config && typeof window.VZ.config.subscribe === "function") {
     window.VZ.config.subscribe((cfg, changedKeys) => {
+      if (changedKeys.includes("language") && strokePopupElement) {
+        if (
+          strokePopupElement.classList.contains("zh-visible") &&
+          lastState !== "ready" &&
+          lastState !== "idle"
+        ) {
+          setStrokeState(lastState, lastStateChar);
+        }
+      }
       if (!changedKeys.includes("appearance")) return;
       if (!strokePopupElement) return;
       if (

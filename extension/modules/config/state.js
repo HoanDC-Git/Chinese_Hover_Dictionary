@@ -2,12 +2,16 @@ window.VZ = window.VZ || {};
 
 window.VZ.config = (function() {
   const themeHelper = () => window.VZ.theme;
+  const normalizeLang = (value) => (value === "en" ? "en" : "vi");
 
   let settings = {
     active: false,
     fontFamily: "system",
     theme: "light",
     fontSize: "medium",
+    preferredLang: "vi",
+    sentenceTargetLang: "vi",
+    showPinyinInSentence: false,
     toggleActiveModifier: "alt",
     strokeModifier: "alt",
     enableNudge: true,
@@ -36,9 +40,21 @@ window.VZ.config = (function() {
       "active", "keyUp", "keyDown", "keyLeft", "keyRight", "keyCopy", 
       "keySpeak1", "keySpeak2", "keySpeak3", "keySpeak4", "keyToggleActive",
       "fontFamily", "fontSize", "theme", "toggleActiveModifier", "strokeModifier",
-      "enableNudge", "enableQuickActions", "enableSelectionTranslate", "strokeSpeed", "showDecompStroke"
+      "enableNudge", "enableQuickActions", "enableSelectionTranslate", "strokeSpeed", "showDecompStroke",
+      "preferredLang", "sentenceTargetLang", "showPinyinInSentence"
     ], (data) => {
       settings.active = data.active !== false; // Default true
+      // The preferred language drives all extension UI and localized data.
+      // Older installs may only have a sentenceTargetLang value, so use it as
+      // the fallback when preferredLang has not been stored yet.
+      settings.preferredLang = normalizeLang(
+        data.preferredLang || data.sentenceTargetLang || "vi",
+      );
+      settings.sentenceTargetLang = normalizeLang(
+        data.sentenceTargetLang || settings.preferredLang,
+      );
+      settings.showPinyinInSentence = data.showPinyinInSentence === true;
+      if (window.VZ.i18n) window.VZ.i18n.setLang(settings.preferredLang);
       
       if (data.keyUp) settings.keys.up = data.keyUp;
       if (data.keyDown) settings.keys.down = data.keyDown;
@@ -86,6 +102,20 @@ window.VZ.config = (function() {
       if (changes.keySpeak4) { settings.keys.speak4 = changes.keySpeak4.newValue; changedKeys.push('keys'); }
       if (changes.keyToggleActive) { settings.keys.toggleActive = changes.keyToggleActive.newValue; changedKeys.push('keys'); }
       
+      if (changes.preferredLang) {
+        settings.preferredLang = normalizeLang(changes.preferredLang.newValue);
+        if (window.VZ.i18n) window.VZ.i18n.setLang(settings.preferredLang);
+        changedKeys.push('language');
+      }
+      if (changes.sentenceTargetLang) {
+        settings.sentenceTargetLang = normalizeLang(changes.sentenceTargetLang.newValue);
+        changedKeys.push('sentence');
+      }
+      if (changes.showPinyinInSentence) {
+        settings.showPinyinInSentence = changes.showPinyinInSentence.newValue === true;
+        changedKeys.push('sentence');
+      }
+
       if (changes.fontFamily) { settings.fontFamily = changes.fontFamily.newValue; changedKeys.push('appearance'); }
       if (changes.fontSize) { settings.fontSize = changes.fontSize.newValue; changedKeys.push('appearance'); }
       if (changes.theme) {

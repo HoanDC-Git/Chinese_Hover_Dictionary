@@ -1,9 +1,13 @@
+const t = (key, vars) => (window.VZ.i18n ? window.VZ.i18n.t(key, vars) : key);
+const normalizeUiLang = (value) => (value === "en" ? "en" : "vi");
+const getUiLang = () => normalizeUiLang(window.VZ.i18n ? window.VZ.i18n.getLang() : "vi");
+
 // Show status toast notification
 let toastTimer = null;
 function showToast(message, isError = false) {
   const toast = document.getElementById("toast");
   if (!toast) return;
-  toast.textContent = message || "Đã lưu cài đặt!";
+  toast.textContent = message || t("options.toast.saved");
   toast.classList.toggle("toast-error", !!isError);
   toast.classList.add("visible");
   if (toastTimer) clearTimeout(toastTimer);
@@ -12,18 +16,21 @@ function showToast(message, isError = false) {
   }, isError ? 3000 : 1600);
 }
 
-const KEY_LABELS = {
-  keyUp: "Di chuyển lên",
-  keyDown: "Di chuyển xuống",
-  keyLeft: "Di chuyển sang trái",
-  keyRight: "Di chuyển sang phải",
-  keyCopy: "Sao chép chữ Hán",
-  keySpeak1: "Thẻ 1",
-  keySpeak2: "Thẻ 2",
-  keySpeak3: "Thẻ 3",
-  keySpeak4: "Thẻ 4",
-  keyToggleActive: "Bật / tắt tiện ích",
+const KEY_LABEL_KEYS = {
+  keyUp: "keys.moveUp",
+  keyDown: "keys.moveDown",
+  keyLeft: "keys.moveLeft",
+  keyRight: "keys.moveRight",
+  keyCopy: "keys.copy",
+  keySpeak1: "keys.speak1",
+  keySpeak2: "keys.speak2",
+  keySpeak3: "keys.speak3",
+  keySpeak4: "keys.speak4",
+  keyToggleActive: "keys.toggleActive",
 };
+function getKeyLabel(key) {
+  return t(KEY_LABEL_KEYS[key] || key);
+}
 
 function updateGuideKeys(data) {
   document.querySelectorAll("[data-guide-key]").forEach((kbd) => {
@@ -146,8 +153,8 @@ function setTtsPreviewUI(active, statusText = "") {
     button.setAttribute(
       "aria-label",
       active
-        ? "Dừng phát âm thanh mẫu"
-        : "Nghe thử giọng và tốc độ hiện tại",
+        ? t("options.audio.previewStop")
+        : t("options.audio.previewAria"),
     );
   }
   if (status) status.textContent = statusText;
@@ -180,7 +187,7 @@ async function handleTtsPreviewClick() {
 
   const token = ++ttsPreviewToken;
   ttsPreviewActive = true;
-  setTtsPreviewUI(true, "Đang phát…");
+  setTtsPreviewUI(true, t("options.audio.previewPlaying"));
 
   const voiceSelect = document.getElementById("ttsVoice");
   const rateInput = document.getElementById("ttsRate");
@@ -209,14 +216,14 @@ async function handleTtsPreviewClick() {
       (response) => {
         const runtimeError = chrome.runtime.lastError;
         if (runtimeError || !response || response.error) {
-          finish("Không phát được âm thanh. Hãy thử lại.");
+          finish(t("options.audio.previewError"));
         } else {
           finish();
         }
       },
     );
   } catch (err) {
-    finish("Không phát được âm thanh. Hãy thử lại.");
+    finish(t("options.audio.previewError"));
   }
 }
 
@@ -259,7 +266,9 @@ function updateStrokePreviewMeta(speed = getStrokePreviewSpeed()) {
   if (target) {
     target.setAttribute(
       "aria-label",
-      `Hoạt ảnh mẫu chữ 学, tốc độ ${formatStrokeSpeed(speed)}`,
+      t("options.strokePreview.ariaSpeed", {
+        speed: formatStrokeSpeed(speed),
+      }),
     );
   }
 }
@@ -289,7 +298,7 @@ function loadStrokePreviewData() {
   if (strokePreviewLoading || strokePreviewData) return;
   strokePreviewLoading = true;
   strokePreviewLoadFailed = false;
-  setStrokePreviewMessage("Đang tải nét…");
+  setStrokePreviewMessage(t("options.strokePreview.loading"));
 
   const loader =
     window.HanziWriter &&
@@ -311,7 +320,7 @@ function loadStrokePreviewData() {
       strokePreviewLoadFailed = true;
       strokePreviewRenderedSpeed = null;
       strokePreviewRenderedSize = null;
-      setStrokePreviewMessage("Không tải được nét mẫu", true);
+      setStrokePreviewMessage(t("options.strokePreview.error"), true);
     });
 }
 
@@ -361,7 +370,7 @@ function renderStrokePreview() {
     }
   } catch (err) {
     strokePreviewLoadFailed = true;
-    setStrokePreviewMessage("Không tải được nét mẫu", true);
+    setStrokePreviewMessage(t("options.strokePreview.error"), true);
   }
 }
 
@@ -429,6 +438,29 @@ function initPreviewControls() {
 
 // Bind events on elements
 function bindEvents() {
+  // Preferred language switch (global UI + default translation language)
+  document.querySelectorAll(".language-option").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const lang = normalizeUiLang(btn.dataset.lang);
+      if (getUiLang() === lang) return;
+      await chrome.storage.local.set({
+        preferredLang: lang,
+        sentenceTargetLang: lang,
+      });
+      applyOptionsLanguage(lang);
+      showToast(t("options.toast.saved"));
+    });
+  });
+
+  // React if another options tab changes the language.
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local") return;
+    if (changes.preferredLang) {
+      const next = normalizeUiLang(changes.preferredLang.newValue);
+      if (next !== getUiLang()) applyOptionsLanguage(next);
+    }
+  });
+
   // Bind Enable Nudge switch change
   const nudgeCheckbox = document.getElementById("enableNudge");
   if (nudgeCheckbox) {
@@ -544,7 +576,10 @@ function bindEvents() {
         );
         if (conflict) {
           showToast(
-            `Phím ${formatKeyDisplay(key)} đã được dùng cho "${KEY_LABELS[conflict] || conflict}". Hãy chọn phím khác.`,
+            t("options.keyConflict", {
+              key: formatKeyDisplay(key),
+              label: getKeyLabel(conflict),
+            }),
             true,
           );
           input.blur();
@@ -596,14 +631,14 @@ function bindEvents() {
       // If still "...", user blurred without pressing Alt, so treat it as single key mode
       if (toggleActiveModInput.value === "...") {
         await chrome.storage.local.set({ toggleActiveModifier: "none" });
-        toggleActiveModInput.value = "KHÔNG";
+        toggleActiveModInput.value = t("options.modifier.none");
         showToast();
       } else {
         const data = await chrome.storage.local.get("toggleActiveModifier");
         const value =
           data["toggleActiveModifier"] || DEFAULT_SETTINGS.toggleActiveModifier;
         toggleActiveModInput.value =
-          value === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : "KHÔNG";
+          value === "alt" ? (isMac ? "OPTION ⌥ +" : "ALT +") : t("options.modifier.none");
       }
     });
   }
@@ -636,13 +671,14 @@ function bindEvents() {
       restoreTimer = null;
       btnRestore.classList.remove("confirming");
       btnRestore.innerHTML = restoreOriginalHtml;
+      if (window.VZ.i18n) window.VZ.i18n.apply(btnRestore);
     };
 
     btnRestore.addEventListener("click", async () => {
       if (!restoreArmed) {
         restoreArmed = true;
         btnRestore.classList.add("confirming");
-        btnRestore.textContent = "Nhấn lần nữa để khôi phục cài đặt";
+        btnRestore.textContent = t("options.restoreConfirm");
         restoreTimer = setTimeout(resetRestoreButton, 4000);
         return;
       }
@@ -653,7 +689,7 @@ function bindEvents() {
       await chrome.storage.local.remove(["keySpeak", "keyStroke"]);
       resetTtsPreview();
       await loadSettings();
-      showToast("Đã khôi phục cài đặt mặc định");
+      showToast(t("options.restoreDone"));
     });
   }
 
@@ -671,7 +707,7 @@ function bindEvents() {
       }
 
       btnSubmitFeedback.disabled = true;
-      btnSubmitFeedback.textContent = "Đang gửi...";
+      btnSubmitFeedback.textContent = t("options.feedback.sending");
       feedbackStatus.textContent = "";
 
       try {
@@ -684,17 +720,17 @@ function bindEvents() {
             source: "Chinese Hover Dictionary",
           }),
         });
-        if (!response.ok) throw new Error("Gửi thất bại");
+        if (!response.ok) throw new Error("Send failed");
 
-        feedbackStatus.textContent = "Gửi thành công! Cảm ơn bạn.";
+        feedbackStatus.textContent = t("options.feedback.success");
         feedbackStatus.className = "feedback-status status-success";
         feedbackText.value = "";
       } catch (error) {
-        feedbackStatus.textContent = "Gặp lỗi khi gửi, hãy thử lại sau.";
+        feedbackStatus.textContent = t("options.feedback.error");
         feedbackStatus.className = "feedback-status status-error";
         } finally {
           btnSubmitFeedback.disabled = false;
-          btnSubmitFeedback.textContent = "Gửi phản hồi";
+          btnSubmitFeedback.textContent = t("options.feedback.submit");
           setTimeout(() => {
             feedbackStatus.textContent = "";
           }, 5000);
@@ -754,11 +790,12 @@ function createThemeCard(theme) {
   const mini = document.createElement("span");
   mini.className = `theme-mini zh-theme-${theme.id}`;
   mini.setAttribute("aria-hidden", "true");
+  const langCode = getUiLang().toUpperCase();
   mini.innerHTML = `
     <span class="theme-mini-word">学习</span>
     <span class="theme-mini-pinyin">xuéxí</span>
     <span class="theme-mini-row">
-      <span class="theme-mini-pill">vi</span>
+      <span class="theme-mini-pill">${langCode}</span>
       <span class="theme-mini-bar"></span>
     </span>
   `;
@@ -772,13 +809,15 @@ function createThemeCard(theme) {
 
   const label = document.createElement("span");
   label.className = "theme-label";
-  label.textContent = theme.label;
+  label.textContent = window.VZ.i18n
+    ? window.VZ.i18n.themeLabel(theme.id)
+    : theme.label;
   labelRow.appendChild(label);
 
   if (isDefaultTheme) {
     const defaultTag = document.createElement("span");
     defaultTag.className = "theme-default-tag";
-    defaultTag.textContent = "Mặc định";
+    defaultTag.textContent = t("options.themes.default");
     labelRow.appendChild(defaultTag);
   }
 
@@ -787,9 +826,10 @@ function createThemeCard(theme) {
   return card;
 }
 
-function ensureThemePickerRendered() {
+function ensureThemePickerRendered(force = false) {
   const container = document.getElementById("themePicker");
-  if (!container || container.dataset.rendered === "true") return;
+  if (!container) return;
+  if (!force && container.dataset.rendered === "true") return;
   container.dataset.rendered = "true";
   container.innerHTML = "";
   window.VZ.theme.getThemes().forEach((theme) => {
@@ -810,6 +850,37 @@ function syncThemeSelection() {
   });
 }
 
+function updatePreviewLanguage() {
+  const preview = document.getElementById("themePreview");
+  if (!preview) return;
+  const lang = getUiLang();
+  const posEl = preview.querySelector(".zh-hover-pos[data-pos]");
+  if (posEl) {
+    posEl.textContent = window.VZ.i18n
+      ? window.VZ.i18n.localizePos(posEl.dataset.pos, lang)
+      : posEl.dataset.pos;
+  }
+  const meaningsEl = preview.querySelector(".zh-hover-meanings");
+  if (meaningsEl) {
+    const rows = Array.from(meaningsEl.querySelectorAll(".zh-hover-meaning-row"));
+    rows.sort((a, b) => {
+      const aPref = a.dataset.lang === lang ? 0 : 1;
+      const bPref = b.dataset.lang === lang ? 0 : 1;
+      return aPref - bPref;
+    });
+    rows.forEach((row, index) => {
+      row.classList.toggle("is-primary", index === 0);
+      row.classList.toggle("is-secondary", index > 0);
+      meaningsEl.appendChild(row);
+      const chip = row.querySelector(".zh-hover-lang-label");
+      if (chip) {
+        chip.textContent = (row.dataset.lang || "").toUpperCase();
+        chip.title = t(`lang.${row.dataset.lang}`);
+      }
+    });
+  }
+}
+
 function renderLargePreview() {
   const preview = document.getElementById("themePreview");
   if (!preview) return;
@@ -819,16 +890,20 @@ function renderLargePreview() {
   const size = (sizeSelect && sizeSelect.value) || "medium";
   preview.className = `zh-hover-popup zh-preview-popup zh-theme-${currentThemeId} zh-font-${font} zh-size-${size} zh-visible`;
   window.VZ.theme.applyToElement(preview, currentThemeId);
+  updatePreviewLanguage();
 }
 
 function updatePreviewHint() {
   const hint = document.getElementById("themePreviewHint");
   if (!hint) return;
-  const meta = window.VZ.theme.getTheme(currentThemeId);
-  const label = meta ? meta.label : currentThemeId;
+  const label = window.VZ.i18n
+    ? window.VZ.i18n.themeLabel(currentThemeId)
+    : (window.VZ.theme.getTheme(currentThemeId) || {}).label || currentThemeId;
   const isDefaultTheme =
     currentThemeId === (DEFAULT_SETTINGS.theme || "light");
-  hint.textContent = `Đang xem: ${label}${isDefaultTheme ? " (Mặc định)" : ""}`;
+  hint.textContent = isDefaultTheme
+    ? t("options.preview.currentDefault", { theme: label })
+    : t("options.preview.current", { theme: label });
 }
 
 function applyThemeSettings(themeId, options = {}) {
@@ -858,6 +933,64 @@ function initThemeControls() {
 
   if (themeControlsBound) return;
   themeControlsBound = true;
+}
+
+function updateLanguageButtons(lang = getUiLang()) {
+  document.querySelectorAll(".language-option").forEach((btn) => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function refreshStrokePreviewLanguage() {
+  updateStrokePreviewMeta();
+  if (strokePreviewLoadFailed) {
+    setStrokePreviewMessage(t("options.strokePreview.error"), true);
+  } else if (!strokePreviewData) {
+    setStrokePreviewMessage(t("options.strokePreview.loading"));
+  }
+}
+
+function refreshOptionsLanguage() {
+  const lang = getUiLang();
+  document.documentElement.lang = lang;
+  if (window.VZ.i18n) window.VZ.i18n.apply(document);
+  updateLanguageButtons(lang);
+  ensureThemePickerRendered(true);
+  syncThemeSelection();
+  renderLargePreview();
+  updatePreviewHint();
+  refreshStrokePreviewLanguage();
+  if (ttsPreviewActive) {
+    const status = document.getElementById("ttsPreviewStatus");
+    const activeText = status && status.textContent ? t("options.audio.previewPlaying") : "";
+    setTtsPreviewUI(true, activeText);
+  } else {
+    setTtsPreviewUI(false);
+  }
+  const modInput = document.getElementById("toggleActiveModifier");
+  if (modInput) {
+    const value = modInput.value.trim();
+    if (value === "KHÔNG" || value === "NONE") {
+      modInput.value = t("options.modifier.none");
+    }
+  }
+}
+
+function applyOptionsLanguage(lang, options = {}) {
+  const normalized = normalizeUiLang(lang);
+  if (window.VZ.i18n) window.VZ.i18n.setLang(normalized);
+  if (options.persistCache !== false) {
+    try {
+      localStorage.setItem("vz-options-lang", normalized);
+    } catch (err) {
+      /* ignore */
+    }
+  }
+  if (typeof document !== "undefined" && document.readyState !== "loading") {
+    refreshOptionsLanguage();
+  }
 }
 
 // Global update mockups function so main.js can call it after loading settings

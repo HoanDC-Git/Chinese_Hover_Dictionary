@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cài đặt từ điển chữ Hán</title>
+    <title data-i18n="options.pageTitle">Cài đặt từ điển chữ Hán</title>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/common.css" />
     <link rel="stylesheet" href="css/hover-popup.css" />
@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="options.css" />
     <script src="lib/hanzi-writer.min.js"></script>
     <script src="shared/theme-engine.js"></script>
+    <script src="modules/i18n.js"></script>
     <script src="options/theme-init.js"></script>
     <script src="options/api.js"></script>
     <script src="options/ui-bind.js"></script>
@@ -34,16 +35,57 @@
                 d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"
               />
             </svg>
-            <h1>Cài Đặt Tiện Ích</h1>
+            <h1 data-i18n="options.h1">Cài Đặt Tiện Ích</h1>
           </div>
-          <p class="subtitle">
+          <p class="subtitle" data-i18n="options.subtitle">
             Tùy chỉnh hiển thị, âm thanh, phím tắt và hiệu năng tra từ. Mọi
             thay đổi được lưu ngay.
           </p>
         </div>
-        <div class="autosave-chip" title="Cài đặt được lưu tự động">
-          <span class="autosave-dot" aria-hidden="true"></span>
-          Tự động lưu
+        <div class="header-actions">
+          <div
+            class="language-switch"
+            role="group"
+            aria-label="Chọn ngôn ngữ ưu tiên"
+            data-i18n-aria-label="options.language.groupAria"
+            data-i18n-title="options.language.desc"
+          >
+            <span class="language-switch-label" data-i18n="options.language.label"
+              >Ngôn ngữ ưu tiên</span
+            >
+            <div class="language-options">
+              <button
+                type="button"
+                class="language-option"
+                id="preferredLangVi"
+                data-lang="vi"
+                aria-pressed="true"
+                title="Dùng tiếng Việt"
+                data-i18n-title="options.language.viTitle"
+              >
+                Tiếng Việt
+              </button>
+              <button
+                type="button"
+                class="language-option"
+                id="preferredLangEn"
+                data-lang="en"
+                aria-pressed="false"
+                title="Dùng tiếng Anh"
+                data-i18n-title="options.language.enTitle"
+              >
+                English
+              </button>
+            </div>
+          </div>
+          <div
+            class="autosave-chip"
+            title="Cài đặt được lưu tự động"
+            data-i18n-title="options.autosaveTitle"
+          >
+            <span class="autosave-dot" aria-hidden="true"></span>
+            <span data-i18n="options.autosave">Tự động lưu</span>
+          </div>
         </div>
       </header>
 
@@ -53,8 +95,10 @@
             <section class="panel panel-appearance">
               <div class="panel-heading">
                 <div>
-                  <h2 class="panel-title">Giao diện &amp; hiển thị</h2>
-                  <p class="panel-desc">
+                  <h2 class="panel-title" data-i18n="options.appearance.title">
+                    Giao diện &amp; hiển thị
+                  </h2>
+                  <p class="panel-desc" data-i18n="options.appearance.desc">
                     Chọn font, cỡ chữ, giao diện và xem trước.
                   </p>
                 </div>
@@ -63,50 +107,93 @@
               <div class="settings-rows">
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Font chữ</div>
+                    <div class="key-label" data-i18n="options.font.label">
+                      Font chữ
+                    </div>
                   </div>
                   <div class="key-input-container">
                     <select id="fontFamily" class="select-input">
-                      <option value="system">Mặc Định Hệ Thống</option>
-                      <option value="fandolkailocal">Khải Thư Tích Hợp</option>
-                      <option value="serif">Tống Thể (Minh Thể)</option>
+                      <option value="system" data-i18n="options.font.system">
+                        Mặc Định Hệ Thống
+                      </option>
+                      <option
+                        value="fandolkailocal"
+                        data-i18n="options.font.fandol"
+                      >
+                        Khải Thư Tích Hợp
+                      </option>
+                      <option value="serif" data-i18n="options.font.serif">
+                        Tống Thể (Minh Thể)
+                      </option>
                     </select>
                   </div>
                 </div>
 
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Kích thước chữ</div>
-                    <div class="key-desc">Áp dụng cho toàn bộ popup.</div>
+                    <div class="key-label" data-i18n="options.fontSize.label">
+                      Kích thước chữ
+                    </div>
+                    <div class="key-desc" data-i18n="options.fontSize.desc">
+                      Áp dụng cho toàn bộ popup.
+                    </div>
                   </div>
                   <div class="key-input-container">
                     <select id="fontSize" class="select-input">
-                      <option value="small">Nhỏ</option>
-                      <option value="medium">Trung bình (Mặc định)</option>
-                      <option value="large">To</option>
+                      <option value="small" data-i18n="options.fontSize.small">
+                        Nhỏ
+                      </option>
+                      <option
+                        value="medium"
+                        data-i18n="options.fontSize.medium"
+                      >
+                        Trung bình (Mặc định)
+                      </option>
+                      <option value="large" data-i18n="options.fontSize.large">
+                        To
+                      </option>
                     </select>
                   </div>
                 </div>
 
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Tốc độ viết</div>
-                    <div class="key-desc">
+                    <div class="key-label" data-i18n="options.strokeSpeed.label">
+                      Tốc độ viết
+                    </div>
+                    <div class="key-desc" data-i18n="options.strokeSpeed.desc">
                       Thay đổi tốc độ hoạt ảnh của nét viết.
                     </div>
                   </div>
                   <div class="key-input-container">
                     <select id="strokeSpeed" class="select-input">
-                      <option value="0.5">Chậm (x0.5)</option>
-                      <option value="1">Bình thường (x1.0)</option>
-                      <option value="1.5">Nhanh (x1.5)</option>
+                      <option
+                        value="0.5"
+                        data-i18n="options.strokeSpeed.slow"
+                      >
+                        Chậm (x0.5)
+                      </option>
+                      <option
+                        value="1"
+                        data-i18n="options.strokeSpeed.normal"
+                      >
+                        Bình thường (x1.0)
+                      </option>
+                      <option
+                        value="1.5"
+                        data-i18n="options.strokeSpeed.fast"
+                      >
+                        Nhanh (x1.5)
+                      </option>
                     </select>
                   </div>
                 </div>
               </div>
 
               <div class="preview-heading">
-                <span class="preview-title">Giao diện mẫu</span>
+                <span class="preview-title" data-i18n="options.preview.title"
+                  >Giao diện mẫu</span
+                >
                 <span class="preview-hint" id="themePreviewHint"
                   >Đang xem: Sáng (Mặc định)</span
                 >
@@ -156,18 +243,26 @@
                       </div>
                       <div class="zh-hover-header-bottom">
                         <span class="zh-hover-pinyin">xuéxí</span>
-                        <span class="zh-hover-pos">verb</span>
+                        <span class="zh-hover-pos" data-pos="verb">động từ</span>
                         <span class="zh-hover-hsk">HSK 1</span>
                       </div>
                     </div>
                     <div class="zh-hover-def zh-hover-meanings">
-                      <div class="zh-hover-meaning-row">
-                        <span class="zh-hover-lang-label">vi</span>
-                        <span class="zh-hover-meaning-text">Học tập</span>
+                      <div
+                        class="zh-hover-meaning-row is-primary"
+                        data-lang="vi"
+                      >
+                        <span class="zh-hover-lang-label">VI</span>
+                        <span class="zh-hover-meaning-text" lang="vi"
+                          >Học tập</span
+                        >
                       </div>
-                      <div class="zh-hover-meaning-row">
-                        <span class="zh-hover-lang-label">en</span>
-                        <span class="zh-hover-meaning-text"
+                      <div
+                        class="zh-hover-meaning-row is-secondary"
+                        data-lang="en"
+                      >
+                        <span class="zh-hover-lang-label">EN</span>
+                        <span class="zh-hover-meaning-text" lang="en"
                           >To study; to learn</span
                         >
                       </div>
@@ -184,14 +279,21 @@
                     id="strokePreviewTarget"
                     role="img"
                     aria-label="Hoạt ảnh mẫu chữ 学 theo tốc độ viết hiện tại"
+                    data-i18n-aria-label="options.strokePreview.aria"
                   >
-                    <span class="stroke-preview-message">Đang tải nét…</span>
+                    <span
+                      class="stroke-preview-message"
+                      data-i18n="options.strokePreview.loading"
+                      >Đang tải nét…</span
+                    >
                   </div>
                 </div>
               </div>
 
               <div class="preview-heading preview-heading-inner">
-                <span class="preview-title">Bộ giao diện</span>
+                <span class="preview-title" data-i18n="options.themes.title"
+                  >Bộ giao diện</span
+                >
               </div>
 
               <div
@@ -199,6 +301,7 @@
                 id="themePicker"
                 role="group"
                 aria-label="Chọn giao diện"
+                data-i18n-aria-label="options.themes.aria"
               ></div>
 
             </section>
@@ -206,8 +309,10 @@
             <section class="panel panel-behavior">
               <div class="panel-heading">
                 <div>
-                  <h2 class="panel-title">Hiệu năng &amp; dịch câu</h2>
-                  <p class="panel-desc">
+                  <h2 class="panel-title" data-i18n="options.behavior.title">
+                    Hiệu năng &amp; dịch câu
+                  </h2>
+                  <p class="panel-desc" data-i18n="options.behavior.desc">
                     Cách nạp dữ liệu và bôi đen để dịch câu.
                   </p>
                 </div>
@@ -215,23 +320,37 @@
 
               <div class="key-row">
                 <div class="key-info">
-                  <div class="key-label">Tốc độ xử lý</div>
-                  <div class="key-desc">
+                  <div class="key-label" data-i18n="options.memory.label">
+                    Tốc độ xử lý
+                  </div>
+                  <div class="key-desc" data-i18n="options.memory.desc">
                     “Siêu nhanh” giữ dữ liệu trong RAM; “Nhanh” phù hợp máy yếu.
                   </div>
                 </div>
                 <div class="key-input-container">
                   <select id="memoryMode" class="select-input">
-                    <option value="db">Nhanh (Tiết kiệm RAM)</option>
-                    <option value="ram">Siêu nhanh</option>
+                    <option value="db" data-i18n="options.memory.db">
+                      Nhanh (Tiết kiệm RAM)
+                    </option>
+                    <option value="ram" data-i18n="options.memory.ram">
+                      Siêu nhanh
+                    </option>
                   </select>
                 </div>
               </div>
 
               <div class="feature-toggle">
                 <div class="feature-copy">
-                  <div class="key-label">Bôi đen để dịch câu</div>
-                  <div class="key-desc">
+                  <div
+                    class="key-label"
+                    data-i18n="options.selectionToggle.title"
+                  >
+                    Bôi đen để dịch câu
+                  </div>
+                  <div
+                    class="key-desc"
+                    data-i18n="options.selectionToggle.desc"
+                  >
                     Hiện biểu tượng dịch nhanh khi bôi đen một câu hoặc cụm từ
                     tiếng Trung.
                   </div>
@@ -241,6 +360,7 @@
                     type="checkbox"
                     id="enableSelectionTranslate"
                     aria-label="Bật tính năng bôi đen dịch câu"
+                    data-i18n-aria-label="options.selectionToggle.aria"
                   />
                   <span class="slider"></span>
                 </label>
@@ -253,8 +373,14 @@
             <aside class="panel panel-guide" aria-labelledby="guide-title">
               <div class="panel-heading">
                 <div>
-                  <h2 class="panel-title" id="guide-title">Hướng dẫn nhanh</h2>
-                  <p class="panel-desc">
+                  <h2
+                    class="panel-title"
+                    id="guide-title"
+                    data-i18n="options.guide.title"
+                  >
+                    Hướng dẫn nhanh
+                  </h2>
+                  <p class="panel-desc" data-i18n="options.guide.desc">
                     Vài thao tác hữu ích khi popup đang mở.
                   </p>
                 </div>
@@ -262,29 +388,44 @@
 
               <ul class="guide-list">
                 <li>
-                  <strong>Sao chép &amp; phát âm</strong>
+                  <strong data-i18n="options.guide.copy.title"
+                    >Sao chép &amp; phát âm</strong
+                  >
                   <p>
-                    Nhấn <kbd data-guide-key="keyCopy">C</kbd> để sao chép chữ;
-                    nhấn <kbd data-guide-key="keySpeak1">1</kbd>
+                    <span data-i18n="options.guide.copy.prefix">Nhấn</span>
+                    <kbd data-guide-key="keyCopy">C</kbd>
+                    <span data-i18n="options.guide.copy.mid"
+                      >để sao chép chữ; nhấn</span
+                    >
+                    <kbd data-guide-key="keySpeak1">1</kbd>
                     <kbd data-guide-key="keySpeak2">2</kbd>
                     <kbd data-guide-key="keySpeak3">3</kbd>
-                    <kbd data-guide-key="keySpeak4">4</kbd> để nghe các thẻ
-                    tương ứng.
+                    <kbd data-guide-key="keySpeak4">4</kbd>
+                    <span data-i18n="options.guide.copy.suffix"
+                      >để nghe các thẻ tương ứng.</span
+                    >
                   </p>
                 </li>
                 <li>
-                  <strong>Di chuyển popup</strong>
+                  <strong data-i18n="options.guide.nudge.title"
+                    >Di chuyển popup</strong
+                  >
                   <p>
-                    Dùng <kbd data-guide-key="keyUp">W</kbd>
+                    <span data-i18n="options.guide.nudge.prefix">Dùng</span>
+                    <kbd data-guide-key="keyUp">W</kbd>
                     <kbd data-guide-key="keyLeft">A</kbd>
                     <kbd data-guide-key="keyDown">S</kbd>
-                    <kbd data-guide-key="keyRight">D</kbd> để nhích popup theo
-                    ý muốn.
+                    <kbd data-guide-key="keyRight">D</kbd>
+                    <span data-i18n="options.guide.nudge.suffix"
+                      >để nhích popup theo ý muốn.</span
+                    >
                   </p>
                 </li>
                 <li>
-                  <strong>Xem nét &amp; chiết tự</strong>
-                  <p>
+                  <strong data-i18n="options.guide.decomp.title"
+                    >Xem nét &amp; chiết tự</strong
+                  >
+                  <p data-i18n="options.guide.decomp.text">
                     Trỏ chuột vào Hán tự để xem nét viết; click vào Hán tự để mở
                     bảng chiết tự.
                   </p>
@@ -295,8 +436,10 @@
             <section class="panel panel-audio">
               <div class="panel-heading">
                 <div>
-                  <h2 class="panel-title">Âm thanh &amp; phát âm</h2>
-                  <p class="panel-desc">
+                  <h2 class="panel-title" data-i18n="options.audio.title">
+                    Âm thanh &amp; phát âm
+                  </h2>
+                  <p class="panel-desc" data-i18n="options.audio.desc">
                     Giọng đọc và tốc độ phát âm cho tra từ và dịch câu.
                   </p>
                 </div>
@@ -304,24 +447,47 @@
 
               <div class="audio-fields">
                 <div class="audio-field audio-field-voice">
-                  <label class="key-label" for="ttsVoice">Giọng phát âm</label>
+                  <label
+                    class="key-label"
+                    for="ttsVoice"
+                    data-i18n="options.audio.voice"
+                    >Giọng phát âm</label
+                  >
                   <select id="ttsVoice" class="select-input">
-                    <option value="zh-CN-XiaoxiaoNeural">
+                    <option
+                      value="zh-CN-XiaoxiaoNeural"
+                      data-i18n="options.voice.xiaoxiao"
+                    >
                       Xiaoxiao (Nữ, ấm áp — Mặc định)
                     </option>
-                    <option value="zh-CN-XiaoyiNeural">
+                    <option
+                      value="zh-CN-XiaoyiNeural"
+                      data-i18n="options.voice.xiaoyi"
+                    >
                       Xiaoyi (Nữ, sôi nổi)
                     </option>
-                    <option value="zh-CN-YunxiNeural">
+                    <option
+                      value="zh-CN-YunxiNeural"
+                      data-i18n="options.voice.yunxi"
+                    >
                       Yunxi (Nam, trẻ trung, tươi sáng)
                     </option>
-                    <option value="zh-CN-YunyangNeural">
+                    <option
+                      value="zh-CN-YunyangNeural"
+                      data-i18n="options.voice.yunyang"
+                    >
                       Yunyang (Nam, chuyên nghiệp)
                     </option>
-                    <option value="zh-CN-YunjianNeural">
+                    <option
+                      value="zh-CN-YunjianNeural"
+                      data-i18n="options.voice.yunjian"
+                    >
                       Yunjian (Nam, mạnh mẽ)
                     </option>
-                    <option value="zh-CN-YunxiaNeural">
+                    <option
+                      value="zh-CN-YunxiaNeural"
+                      data-i18n="options.voice.yunxia"
+                    >
                       Yunxia (Nam, dễ thương)
                     </option>
                   </select>
@@ -329,7 +495,12 @@
 
                 <div class="audio-field audio-field-rate">
                   <div class="audio-field-head">
-                    <label class="key-label" for="ttsRate">Tốc độ phát âm</label>
+                    <label
+                      class="key-label"
+                      for="ttsRate"
+                      data-i18n="options.audio.rate"
+                      >Tốc độ phát âm</label
+                    >
                     <output
                       id="ttsRateValue"
                       class="rate-readout"
@@ -345,6 +516,8 @@
                           class="rate-step-btn"
                           title="Giảm tốc độ phát âm"
                           aria-label="Giảm tốc độ phát âm"
+                          data-i18n-title="options.audio.rateDecrease"
+                          data-i18n-aria-label="options.audio.rateDecrease"
                         >
                           −
                         </button>
@@ -357,6 +530,7 @@
                           step="0.05"
                           value="1"
                           aria-label="Tốc độ phát âm"
+                          data-i18n-aria-label="options.audio.rateAria"
                         />
                         <button
                           type="button"
@@ -364,6 +538,8 @@
                           class="rate-step-btn"
                           title="Tăng tốc độ phát âm"
                           aria-label="Tăng tốc độ phát âm"
+                          data-i18n-title="options.audio.rateIncrease"
+                          data-i18n-aria-label="options.audio.rateIncrease"
                         >
                           +
                         </button>
@@ -372,6 +548,7 @@
                         class="rate-presets"
                         role="group"
                         aria-label="Tốc độ nhanh"
+                        data-i18n-aria-label="options.audio.ratePresets"
                       >
                         <button
                           type="button"
@@ -398,7 +575,11 @@
                           aria-pressed="true"
                         >
                           <span class="rate-preset-value">1.0</span>
-                          <span class="rate-preset-note">Chuẩn</span>
+                          <span
+                            class="rate-preset-note"
+                            data-i18n="options.audio.rateNote"
+                            >Chuẩn</span
+                          >
                         </button>
                         <button
                           type="button"
@@ -437,6 +618,7 @@
                     id="ttsPreviewBtn"
                     class="audio-preview-btn"
                     aria-label="Nghe thử giọng và tốc độ hiện tại"
+                    data-i18n-aria-label="options.audio.previewAria"
                   >
                     <svg
                       class="audio-preview-icon"
@@ -474,8 +656,10 @@
             <section class="panel panel-nudge">
               <div class="shortcut-head">
                 <div>
-                  <h2 class="panel-title">Di chuyển popup</h2>
-                  <p class="panel-desc">
+                  <h2 class="panel-title" data-i18n="options.nudge.title">
+                    Di chuyển popup
+                  </h2>
+                  <p class="panel-desc" data-i18n="options.nudge.desc">
                     Nhấn vào ô phím rồi bấm phím mới để đổi.
                   </p>
                 </div>
@@ -484,50 +668,67 @@
                     type="checkbox"
                     id="enableNudge"
                     aria-label="Bật phím di chuyển popup"
+                    data-i18n-aria-label="options.nudge.switchAria"
                   />
                   <span class="slider"></span>
                 </label>
               </div>
 
-              <div class="dpad" aria-label="Phím di chuyển popup">
+              <div
+                class="dpad"
+                aria-label="Phím di chuyển popup"
+                data-i18n-aria-label="options.nudge.groupAria"
+              >
                 <div class="key-row key-cell dpad-up">
-                  <span class="key-cell-label">Lên</span>
+                  <span class="key-cell-label" data-i18n="options.nudge.up"
+                    >Lên</span
+                  >
                   <input
                     type="text"
                     id="keyUp"
                     class="key-input"
                     readonly
                     aria-label="Phím di chuyển lên"
+                    data-i18n-aria-label="options.nudge.upAria"
                   />
                 </div>
                 <div class="key-row key-cell dpad-left">
-                  <span class="key-cell-label">Trái</span>
+                  <span class="key-cell-label" data-i18n="options.nudge.left"
+                    >Trái</span
+                  >
                   <input
                     type="text"
                     id="keyLeft"
                     class="key-input"
                     readonly
                     aria-label="Phím di chuyển sang trái"
+                    data-i18n-aria-label="options.nudge.leftAria"
                   />
                 </div>
                 <div class="key-row key-cell dpad-down">
-                  <span class="key-cell-label">Xuống</span>
+                  <span class="key-cell-label" data-i18n="options.nudge.down"
+                    >Xuống</span
+                  >
                   <input
                     type="text"
                     id="keyDown"
                     class="key-input"
                     readonly
                     aria-label="Phím di chuyển xuống"
+                    data-i18n-aria-label="options.nudge.downAria"
                   />
                 </div>
                 <div class="key-row key-cell dpad-right">
-                  <span class="key-cell-label">Phải</span>
+                  <span class="key-cell-label" data-i18n="options.nudge.right"
+                    >Phải</span
+                  >
                   <input
                     type="text"
                     id="keyRight"
                     class="key-input"
                     readonly
                     aria-label="Phím di chuyển sang phải"
+                    data-i18n-aria-label="options.nudge.rightAria"
                   />
                 </div>
               </div>
@@ -536,8 +737,10 @@
             <section class="panel panel-quick">
               <div class="shortcut-head">
                 <div>
-                  <h2 class="panel-title">Thao tác nhanh</h2>
-                  <p class="panel-desc">
+                  <h2 class="panel-title" data-i18n="options.quick.title">
+                    Thao tác nhanh
+                  </h2>
+                  <p class="panel-desc" data-i18n="options.quick.desc">
                     Phím tắt thao tác nhanh và bật/tắt tiện ích.
                   </p>
                 </div>
@@ -546,6 +749,7 @@
                     type="checkbox"
                     id="enableQuickActions"
                     aria-label="Bật phím thao tác nhanh"
+                    data-i18n-aria-label="options.quick.switchAria"
                   />
                   <span class="slider"></span>
                 </label>
@@ -554,8 +758,12 @@
               <div class="quick-grid">
                 <div class="key-row quick-copy">
                   <div class="key-info">
-                    <div class="key-label">Sao chép chữ Hán</div>
-                    <div class="key-desc">Sao chép cụm từ đang tra cứu</div>
+                    <div class="key-label" data-i18n="options.quick.copy">
+                      Sao chép chữ Hán
+                    </div>
+                    <div class="key-desc" data-i18n="options.quick.copyDesc">
+                      Sao chép cụm từ đang tra cứu
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -563,12 +771,17 @@
                     class="key-input"
                     readonly
                     aria-label="Phím sao chép chữ Hán"
+                    data-i18n-aria-label="options.quick.copyAria"
                   />
                 </div>
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Thẻ 1</div>
-                    <div class="key-desc">Phát âm</div>
+                    <div class="key-label" data-i18n="options.quick.card1">
+                      Thẻ 1
+                    </div>
+                    <div class="key-desc" data-i18n="options.quick.cardDesc">
+                      Phát âm
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -576,12 +789,17 @@
                     class="key-input"
                     readonly
                     aria-label="Phím phát âm thẻ thứ nhất"
+                    data-i18n-aria-label="options.quick.card1Aria"
                   />
                 </div>
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Thẻ 2</div>
-                    <div class="key-desc">Phát âm</div>
+                    <div class="key-label" data-i18n="options.quick.card2">
+                      Thẻ 2
+                    </div>
+                    <div class="key-desc" data-i18n="options.quick.cardDesc">
+                      Phát âm
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -589,12 +807,17 @@
                     class="key-input"
                     readonly
                     aria-label="Phím phát âm thẻ thứ hai"
+                    data-i18n-aria-label="options.quick.card2Aria"
                   />
                 </div>
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Thẻ 3</div>
-                    <div class="key-desc">Phát âm</div>
+                    <div class="key-label" data-i18n="options.quick.card3">
+                      Thẻ 3
+                    </div>
+                    <div class="key-desc" data-i18n="options.quick.cardDesc">
+                      Phát âm
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -602,12 +825,17 @@
                     class="key-input"
                     readonly
                     aria-label="Phím phát âm thẻ thứ ba"
+                    data-i18n-aria-label="options.quick.card3Aria"
                   />
                 </div>
                 <div class="key-row">
                   <div class="key-info">
-                    <div class="key-label">Thẻ 4</div>
-                    <div class="key-desc">Phát âm</div>
+                    <div class="key-label" data-i18n="options.quick.card4">
+                      Thẻ 4
+                    </div>
+                    <div class="key-desc" data-i18n="options.quick.cardDesc">
+                      Phát âm
+                    </div>
                   </div>
                   <input
                     type="text"
@@ -615,12 +843,15 @@
                     class="key-input"
                     readonly
                     aria-label="Phím phát âm thẻ thứ tư"
+                    data-i18n-aria-label="options.quick.card4Aria"
                   />
                 </div>
                 <div class="key-row quick-active">
                   <div class="key-info">
-                    <div class="key-label">Bật / Tắt Tiện Ích</div>
-                    <div class="key-desc">
+                    <div class="key-label" data-i18n="options.quick.active">
+                      Bật / Tắt Tiện Ích
+                    </div>
+                    <div class="key-desc" data-i18n="options.quick.activeDesc">
                       Tắt tạm thời khi không cần tra từ
                     </div>
                   </div>
@@ -631,6 +862,7 @@
                       class="key-input-mod"
                       readonly
                       aria-label="Phím bổ trợ để bật tắt tiện ích"
+                      data-i18n-aria-label="options.quick.modifierAria"
                     />
                     <input
                       type="text"
@@ -638,6 +870,7 @@
                       class="key-input"
                       readonly
                       aria-label="Phím bật tắt tiện ích"
+                      data-i18n-aria-label="options.quick.activeAria"
                     />
                   </div>
                 </div>
@@ -650,8 +883,10 @@
         <section class="support-section" aria-labelledby="support-title">
           <div class="support-heading">
             <div>
-              <h2 class="panel-title" id="support-title">Hỗ trợ &amp; ủng hộ</h2>
-              <p class="panel-desc">
+              <h2 class="panel-title" id="support-title" data-i18n="options.support.title">
+                Hỗ trợ &amp; ủng hộ
+              </h2>
+              <p class="panel-desc" data-i18n="options.support.desc">
                 Gửi góp ý cho tác giả hoặc ủng hộ dự án tiếp tục phát triển.
               </p>
             </div>
@@ -673,8 +908,10 @@
                   />
                 </svg>
               </div>
-              <div class="support-title">Góp ý &amp; Báo lỗi</div>
-              <div class="support-desc">
+              <div class="support-title" data-i18n="options.feedback.title">
+                Góp ý &amp; Báo lỗi
+              </div>
+              <div class="support-desc" data-i18n="options.feedback.desc">
                 Nhập ý tưởng hoặc lỗi bạn gặp phải vào đây, tác giả sẽ nhận được
                 ngay. Không cần đăng nhập.
               </div>
@@ -684,8 +921,14 @@
                   class="feedback-input"
                   placeholder="Gõ phản hồi của bạn..."
                   aria-label="Nội dung phản hồi"
+                  data-i18n-placeholder="options.feedback.placeholder"
+                  data-i18n-aria-label="options.feedback.aria"
                 ></textarea>
-                <button id="btnSubmitFeedback" class="support-btn feedback-submit">
+                <button
+                  id="btnSubmitFeedback"
+                  class="support-btn feedback-submit"
+                  data-i18n="options.feedback.submit"
+                >
                   Gửi phản hồi
                 </button>
                 <div id="feedbackStatus" class="feedback-status"></div>
@@ -693,15 +936,22 @@
             </div>
 
             <div class="support-card donate-card">
-              <div class="support-title support-title-lg">
+              <div
+                class="support-title support-title-lg"
+                data-i18n="options.donate.title"
+              >
                 Mời tác giả ly cafe ☕
               </div>
               <img
                 src="icons/qr.png"
                 alt="Mã QR ủng hộ tác giả"
                 class="inline-qr-img"
+                data-i18n-alt="options.donate.alt"
               />
-              <div class="support-desc support-desc-compact">
+              <div
+                class="support-desc support-desc-compact"
+                data-i18n="options.donate.desc"
+              >
                 Quét mã QR để ủng hộ tác giả duy trì dự án nhé. Cảm ơn bạn rất
                 nhiều!
               </div>
@@ -711,38 +961,44 @@
         <section class="panel privacy-panel" aria-labelledby="privacy-title">
           <div class="panel-heading">
             <div>
-              <h2 class="panel-title" id="privacy-title">
+              <h2
+                class="panel-title"
+                id="privacy-title"
+                data-i18n="options.privacy.title"
+              >
                 Quyền riêng tư &amp; dịch vụ trực tuyến
               </h2>
-              <p class="panel-desc">
+              <p class="panel-desc" data-i18n="options.privacy.desc">
                 Minh bạch những gì được lưu trên máy và khi nào dữ liệu rời
                 trình duyệt.
               </p>
             </div>
           </div>
           <ul class="privacy-list">
-            <li>
+            <li
+              data-i18n-html="options.privacy.local.html"
+            >
               <strong>Lưu trên máy:</strong> cài đặt (giao diện, phím tắt,
               giọng phát âm) chỉ nằm trong <code>chrome.storage.local</code>,
               không gửi đi đâu.
             </li>
-            <li>
+            <li data-i18n-html="options.privacy.translate.html">
               <strong>Dịch câu:</strong> khi bôi đen để dịch, nội dung được gửi
               tới các endpoint Google Translate không chính thức
               (<code>translate.googleapis.com</code>,
               <code>clients5.google.com</code>). Ngôn ngữ còn lại chỉ được dịch
               khi bạn bấm chuyển VI/EN.
             </li>
-            <li>
+            <li data-i18n-html="options.privacy.tts.html">
               <strong>Phát âm:</strong> giọng đọc dùng Microsoft Edge TTS
               (<code>speech.platform.bing.com</code>) hoặc giọng sẵn có của
               trình duyệt.
             </li>
-            <li>
+            <li data-i18n-html="options.privacy.strokes.html">
               <strong>Nét viết:</strong> dữ liệu Hanzi Writer được tải từ
               <code>cdn.jsdelivr.net</code> khi xem hoạt ảnh nét.
             </li>
-            <li>
+            <li data-i18n-html="options.privacy.feedback.html">
               <strong>Báo lỗi &amp; góp ý:</strong> nội dung báo lỗi hoặc phản
               hồi được gửi qua Formspree (<code>formspree.io</code>) tới tác
               giả.
@@ -752,7 +1008,7 @@
       </main>
 
       <footer class="page-footer">
-        <p class="footer-note">
+        <p class="footer-note" data-i18n="options.footer.note">
           Cài đặt được lưu tự động trên trình duyệt của bạn.
         </p>
         <button id="btnRestore" class="btn-restore">
@@ -769,13 +1025,13 @@
               d="M520-330v-60h160v60H520Zm60 210v-50h-60v-60h60v-50h60v160h-60Zm100-50v-60h160v60H680Zm40-110v-160h60v50h60v60h-60v50h-60Zm111-280h-83q-26-88-99-144t-169-56q-117 0-198.5 81.5T200-480q0 72 32.5 132t87.5 98v-110h80v240H160v-80h94q-62-50-98-122.5T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q129 0 226.5 79.5T831-560Z"
             />
           </svg>
-          Khôi phục cài đặt mặc định
+          <span data-i18n="options.restore">Khôi phục cài đặt mặc định</span>
         </button>
       </footer>
     </div>
 
     <div id="toast" class="status-toast" role="status" aria-live="polite">
-      Đã lưu cài đặt!
+      <span data-i18n="options.toast.saved">Đã lưu cài đặt!</span>
     </div>
   </body>
 </html>

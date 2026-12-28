@@ -69,7 +69,129 @@ window.VZ.services.dictionary = (function () {
 
   const MAX_DEPTH = 10;
 
-  async function buildTree(char, depth = 0) {
+  function normalizeLang(lang) {
+    return lang === "en" ? "en" : "vi";
+  }
+
+  function getLocalizedRows(vi, en, lang) {
+    if (window.VZ && window.VZ.i18n) {
+      return window.VZ.i18n.getMeaningRows(vi, en, lang);
+    }
+    const preferred = normalizeLang(lang);
+    const rows = [
+      { lang: "vi", text: typeof vi === "string" ? vi.trim() : "" },
+      { lang: "en", text: typeof en === "string" ? en.trim() : "" },
+    ].filter((row) => row.text);
+    rows.sort((a, b) => (a.lang === preferred ? -1 : b.lang === preferred ? 1 : 0));
+    return rows.map((row, index) => ({
+      ...row,
+      primary: index === 0,
+      secondary: index > 0,
+    }));
+  }
+
+  function tInLang(key, lang) {
+    if (window.VZ && window.VZ.i18n) {
+      return window.VZ.i18n.t(key, null, normalizeLang(lang));
+    }
+    return key;
+  }
+
+  // Returns the label/meaning pair for one language. The current dataset
+  // stores radical meanings as "Label: Meaning" in meaning_vi; English data
+  // added later can either keep that format or provide label_en separately.
+  function extractNodeText(details, radical, lang) {
+    let label = "";
+    let meaning = "";
+    if (details) {
+      meaning = String(
+        details[`definition_${lang}`] || details[`meaning_${lang}`] || "",
+      ).trim();
+    }
+    if (radical) {
+      const raw = String(
+        radical[`meaning_${lang}`] || radical[`definition_${lang}`] || "",
+      ).trim();
+      const explicitLabel = String(
+        radical[`label_${lang}`] || radical[`name_${lang}`] || "",
+      ).trim();
+      if (raw || explicitLabel) {
+        const parts = raw ? raw.split(/[:：]/) : [];
+        if (explicitLabel) {
+          label = explicitLabel;
+        } else if (radical.type === "radical" && parts.length > 0) {
+          label = parts[0].trim();
+        }
+        let radicalMeaning = "";
+        if (parts.length > 1) {
+          radicalMeaning = parts.slice(1).join(":").trim();
+        } else if (explicitLabel && raw) {
+          radicalMeaning = raw;
+        }
+        if (!meaning && radicalMeaning) {
+          meaning = radicalMeaning;
+        }
+      }
+    }
+    return { label, meaning };
+  }
+
+  function buildLocalizedFields(details, radical, lang) {
+    const viNode = extractNodeText(details, radical, "vi");
+    const enNode = extractNodeText(details, radical, "en");
+    const labelRows = getLocalizedRows(viNode.label, enNode.label, lang);
+    const meaningRows = getLocalizedRows(viNode.meaning, enNode.meaning, lang);
+
+    const hintVi = String(
+      details && (details.hint_vi || details.etymology_vi)
+        ? details.hint_vi || details.etymology_vi
+        : "",
+    ).trim();
+    // Older entries used "hint" for the English memory tip.
+    const hintEn = String(
+      details &&
+        (details.hint_en || details.etymology_en || details.hint)
+        ? details.hint_en || details.etymology_en || details.hint
+        : "",
+    ).trim();
+    const hintRows = getLocalizedRows(hintVi, hintEn, lang);
+
+    return {
+      label: labelRows[0] ? labelRows[0].text : "",
+      labelSecondary: labelRows[1] ? labelRows[1].text : "",
+      labelLang: labelRows[0] ? labelRows[0].lang : lang,
+      meaning: meaningRows[0] ? meaningRows[0].text : "",
+      meaningSecondary: meaningRows[1] ? meaningRows[1].text : "",
+      meaningLang: meaningRows[0] ? meaningRows[0].lang : lang,
+      etymology: hintRows[0] ? hintRows[0].text : "",
+      etymologySecondary: hintRows[1] ? hintRows[1].text : "",
+      etymologyLang: hintRows[0] ? hintRows[0].lang : lang,
+    };
+  }
+
+  function applyPostfixRadicalOverride(node, side, lang) {
+    const keyBase = side === "left" ? "radical.fu" : "radical.yi";
+    const labelRows = getLocalizedRows(
+      tInLang(`${keyBase}.label`, "vi"),
+      tInLang(`${keyBase}.label`, "en"),
+      lang,
+    );
+    const meaningRows = getLocalizedRows(
+      tInLang(`${keyBase}.meaning`, "vi"),
+      tInLang(`${keyBase}.meaning`, "en"),
+      lang,
+    );
+    node.label = labelRows[0] ? labelRows[0].text : "";
+    node.labelSecondary = labelRows[1] ? labelRows[1].text : "";
+    node.labelLang = labelRows[0] ? labelRows[0].lang : lang;
+    node.meaning = meaningRows[0] ? meaningRows[0].text : "";
+    node.meaningSecondary = meaningRows[1] ? meaningRows[1].text : "";
+    node.meaningLang = meaningRows[0] ? meaningRows[0].lang : lang;
+    node.pinyin = side === "left" ? "fù" : "yì";
+  }
+
+  async function buildTree(char, depth = 0, lang = "vi") {
+    lang = normalizeLang(lang);
     if (depth > MAX_DEPTH) {
       return { char, isLeaf: true };
     }
@@ -81,81 +203,72 @@ window.VZ.services.dictionary = (function () {
     if (!data.details && !data.radical && !data.special) {
       return { char, isLeaf: true, missing: true };
     }
-    
+
     const isSpecial = !!data.special;
     let decompositionStr = null;
     let pinyin = '';
-    let label = '';
-    let etymology = '';
-    let meaning = '';
 
     if (data.details) {
       decompositionStr = data.details.decomposition;
       pinyin = data.details.pinyin || '';
-      etymology = data.details.hint_vi || '';
-      if (data.details.definition_vi) {
-        meaning = data.details.definition_vi.trim();
-      }
     } else if (data.special) {
       decompositionStr = data.special.decomposition;
     }
-
     if (data.radical) {
       pinyin = data.radical.pinyin || pinyin;
-      if (data.radical.meaning_vi) {
-        const parts = data.radical.meaning_vi.split(/[:\-]/);
-        if (data.radical.type === 'radical') {
-          label = parts[0].trim();
-        }
-        if (!meaning && parts.length > 1) {
-          meaning = parts.slice(1).join(':').trim();
-        }
-      }
     }
 
+    const localized = buildLocalizedFields(data.details || null, data.radical || null, lang);
+
     if (!decompositionStr) {
-      return { char, pinyin, label, meaning, type: data.radical?.type, isSpecial, isLeaf: true, children: [], etymology };
+      return {
+        char,
+        pinyin,
+        ...localized,
+        type: data.radical?.type,
+        isSpecial,
+        isLeaf: true,
+        children: [],
+      };
     }
 
     const operator = decompositionStr[0];
     const children = [];
-    
+
     if (IDC_ARITY[operator]) {
       const chars = Array.from(decompositionStr);
       for (let i = 1; i < chars.length; i++) {
-        const childNode = await buildTree(chars[i], depth + 1);
+        const childNode = await buildTree(chars[i], depth + 1, lang);
         if (childNode) {
           // Fix 阝 (bộ ấp / bộ phụ) based on position
           if (childNode.char === '阝') {
             const isLeft = (i === 1);
             const isRight = (operator === '⿰' && i === 2) || (operator === '⿲' && i === 3);
-            if (isLeft) {
-              childNode.label = "Bộ phụ";
-              childNode.meaning = "Gò đất";
-              childNode.pinyin = "fù";
-            } else if (isRight) {
-              childNode.label = "Bộ ấp";
-              childNode.meaning = "Vùng đất, làng";
-              childNode.pinyin = "yì";
-            }
+            if (isLeft) applyPostfixRadicalOverride(childNode, "left", lang);
+            else if (isRight) applyPostfixRadicalOverride(childNode, "right", lang);
           }
           children.push(childNode);
         }
       }
-      
+
       return {
         char,
         pinyin,
-        label,
-        meaning,
+        ...localized,
         type: data.radical?.type,
         isSpecial,
         isLeaf: false,
         operatorNode: { operator, children },
-        etymology
       };
     } else {
-      return { char, pinyin, label, meaning, isSpecial, isLeaf: true, children: [], etymology };
+      return {
+        char,
+        pinyin,
+        ...localized,
+        isSpecial,
+        isLeaf: true,
+        children: [],
+      };
     }
   }
 

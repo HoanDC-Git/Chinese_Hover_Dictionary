@@ -595,6 +595,7 @@ const INSTALL_DEFAULTS = {
   memoryMode: "db",
   showDecompStroke: true,
   showPinyinInSentence: false,
+  preferredLang: "vi",
   sentenceTargetLang: "vi",
   ttsVoice: VZ_TTS_DEFAULT_VOICE,
   ttsRate: "1"

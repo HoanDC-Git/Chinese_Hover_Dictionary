@@ -22,4 +22,18 @@
     document.documentElement.dataset.theme =
       theme === "dark" ? "dark" : "light";
   }
+
+  // Apply the cached preferred language before first paint to avoid a flash
+  // of Vietnamese when the user prefers English.
+  var lang = "vi";
+  try {
+    var storedLang = localStorage.getItem("vz-options-lang");
+    if (storedLang === "en") lang = "en";
+  } catch (err) {
+    /* ignore */
+  }
+  if (window.VZ && window.VZ.i18n) {
+    window.VZ.i18n.setLang(lang);
+  }
+  document.documentElement.lang = lang;
 })();

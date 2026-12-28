@@ -154,7 +154,12 @@ window.addEventListener("keydown", (e) => {
         navigator.clipboard
           .writeText(VZ.ui.hoverPopup.currentLongestMatch)
           .then(() => {
-            VZ.ui.hoverPopup.showToast(`Đã sao chép: "${VZ.ui.hoverPopup.currentLongestMatch}"`);
+            const message = window.VZ.i18n
+              ? window.VZ.i18n.t("toast.copied", {
+                  text: VZ.ui.hoverPopup.currentLongestMatch,
+                })
+              : `Đã sao chép: "${VZ.ui.hoverPopup.currentLongestMatch}"`;
+            VZ.ui.hoverPopup.showToast(message);
           })
           .catch((err) => {
             console.error("Failed to copy text:", err);
@@ -558,7 +563,7 @@ document.addEventListener("click", (e) => {
         window.VZ.ui.guide.hide();
       }
     }
-    if (changedKeys.includes('keys')) {
+    if (changedKeys.includes('keys') || changedKeys.includes('language')) {
       window.VZ.ui.guide.renderContent();
     }
     if (changedKeys.includes('appearance')) {

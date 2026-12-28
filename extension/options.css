@@ -99,6 +99,77 @@ h1 {
   box-shadow: var(--zh-status-dot-shadow);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  flex: none;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 13px;
+  border: 1px solid var(--zh-border);
+  border-radius: 999px;
+  background: var(--zh-surface);
+  color: var(--zh-muted-options);
+  white-space: nowrap;
+}
+
+.language-switch-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--zh-muted-options);
+}
+
+.language-options {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--zh-lang-toggle-background);
+}
+
+.language-option {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: transparent;
+  color: var(--zh-body);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.language-option:hover {
+  color: var(--zh-primary-hover-text);
+}
+
+.language-option.active,
+.language-option[aria-pressed="true"] {
+  background: var(--zh-lang-toggle-active-background);
+  color: var(--zh-lang-toggle-active-foreground);
+  box-shadow: var(--zh-lang-toggle-shadow);
+}
+
+.language-option:focus-visible {
+  outline: 2px solid var(--zh-primary);
+  outline-offset: 2px;
+}
+
 /* ---------- Workspace grid ---------- */
 
 .page-main {
@@ -1426,7 +1497,8 @@ kbd {
 .select-input:focus-visible,
 .key-input:focus-visible,
 .key-input-mod:focus-visible,
-.feedback-input:focus-visible {
+.feedback-input:focus-visible,
+.language-option:focus-visible {
   outline: 2px solid var(--zh-primary);
   outline-offset: 2px;
 }
@@ -1590,9 +1662,20 @@ kbd {
     font-size: 13.5px;
   }
 
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
   .autosave-chip {
     margin-top: 0;
     font-size: 12px;
+  }
+
+  .language-switch {
+    flex-wrap: wrap;
+    max-width: 100%;
+    white-space: normal;
   }
 
   .page-main {

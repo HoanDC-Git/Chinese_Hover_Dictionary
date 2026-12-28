@@ -24,6 +24,7 @@ const DEFAULT_SETTINGS = {
   memoryMode: "db",
   showDecompStroke: true,
   showPinyinInSentence: false,
+  preferredLang: "vi",
   sentenceTargetLang: "vi",
   ttsVoice: "zh-CN-XiaoxiaoNeural",
   ttsRate: "1",
