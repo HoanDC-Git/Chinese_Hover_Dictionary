@@ -117,16 +117,18 @@ window.VZ.services.dictionary = (function () {
       ).trim();
       if (raw || explicitLabel) {
         const parts = raw ? raw.split(/[:：]/) : [];
+        let radicalMeaning = "";
         if (explicitLabel) {
           label = explicitLabel;
-        } else if (radical.type === "radical" && parts.length > 0) {
-          label = parts[0].trim();
-        }
-        let radicalMeaning = "";
-        if (parts.length > 1) {
-          radicalMeaning = parts.slice(1).join(":").trim();
-        } else if (explicitLabel && raw) {
-          radicalMeaning = raw;
+          radicalMeaning =
+            parts.length > 1 ? parts.slice(1).join(":").trim() : raw;
+        } else if (radical.type === "radical") {
+          label = parts.length > 0 ? parts[0].trim() : raw;
+          radicalMeaning = parts.length > 1 ? parts.slice(1).join(":").trim() : "";
+        } else {
+          // Non-radical components (type "other") are plain glosses.
+          radicalMeaning =
+            parts.length > 1 ? parts.slice(1).join(":").trim() : raw;
         }
         if (!meaning && radicalMeaning) {
           meaning = radicalMeaning;
@@ -158,14 +160,8 @@ window.VZ.services.dictionary = (function () {
 
     return {
       label: labelRows[0] ? labelRows[0].text : "",
-      labelSecondary: labelRows[1] ? labelRows[1].text : "",
-      labelLang: labelRows[0] ? labelRows[0].lang : lang,
       meaning: meaningRows[0] ? meaningRows[0].text : "",
-      meaningSecondary: meaningRows[1] ? meaningRows[1].text : "",
-      meaningLang: meaningRows[0] ? meaningRows[0].lang : lang,
       etymology: hintRows[0] ? hintRows[0].text : "",
-      etymologySecondary: hintRows[1] ? hintRows[1].text : "",
-      etymologyLang: hintRows[0] ? hintRows[0].lang : lang,
     };
   }
 
@@ -182,11 +178,7 @@ window.VZ.services.dictionary = (function () {
       lang,
     );
     node.label = labelRows[0] ? labelRows[0].text : "";
-    node.labelSecondary = labelRows[1] ? labelRows[1].text : "";
-    node.labelLang = labelRows[0] ? labelRows[0].lang : lang;
     node.meaning = meaningRows[0] ? meaningRows[0].text : "";
-    node.meaningSecondary = meaningRows[1] ? meaningRows[1].text : "";
-    node.meaningLang = meaningRows[0] ? meaningRows[0].lang : lang;
     node.pinyin = side === "left" ? "fù" : "yì";
   }
 

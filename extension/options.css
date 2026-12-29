@@ -170,6 +170,44 @@ h1 {
   outline-offset: 2px;
 }
 
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  margin-top: 2px;
+  border: 1px solid var(--zh-border);
+  border-radius: 50%;
+  background: var(--zh-surface);
+  color: var(--zh-body);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.github-link:hover {
+  border-color: var(--zh-border-hover);
+  background: var(--zh-chip-background);
+  color: var(--zh-heading);
+  transform: translateY(-1px);
+}
+
+.github-link:focus-visible {
+  outline: 2px solid var(--zh-primary);
+  outline-offset: 2px;
+}
+
+.github-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
 /* ---------- Workspace grid ---------- */
 
 .page-main {
@@ -616,6 +654,7 @@ h1 {
   font-size: 9px;
   font-weight: 500;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .audio-preview {
@@ -1498,7 +1537,8 @@ kbd {
 .key-input:focus-visible,
 .key-input-mod:focus-visible,
 .feedback-input:focus-visible,
-.language-option:focus-visible {
+.language-option:focus-visible,
+.github-link:focus-visible {
   outline: 2px solid var(--zh-primary);
   outline-offset: 2px;
 }

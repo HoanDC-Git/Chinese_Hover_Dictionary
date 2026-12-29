@@ -227,31 +227,12 @@ window.VZ.ui.decompPopup = (function () {
     const isInteractive = !isRoot;
     const interactiveClass = isInteractive ? "zh-interactive-node" : "";
     const radicalClass = node.type === "radical" ? "zh-radical-node" : "";
-    const labelSecondary =
-      node.labelSecondary && node.labelSecondary !== node.label
-        ? node.labelSecondary
-        : "";
     let labelHtml = node.label
-      ? `<div class="node-label"${labelSecondary ? ` title="${escapeHtml(labelSecondary)}"` : ""}>${escapeHtml(node.label)}</div>`
+      ? `<div class="node-label">${escapeHtml(node.label)}</div>`
       : "";
-    const meaningPrimary = node.meaning || "";
-    const meaningSecondary =
-      node.meaningSecondary && node.meaningSecondary !== meaningPrimary
-        ? node.meaningSecondary
-        : "";
-    let meaningHtml = "";
-    if (meaningPrimary || meaningSecondary) {
-      meaningHtml = `
-        <div class="node-meaning">
-          <div class="node-meaning-primary">${escapeHtml(meaningPrimary || meaningSecondary)}</div>
-          ${
-            meaningPrimary && meaningSecondary
-              ? `<div class="node-meaning-secondary">${escapeHtml(meaningSecondary)}</div>`
-              : ""
-          }
-        </div>
-      `;
-    }
+    let meaningHtml = node.meaning
+      ? `<div class="node-meaning">${escapeHtml(node.meaning)}</div>`
+      : "";
 
     const nodeId = "zh-decomp-node-" + node.layout.id;
     const parentAttr = node.layout.parentId
@@ -380,7 +361,6 @@ window.VZ.ui.decompPopup = (function () {
 
   function renderPanelFrame({
     meaning = "",
-    meaningSecondary = "",
     bodyHtml = "",
     bodyClass = "",
     busy = false,
@@ -394,18 +374,8 @@ window.VZ.ui.decompPopup = (function () {
       ? " zh-broken-char"
       : "";
     const activeCharHtml = `<span class="zh-breadcrumb-item active${activeBrokenClass}">${escapeHtml(currentChar)}</span>`;
-    const primaryMeaning = meaning || meaningSecondary;
-    const showSecondaryMeaning =
-      meaning && meaningSecondary && meaningSecondary !== meaning;
-    const meaningTooltip = [meaning, meaningSecondary]
-      .filter((value, index, list) => value && list.indexOf(value) === index)
-      .join(" — ");
-    const meaningTextHtml = primaryMeaning
-      ? `<span class="zh-header-meaning" title="${escapeHtml(meaningTooltip)}"> - <span class="zh-header-meaning-primary">${escapeHtml(primaryMeaning)}</span>${
-          showSecondaryMeaning
-            ? `<span class="zh-header-meaning-secondary"> · ${escapeHtml(meaningSecondary)}</span>`
-            : ""
-        }</span>`
+    const meaningTextHtml = meaning
+      ? `<span class="zh-header-meaning" title="${escapeHtml(meaning)}"> - ${escapeHtml(meaning)}</span>`
       : "";
     const strokeToggleLabel = t("decomp.toggleStroke");
     const reportLabel = t("common.reportWord");
@@ -595,26 +565,13 @@ window.VZ.ui.decompPopup = (function () {
     }
 
     let etymologyHtml = "";
-    const etymologyPrimary = treeData.etymology || treeData.etymologySecondary || "";
-    const etymologySecondary =
-      treeData.etymologySecondary &&
-      treeData.etymologySecondary !== etymologyPrimary
-        ? treeData.etymologySecondary
-        : "";
-    if (etymologyPrimary) {
+    if (treeData.etymology) {
       etymologyHtml += `
         <div class="zh-etymology">
           <div class="etymology-title">
             <svg class="zh-tips-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M418-211q-53 0-89.5-36.5T292-337v-12q-60-45-93-110t-33-140q0-131 91.35-223 91.36-92 222.5-92Q611-914 702.5-822.6 794-731.21 794-600q0 74.81-33 140.41Q728-394 668-349v12q0 53-36.5 89.5T542-211H418Zm-1-125h126v-45q0-16 7-29.5t20-22.5l18-12q38-26 59.5-67.12 21.5-41.11 21.5-87.43 0-78.45-55.5-133.95Q558-789 480-789t-133.5 55.28Q291-678.43 291-600q0 47 22 87.5t60 67.5l17 12q13 9 20 22.82t7 29.18v45ZM396-46q-26.35 0-44.17-18.5Q334-83 334-109.25q0-26.24 17.83-44Q369.65-171 396-171h168q26.35 0 44.17 18.5Q626-134 626-107.75q0 26.24-17.83 44Q590.35-46 564-46H396Zm84-554Z"/></svg> ${escapeHtml(t("decomp.tip"))}
           </div>
-          <div class="etymology-content">
-            <div class="etymology-primary">${escapeHtml(etymologyPrimary)}</div>
-            ${
-              treeData.etymology && etymologySecondary
-                ? `<div class="etymology-secondary">${escapeHtml(etymologySecondary)}</div>`
-                : ""
-            }
-          </div>
+          <div class="etymology-content">${escapeHtml(treeData.etymology)}</div>
         </div>
       `;
     }
@@ -653,7 +610,6 @@ window.VZ.ui.decompPopup = (function () {
 
     const bodyEl = renderPanelFrame({
       meaning: treeData.meaning,
-      meaningSecondary: treeData.meaningSecondary,
       bodyHtml: treeHtml + etymologyHtml,
     });
     if (!bodyEl) return;

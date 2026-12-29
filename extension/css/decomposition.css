@@ -138,15 +138,7 @@
   color: var(--zh-muted);
   margin-left: 2px;
 }
-.zh-header-meaning-primary {
-  color: var(--zh-foreground-soft);
-  font-weight: 500;
-}
-.zh-header-meaning-secondary {
-  font-size: 0.86em;
-  color: var(--zh-muted);
-  opacity: 0.9;
-}
+
 
 .zh-decomp-close, .zh-decomp-report-btn {
   flex: 0 0 auto;
@@ -401,15 +393,7 @@
   border-style: solid;
   border-color: var(--zh-tooltip-background) transparent transparent transparent;
 }
-.node-meaning-primary {
-  font-weight: 500;
-}
-.node-meaning-secondary {
-  margin-top: 4px;
-  font-size: 0.86em;
-  font-weight: 400;
-  opacity: 0.82;
-}
+
 
 .tree-node.zh-interactive-node:hover .node-meaning {
   opacity: 1;
@@ -477,16 +461,7 @@
   line-height: 1.6;
   color: var(--zh-foreground-soft);
 }
-.etymology-primary {
-  color: var(--zh-foreground-strong);
-  font-weight: 500;
-}
-.etymology-secondary {
-  margin-top: 8px;
-  font-size: 0.86em;
-  line-height: 1.55;
-  color: var(--zh-muted);
-}
+
 
 /* Responsive Sizing Overrides (consume the same tokens as the tree layout) */
 .zh-decomposition-panel.zh-decomp-size-small {

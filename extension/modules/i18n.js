@@ -235,6 +235,10 @@ window.VZ.i18n = (function () {
       "Cài đặt được lưu tự động",
       "Settings are saved automatically",
     ],
+    "options.github.title": [
+      "Mở kho mã nguồn trên GitHub để đóng góp",
+      "Open the GitHub repository to contribute",
+    ],
     "options.language.label": ["Ngôn ngữ ưu tiên", "Preferred language"],
     "options.language.groupAria": ["Chọn ngôn ngữ ưu tiên", "Choose preferred language"],
     "options.language.desc": [
@@ -383,7 +387,7 @@ window.VZ.i18n = (function () {
     ],
     "options.audio.rateAria": ["Tốc độ phát âm", "Speaking rate"],
     "options.audio.ratePresets": ["Tốc độ nhanh", "Quick speeds"],
-    "options.audio.rateNote": ["Chuẩn", "Standard"],
+    "options.audio.rateNote": ["Chuẩn", "Normal"],
     "options.audio.previewAria": [
       "Nghe thử giọng và tốc độ hiện tại",
       "Preview current voice and speed",
