@@ -154,15 +154,25 @@ function renderPopup(matches, definitions, originalMatches = {}) {
       const [pinyin, pos, meaning_vi, meaning_en, rawHsk] = def;
       const formattedPinyin = VZ.utils.text.formatPinyin(pinyin || "");
       const hskLevel = VZ.utils.text.normalizeHskLevel(rawHsk);
-      const posLabel = i18n() ? i18n().localizePos(pos, lang) : (pos || "");
-      const meaningRows = i18n()
-        ? i18n().getMeaningRows(meaning_vi, meaning_en, lang)
-        : [{ lang: "vi", text: meaning_vi || "", primary: true, secondary: false }];
+      const posLayout = i18n()
+        ? i18n().getPosMeaningGroups(pos, meaning_vi, meaning_en, lang)
+        : {
+            grouped: false,
+            posLabels: pos ? [String(pos)] : [],
+            meaningRows: [
+              {
+                lang: "vi",
+                text: meaning_vi || "",
+                primary: true,
+                secondary: false,
+              },
+            ],
+          };
 
       const showPinyin = formattedPinyin !== lastPinyin;
       lastPinyin = formattedPinyin;
 
-      const meaningsHtml = meaningRows.map((row) => {
+      const renderMeaningRow = (row) => {
         const chipTitle = t(`lang.${row.lang}`);
         return `
           <div class="zh-hover-meaning-row ${row.primary ? "is-primary" : "is-secondary"}" data-lang="${row.lang}">
@@ -170,16 +180,68 @@ function renderPopup(matches, definitions, originalMatches = {}) {
             <span class="zh-hover-meaning-text" lang="${row.lang}">${escapeHtml(row.text)}</span>
           </div>
         `;
-      }).join("");
+      };
+
+      const pinyinHtml = showPinyin
+        ? `<span class="zh-hover-pinyin">${formattedPinyin}</span>`
+        : "";
+      const hskHtml = hskLevel
+        ? `<span class="zh-hover-hsk">HSK ${hskLevel}</span>`
+        : "";
+
+      let defBodyHtml = "";
+      if (posLayout.grouped) {
+        const groupsHtml = posLayout.groups
+          .map(
+            (group) => `
+              <div class="zh-hover-sense-group">
+                <div class="zh-hover-sense-pos"><span class="zh-hover-pos">${escapeHtml(group.posLabel)}</span></div>
+                <div class="zh-hover-sense-meanings">${group.rows
+                  .map(renderMeaningRow)
+                  .join("")}</div>
+              </div>
+            `,
+          )
+          .join("");
+        defBodyHtml = `
+          ${
+            pinyinHtml || hskHtml
+              ? `<div class="zh-hover-header-bottom">${pinyinHtml}${hskHtml}</div>`
+              : ""
+          }
+          <div class="zh-hover-sense-groups">${groupsHtml}</div>
+        `;
+      } else {
+        const posHtml = posLayout.posLabels.length
+          ? `<div class="zh-hover-pos-list">${posLayout.posLabels
+              .map(
+                (label) =>
+                  `<span class="zh-hover-pos">${escapeHtml(label)}</span>`,
+              )
+              .join("")}</div>`
+          : "";
+        const stacked = posLayout.posLabels.length >= 3;
+        const headerHtml = stacked
+          ? `
+            <div class="zh-hover-header-bottom is-stacked">
+              ${
+                pinyinHtml || hskHtml
+                  ? `<div class="zh-hover-meta-row">${pinyinHtml}${hskHtml}</div>`
+                  : ""
+              }
+              ${posHtml}
+            </div>
+          `
+          : `<div class="zh-hover-header-bottom">${pinyinHtml}${posHtml}${hskHtml}</div>`;
+        defBodyHtml = `
+          ${headerHtml}
+          ${posLayout.meaningRows.map(renderMeaningRow).join("")}
+        `;
+      }
 
       defsHtml += `
         <div class="zh-hover-def zh-hover-meanings">
-          <div class="zh-hover-header-bottom">
-            ${showPinyin ? `<span class="zh-hover-pinyin">${formattedPinyin}</span>` : ""}
-            ${posLabel ? `<span class="zh-hover-pos">${escapeHtml(posLabel)}</span>` : ""}
-            ${hskLevel ? `<span class="zh-hover-hsk">HSK ${hskLevel}</span>` : ""}
-          </div>
-          ${meaningsHtml}
+          ${defBodyHtml}
         </div>
       `;
     }

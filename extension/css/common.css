@@ -38,6 +38,9 @@
 .zh-hover-popup.zh-size-small { width: min(300px, calc(100vw - 20px)) !important; max-width: min(320px, calc(100vw - 20px)) !important; max-height: min(296px, calc(100vh - 20px)) !important; max-height: min(296px, calc(100dvh - 20px)) !important; }
 .zh-size-small .zh-hover-word { font-size: 24px !important; }
 .zh-size-small .zh-hover-pinyin { font-size: 13px !important; }
+.zh-size-small .zh-hover-header-bottom { gap: 6px !important; }
+.zh-size-small .zh-hover-pos-list { gap: 3px !important; }
+.zh-size-small .zh-hover-sense-groups { column-gap: 6px !important; row-gap: 6px !important; }
 .zh-size-small .zh-hover-pos { font-size: 12px !important; padding: 1px 5px !important; }
 .zh-size-small .zh-hover-hsk { font-size: 12px !important; padding: 1px 5px !important; }
 .zh-size-small .zh-hover-speaker { padding: 0 6px !important; border-radius: 11px !important; height: 24px !important; gap: 3px !important; width: auto !important; }
@@ -50,6 +53,9 @@
 .zh-hover-popup.zh-size-medium { width: min(350px, calc(100vw - 20px)) !important; max-width: min(380px, calc(100vw - 20px)) !important; max-height: min(320px, calc(100vh - 20px)) !important; max-height: min(320px, calc(100dvh - 20px)) !important; }
 .zh-size-medium .zh-hover-word { font-size: 28px !important; }
 .zh-size-medium .zh-hover-pinyin { font-size: 16px !important; }
+.zh-size-medium .zh-hover-header-bottom { gap: 8px !important; }
+.zh-size-medium .zh-hover-pos-list { gap: 4px !important; }
+.zh-size-medium .zh-hover-sense-groups { column-gap: 8px !important; row-gap: 8px !important; }
 .zh-size-medium .zh-hover-pos { font-size: 16px !important; padding: 2px 6px !important; }
 .zh-size-medium .zh-hover-hsk { font-size: 16px !important; padding: 2px 6px !important; }
 .zh-size-medium .zh-hover-speaker { padding: 0 8px !important; border-radius: 14px !important; height: 28px !important; gap: 4px !important; width: auto !important; }
@@ -61,6 +67,9 @@
 .zh-hover-popup.zh-size-large { width: min(400px, calc(100vw - 20px)) !important; max-width: min(420px, calc(100vw - 20px)) !important; max-height: min(360px, calc(100vh - 20px)) !important; max-height: min(360px, calc(100dvh - 20px)) !important; }
 .zh-size-large .zh-hover-word { font-size: 32px !important; }
 .zh-size-large .zh-hover-pinyin { font-size: 19px !important; }
+.zh-size-large .zh-hover-header-bottom { gap: 10px !important; }
+.zh-size-large .zh-hover-pos-list { gap: 5px !important; }
+.zh-size-large .zh-hover-sense-groups { column-gap: 10px !important; row-gap: 10px !important; }
 .zh-size-large .zh-hover-pos { font-size: 19px !important; padding: 3px 8px !important; }
 .zh-size-large .zh-hover-hsk { font-size: 19px !important; padding: 3px 8px !important; }
 .zh-size-large .zh-hover-speaker { padding: 0 10px !important; border-radius: 16px !important; height: 32px !important; gap: 5px !important; width: auto !important; }

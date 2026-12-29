@@ -854,14 +854,15 @@ function updatePreviewLanguage() {
   const preview = document.getElementById("themePreview");
   if (!preview) return;
   const lang = getUiLang();
-  const posEl = preview.querySelector(".zh-hover-pos[data-pos]");
-  if (posEl) {
-    posEl.textContent = window.VZ.i18n
-      ? window.VZ.i18n.localizePos(posEl.dataset.pos, lang)
-      : posEl.dataset.pos;
+  const posChip = preview.querySelector(".zh-hover-sense-pos .zh-hover-pos[data-pos]");
+  if (posChip) {
+    const rawPos = posChip.dataset.pos || "";
+    const posLabels = window.VZ.i18n
+      ? window.VZ.i18n.localizePosList(rawPos, lang)
+      : rawPos.split("/").map((part) => part.trim()).filter(Boolean);
+    posChip.textContent = posLabels[0] || rawPos;
   }
-  const meaningsEl = preview.querySelector(".zh-hover-meanings");
-  if (meaningsEl) {
+  preview.querySelectorAll(".zh-hover-sense-meanings").forEach((meaningsEl) => {
     const rows = Array.from(meaningsEl.querySelectorAll(".zh-hover-meaning-row"));
     rows.sort((a, b) => {
       const aPref = a.dataset.lang === lang ? 0 : 1;
@@ -878,7 +879,7 @@ function updatePreviewLanguage() {
         chip.title = t(`lang.${row.dataset.lang}`);
       }
     });
-  }
+  });
 }
 
 function renderLargePreview() {

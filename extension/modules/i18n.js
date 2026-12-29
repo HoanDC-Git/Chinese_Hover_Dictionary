@@ -603,6 +603,28 @@ window.VZ.i18n = (function () {
     "auxiliary particle": "auxiliary_particle",
     "verb suffix": "verb_suffix",
     categorized: "categorized",
+    // Common abbreviations that may appear in future dictionary updates.
+    n: "noun",
+    "n.": "noun",
+    v: "verb",
+    "v.": "verb",
+    "adj.": "adjective",
+    "adv.": "adverb",
+    "prep.": "preposition",
+    "conj.": "conjunction",
+    "pron.": "pronoun",
+    "interj.": "interjection",
+    "num.": "numeral",
+    "cl.": "classifier",
+    "clf.": "classifier",
+    mw: "classifier",
+    "aux.": "auxiliary",
+    "part.": "particle",
+    "phr.": "phrase",
+    "expr.": "expression",
+    "prop. n.": "proper_noun",
+    "prop.n.": "proper_noun",
+    pn: "proper_noun",
   };
 
   const THEME_KEY_BY_ID = {
@@ -693,24 +715,66 @@ window.VZ.i18n = (function () {
     return getMeaningRows(vi, en, lang);
   }
 
-  function localizePos(pos, lang) {
-    if (!pos) return "";
+  function localizePosList(pos, lang) {
+    if (!pos) return [];
     const raw = String(pos).trim();
-    if (!raw) return "";
+    if (!raw) return [];
     const parts = raw.split(/\s*(?:\/|,|;)\s*/).filter(Boolean);
     const seen = new Set();
     const out = [];
     for (const part of parts) {
       const lower = part.toLowerCase();
       if (lower === "none" || lower === "null") continue;
-      const canonical = POS_ALIASES[lower];
+      const canonical =
+        POS_ALIASES[lower] || POS_ALIASES[lower.replace(/\.+$/, "")];
       const label = canonical ? t(`pos.${canonical}`, null, lang) : part;
       const dedupeKey = label.toLowerCase();
       if (seen.has(dedupeKey)) continue;
       seen.add(dedupeKey);
       out.push(label);
     }
-    return out.join(" / ");
+    return out;
+  }
+
+  function localizePos(pos, lang) {
+    return localizePosList(pos, lang).join(" / ");
+  }
+
+  function splitSenseGroups(text) {
+    const raw = trimText(text);
+    if (!raw) return [];
+    return raw
+      .split(/\s*[;；]\s*/)
+      .map((group) => group.trim())
+      .filter(Boolean);
+  }
+
+  // Dictionary rule: the POS list follows the order of the semicolon-separated
+  // meaning groups (commas separate senses inside one POS group). If the counts
+  // don't line up (legacy exceptions), fall back to the flat chip layout.
+  function getPosMeaningGroups(pos, meaningVi, meaningEn, lang = currentLang) {
+    const posLabels = localizePosList(pos, lang);
+    const meaningRows = getMeaningRows(meaningVi, meaningEn, lang);
+    if (posLabels.length <= 1) {
+      return { grouped: false, posLabels, meaningRows };
+    }
+    const viGroups = splitSenseGroups(meaningVi);
+    const enGroups = splitSenseGroups(meaningEn);
+    const aligned =
+      (!viGroups.length || viGroups.length === posLabels.length) &&
+      (!enGroups.length || enGroups.length === posLabels.length);
+    if (!aligned) {
+      return { grouped: false, posLabels, meaningRows };
+    }
+    const groups = posLabels.map((posLabel, index) => ({
+      posLabel,
+      rows: getMeaningRows(
+        viGroups[index] || "",
+        enGroups[index] || "",
+        lang,
+      ),
+    }));
+    return { grouped: true, groups };
   }
 
   function themeLabel(themeId) {
@@ -752,7 +816,9 @@ window.VZ.i18n = (function () {
     pickLocalized,
     getMeaningRows,
     getFieldRows,
+    localizePosList,
     localizePos,
+    getPosMeaningGroups,
     themeLabel,
     apply: applyI18n,
     keys: Object.keys(STRINGS),
