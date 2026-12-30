@@ -251,8 +251,8 @@ window.VZ.i18n = (function () {
     "lang.en": ["Tiếng Anh", "English"],
     "options.appearance.title": ["Giao diện & hiển thị", "Appearance & display"],
     "options.appearance.desc": [
-      "Chọn font, cỡ chữ, giao diện và xem trước.",
-      "Choose font, text size, theme and preview.",
+      "Chọn font, cỡ chữ, giao diện, xem trước.",
+      "Choose font, text size, theme & preview.",
     ],
     "options.font.label": ["Font chữ", "Font"],
     "options.font.system": ["Mặc Định Hệ Thống", "System Default"],
@@ -268,8 +268,8 @@ window.VZ.i18n = (function () {
     "options.fontSize.large": ["To", "Large"],
     "options.strokeSpeed.label": ["Tốc độ viết", "Writing speed"],
     "options.strokeSpeed.desc": [
-      "Thay đổi tốc độ hoạt ảnh của nét viết.",
-      "Change the stroke animation speed.",
+      "Thay đổi tốc độ hoạt ảnh nét viết.",
+      "Change stroke animation speed.",
     ],
     "options.strokeSpeed.slow": ["Chậm (x0.5)", "Slow (x0.5)"],
     "options.strokeSpeed.normal": ["Bình thường (x1.0)", "Normal (x1.0)"],
@@ -312,7 +312,7 @@ window.VZ.i18n = (function () {
     ],
     "options.memory.label": ["Tốc độ xử lý", "Processing speed"],
     "options.memory.desc": [
-      "“Siêu nhanh” giữ dữ liệu trong RAM; “Nhanh” phù hợp máy yếu.",
+      "“Siêu nhanh” giữ dữ liệu trong RAM; “Nhanh” hợp máy yếu.",
       "“Ultra fast” keeps data in RAM; “Fast” suits weaker devices.",
     ],
     "options.memory.db": ["Nhanh (Tiết kiệm RAM)", "Fast (RAM-saving)"],
@@ -322,8 +322,8 @@ window.VZ.i18n = (function () {
       "Translate selected text",
     ],
     "options.selectionToggle.desc": [
-      "Hiện biểu tượng dịch nhanh khi bôi đen một câu hoặc cụm từ tiếng Trung.",
-      "Show a quick translate button when selecting Chinese text.",
+      "Hiện nút dịch nhanh khi bôi đen câu hoặc cụm từ Hán.",
+      "Show a quick translate button when selecting Chinese.",
     ],
     "options.selectionToggle.aria": [
       "Bật tính năng bôi đen dịch câu",
@@ -339,12 +339,12 @@ window.VZ.i18n = (function () {
     "options.guide.copy.mid": ["để sao chép chữ; nhấn", "to copy; press"],
     "options.guide.copy.suffix": [
       "để nghe các thẻ tương ứng.",
-      "to hear the matching card.",
+      "to hear the corresponding card.",
     ],
     "options.guide.nudge.title": ["Di chuyển popup", "Move popup"],
     "options.guide.nudge.prefix": ["Dùng", "Use"],
     "options.guide.nudge.suffix": [
-      "để nhích popup theo ý muốn.",
+      "để di chuyển popup.",
       "to nudge the popup.",
     ],
     "options.guide.decomp.title": [
@@ -353,12 +353,12 @@ window.VZ.i18n = (function () {
     ],
     "options.guide.decomp.text": [
       "Trỏ chuột vào Hán tự để xem nét viết; click vào Hán tự để mở bảng chiết tự.",
-      "Hover a Chinese character for stroke order; click it to open the decomposition panel.",
+      "Hover a Chinese character for strokes; click to open the decomposition panel.",
     ],
     "options.audio.title": ["Âm thanh & phát âm", "Audio & pronunciation"],
     "options.audio.desc": [
       "Giọng đọc và tốc độ phát âm cho tra từ và dịch câu.",
-      "Voice and speaking rate for lookups and sentence translation.",
+      "Voice and speaking rate for lookups and sentences",
     ],
     "options.audio.voice": ["Giọng phát âm", "Voice"],
     "options.voice.xiaoxiao": [
@@ -403,8 +403,8 @@ window.VZ.i18n = (function () {
     ],
     "options.nudge.title": ["Di chuyển popup", "Move popup"],
     "options.nudge.desc": [
-      "Nhấn vào ô phím rồi bấm phím mới để đổi.",
-      "Click a key field and press a new key to change it.",
+      "Nhấn vào ô phím rồi bấm phím mới.",
+      "Click a key field and press a new key.",
     ],
     "options.nudge.switchAria": [
       "Bật phím di chuyển popup",
@@ -422,7 +422,7 @@ window.VZ.i18n = (function () {
     "options.quick.title": ["Thao tác nhanh", "Quick actions"],
     "options.quick.desc": [
       "Phím tắt thao tác nhanh và bật/tắt tiện ích.",
-      "Shortcuts for quick actions and toggling the extension.",
+      "Quick actions and extension shortcut keys.",
     ],
     "options.quick.switchAria": [
       "Bật phím thao tác nhanh",
@@ -461,7 +461,7 @@ window.VZ.i18n = (function () {
     ],
     "options.quick.activeDesc": [
       "Tắt tạm thời khi không cần tra từ",
-      "Temporarily disable when you don't need lookups",
+      "Disable when you don't need lookups",
     ],
     "options.quick.modifierAria": [
       "Phím bổ trợ để bật tắt tiện ích",
@@ -470,13 +470,13 @@ window.VZ.i18n = (function () {
     "options.quick.activeAria": ["Phím bật tắt tiện ích", "Extension toggle key"],
     "options.support.title": ["Hỗ trợ & ủng hộ", "Support & donate"],
     "options.support.desc": [
-      "Gửi góp ý cho tác giả hoặc ủng hộ dự án tiếp tục phát triển.",
+      "Gửi góp ý cho tác giả hoặc ủng hộ dự án.",
       "Send feedback or support the project.",
     ],
     "options.feedback.title": ["Góp ý & Báo lỗi", "Feedback & bug reports"],
     "options.feedback.desc": [
-      "Nhập ý tưởng hoặc lỗi bạn gặp phải vào đây, tác giả sẽ nhận được ngay. Không cần đăng nhập.",
-      "Share ideas or bugs here; the author receives them directly. No login required.",
+      "Nhập ý tưởng hoặc lỗi tại đây, tác giả nhận được ngay. Không cần đăng nhập.",
+      "Share ideas or bugs here; the author receives them directly. No login needed.",
     ],
     "options.feedback.placeholder": [
       "Gõ phản hồi của bạn...",
@@ -501,35 +501,35 @@ window.VZ.i18n = (function () {
     ],
     "options.privacy.title": [
       "Quyền riêng tư & dịch vụ trực tuyến",
-      "Privacy & online services",
+      "Privacy & third-party online services",
     ],
     "options.privacy.desc": [
-      "Minh bạch những gì được lưu trên máy và khi nào dữ liệu rời trình duyệt.",
+      "Minh bạch dữ liệu lưu trên máy và khi nào dữ liệu rời trình duyệt.",
       "Transparency about local data and when data leaves the browser.",
     ],
     "options.privacy.local.html": [
-      "<strong>Lưu trên máy:</strong> cài đặt (giao diện, phím tắt, giọng phát âm) chỉ nằm trong <code>chrome.storage.local</code>, không gửi đi đâu.",
-      "<strong>Stored locally:</strong> settings (theme, shortcuts, voice) stay in <code>chrome.storage.local</code> and are never sent anywhere.",
+      "<strong>Lưu trên máy:</strong> cài đặt (giao diện, phím tắt, giọng đọc) chỉ ở trong <code>chrome.storage.local</code>, không gửi đi.",
+      "<strong>Stored locally:</strong> settings (theme, shortcuts, voice) stay in <code>chrome.storage.local</code>; nothing is sent out.",
     ],
     "options.privacy.translate.html": [
-      "<strong>Dịch câu:</strong> khi bôi đen để dịch, nội dung được gửi tới các endpoint Google Translate không chính thức (<code>translate.googleapis.com</code>, <code>clients5.google.com</code>). Ngôn ngữ còn lại chỉ được dịch khi bạn bấm chuyển VI/EN.",
-      "<strong>Sentence translation:</strong> selected text is sent to unofficial Google Translate endpoints (<code>translate.googleapis.com</code>, <code>clients5.google.com</code>). The other language is fetched only when you switch VI/EN.",
+      "<strong>Dịch câu:</strong> nội dung bôi đen được gửi tới endpoint Google Translate không chính thức (<code>translate.googleapis.com</code>, <code>clients5.google.com</code>). Ngôn ngữ kia chỉ được dịch khi bấm chuyển VI/EN.",
+      "<strong>Sentence translation:</strong> selected text is sent to unofficial Google Translate endpoints (<code>translate.googleapis.com</code>, <code>clients5.google.com</code>). The other language loads only when switching VI/EN.",
     ],
     "options.privacy.tts.html": [
-      "<strong>Phát âm:</strong> giọng đọc dùng Microsoft Edge TTS (<code>speech.platform.bing.com</code>) hoặc giọng sẵn có của trình duyệt.",
-      "<strong>Pronunciation:</strong> audio uses Microsoft Edge TTS (<code>speech.platform.bing.com</code>) or the browser's built-in voices.",
+      "<strong>Phát âm:</strong> giọng đọc dùng Microsoft Edge TTS (<code>speech.platform.bing.com</code>) hoặc giọng bản địa.",
+      "<strong>Pronunciation:</strong> audio uses Microsoft Edge TTS (<code>speech.platform.bing.com</code>) or the device voice.",
     ],
     "options.privacy.strokes.html": [
       "<strong>Nét viết:</strong> dữ liệu Hanzi Writer được tải từ <code>cdn.jsdelivr.net</code> khi xem hoạt ảnh nét.",
-      "<strong>Strokes:</strong> Hanzi Writer data is loaded from <code>cdn.jsdelivr.net</code> when viewing stroke animations.",
+      "<strong>Strokes:</strong> Hanzi Writer data loads from <code>cdn.jsdelivr.net</code> for stroke animations.",
     ],
     "options.privacy.feedback.html": [
-      "<strong>Báo lỗi & góp ý:</strong> nội dung báo lỗi hoặc phản hồi được gửi qua Formspree (<code>formspree.io</code>) tới tác giả.",
-      "<strong>Reports & feedback:</strong> report or feedback content is sent via Formspree (<code>formspree.io</code>) to the author.",
+      "<strong>Báo lỗi & góp ý:</strong> nội dung báo lỗi hoặc phản hồi gửi qua Formspree (<code>formspree.io</code>) tới tác giả.",
+      "<strong>Reports & feedback:</strong> report or feedback is sent to the author via Formspree (<code>formspree.io</code>).",
     ],
     "options.footer.note": [
-      "Cài đặt được lưu tự động trên trình duyệt của bạn.",
-      "Settings are saved automatically in your browser.",
+      "Cài đặt tự động lưu trên trình duyệt.",
+      "Settings auto-save in your browser.",
     ],
     "options.restore": [
       "Khôi phục cài đặt mặc định",

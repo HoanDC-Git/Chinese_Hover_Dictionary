@@ -84,6 +84,8 @@ h1 {
   padding: 7px 13px;
   border: 1px solid var(--zh-border);
   border-radius: 999px;
+  justify-content: center;
+  min-width: 119px;
   background: var(--zh-surface);
   color: var(--zh-muted-options);
   font-size: 12.5px;
@@ -121,11 +123,21 @@ h1 {
   white-space: nowrap;
 }
 
+@media (min-width: 601px) {
+  .language-switch {
+    flex: 0 0 310px;
+    width: 310px;
+  }
+}
+
 .language-switch-label {
+  min-width: 0;
+  overflow: hidden;
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--zh-muted-options);
+  text-overflow: ellipsis;
 }
 
 .language-options {
@@ -984,6 +996,7 @@ input:checked + .slider::before {
 
 .theme-default-tag {
   flex: none;
+  min-width: 62px;
   padding: 1px 6px;
   background: var(--zh-chip-background);
   border: 1px solid var(--zh-border);
@@ -992,6 +1005,7 @@ input:checked + .slider::before {
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1.35;
+  text-align: center;
 }
 
 .theme-mini {
@@ -1394,9 +1408,10 @@ kbd {
 }
 
 .feedback-status {
-  height: 16px;
+  min-height: 16px;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .status-success {
@@ -1767,13 +1782,8 @@ kbd {
 
   .language-switch {
     flex: 0 0 100%;
+    width: 100%;
     max-width: 100%;
-  }
-
-  .language-switch-label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .language-options {
