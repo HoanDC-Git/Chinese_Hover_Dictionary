@@ -111,6 +111,7 @@ h1 {
 .language-switch {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   padding: 5px 6px 5px 13px;
   border: 1px solid var(--zh-border);
@@ -1269,6 +1270,7 @@ kbd {
 
 .quick-grid .key-desc {
   font-size: 11.5px;
+  overflow-wrap: anywhere;
 }
 
 .quick-grid .key-input {
@@ -1593,6 +1595,33 @@ kbd {
   }
 }
 
+/* Stack the header actions as soon as the title/subtitle no longer have
+   enough room beside them; otherwise the subtitle wraps to extra lines in
+   English and pushes the whole page down. */
+@media (max-width: 920px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .autosave-chip,
+  .github-link {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1021px) and (max-width: 1120px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 1021px) and (max-width: 1200px) {
   .audio-fields {
     grid-template-areas:
@@ -1680,6 +1709,26 @@ kbd {
   }
 }
 
+@media (max-width: 340px) {
+  .subtitle {
+    min-height: calc(1.55em * 3);
+  }
+
+  .language-switch {
+    gap: 6px;
+    padding: 5px 4px 5px 9px;
+  }
+
+  .language-switch-label,
+  .language-option {
+    font-size: 12px;
+  }
+
+  .language-option {
+    padding: 5px 8px;
+  }
+}
+
 @media (max-width: 600px) {
   body {
     padding: 16px 12px 32px;
@@ -1690,7 +1739,6 @@ kbd {
   }
 
   .page-header {
-    flex-direction: column;
     gap: 12px;
   }
 
@@ -1703,8 +1751,9 @@ kbd {
   }
 
   .header-actions {
-    width: 100%;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
   }
 
   .autosave-chip {
@@ -1712,10 +1761,23 @@ kbd {
     font-size: 12px;
   }
 
+  .github-link {
+    margin-top: 0;
+  }
+
   .language-switch {
-    flex-wrap: wrap;
+    flex: 0 0 100%;
     max-width: 100%;
-    white-space: normal;
+  }
+
+  .language-switch-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .language-options {
+    flex: none;
   }
 
   .page-main {
@@ -1781,6 +1843,12 @@ kbd {
 
   .footer-note {
     text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .quick-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
